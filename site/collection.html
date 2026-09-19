@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop by Intention — Inner Bliss Designs</title>
+<meta name="description" content="Browse handmade crystal jewelry and ritual tools by intention: protection, calm, love, abundance, energy, grounding, intuition and new beginnings.">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="collection-hero" id="col-hero">
+  <div class="wrap">
+    <nav class="breadcrumbs"><a href="index.html">Home</a> / <a href="collection.html">Shop</a> / <span id="bc-current">All intentions</span></nav>
+    <h1 id="col-title">Shop by intention</h1>
+    <p id="col-desc">Every piece is handmade and one of a kind. Choose the energy you're calling in — we'll show you the stones that carry it.</p>
+  </div>
+</section>
+
+<div class="wrap collection-layout">
+  <aside class="filter-rail">
+    <h3>Refine</h3>
+    <div class="filter-group">
+      <h4>Intention</h4>
+      <div class="chipset" id="chips-intent"></div>
+    </div>
+    <div class="filter-group">
+      <h4>Product type</h4>
+      <div id="chks-type"></div>
+    </div>
+    <div class="filter-group">
+      <h4>Price</h4>
+      <label><input type="radio" name="price" value="all" checked> All prices</label>
+      <label><input type="radio" name="price" value="0-150"> Under HK$150 <span style="color:var(--ink-soft)">(≈US$19)</span></label>
+      <label><input type="radio" name="price" value="150-300"> HK$150–300</label>
+      <label><input type="radio" name="price" value="300-99999"> Over HK$300</label>
+    </div>
+  </aside>
+  <main>
+    <div class="result-count" id="result-count"></div>
+    <div class="product-grid" id="grid-col" style="grid-template-columns:repeat(2,1fr)"></div>
+  </main>
+</div>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="quiz-banner">
+      <div>
+        <h2 style="font-size:24px">Overwhelmed by choice? Let the quiz decide.</h2>
+        <p>Five questions, two minutes, and a personal reading with the exact stones for what you're navigating.</p>
+      </div>
+      <a class="btn btn-gold" href="quiz.html">Find my crystal →</a>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="js/products-data.js"></script>
+<script src="js/main.js"></script>
+<script>
+renderChrome("shop");
+
+const params = new URLSearchParams(location.search);
+
+// Product-group landing views reachable from the main nav
+const GROUPS = {
+  jewelry: { name: "Jewelry", types: ["Bracelets", "Necklaces", "Earrings"],
+    desc: "Hand-knotted bracelets, necklaces and earrings — every stone genuine, every piece one of a kind." },
+  rituals: { name: "Candles & Rituals", types: ["Healing Crystal Candles", "Incense", "Essential Oil Roller", "Gua Sha", "Workshop"],
+    desc: "Hand-poured crystal candles, incense and ritual tools from our Mui Wo atelier." },
+  stones: { name: "Crystals & Stones", types: ["Loose Stones"],
+    desc: "Towers, tumbles, hearts and clusters — the raw companions of every practice." },
+};
+const group = GROUPS[params.get("group")] || null;
+
+let state = {
+  intent: params.get("intent") || "all",
+  types: new Set(group ? group.types.filter(t => PRODUCTS.some(p => p.type === t)) : []),
+  price: "all",
+};
+
+const TYPES = [...new Set(PRODUCTS.map(p => p.type))].sort();
+
+function applyIntentHero() {
+  const hero = document.getElementById("col-hero");
+  if (state.intent !== "all" && INTENTIONS[state.intent]) {
+    const i = INTENTIONS[state.intent];
+    document.getElementById("col-title").textContent = i.name;
+    document.getElementById("col-desc").textContent = i.desc + " Every piece is handmade and one of a kind.";
+    document.getElementById("bc-current").textContent = i.name;
+    hero.className = "collection-hero g-" + state.intent;
+    document.title = i.name + " Crystals — Inner Bliss Designs";
+  } else if (group) {
+    document.getElementById("col-title").textContent = group.name;
+    document.getElementById("col-desc").textContent = group.desc;
+    document.getElementById("bc-current").textContent = group.name;
+    hero.className = "collection-hero";
+    document.title = group.name + " — Inner Bliss Designs";
+  } else {
+    document.getElementById("col-title").textContent = "Shop by intention";
+    document.getElementById("bc-current").textContent = "All intentions";
+    hero.className = "collection-hero";
+  }
+}
+
+function renderChips() {
+  document.getElementById("chips-intent").innerHTML =
+    `<button class="chip ${state.intent === "all" ? "active" : ""}" onclick="setIntent('all')">All</button>` +
+    Object.entries(INTENTIONS).map(([k, i]) =>
+      `<button class="chip ${state.intent === k ? "active" : ""}" onclick="setIntent('${k}')">${i.name}</button>`).join("");
+  document.getElementById("chks-type").innerHTML = TYPES.map(t =>
+    `<label><input type="checkbox" value="${t}" ${state.types.has(t) ? "checked" : ""} onchange="toggleType(this)"> ${t}</label>`).join("");
+}
+
+function setIntent(k) { state.intent = k; history.replaceState(null, "", k === "all" ? "collection.html" : "?intent=" + k); refresh(); }
+function toggleType(el) { el.checked ? state.types.add(el.value) : state.types.delete(el.value); refresh(); }
+document.addEventListener("change", (e) => { if (e.target.name === "price") { state.price = e.target.value; refresh(); } });
+
+function refresh() {
+  applyIntentHero();
+  renderChips();
+  let list = PRODUCTS;
+  if (state.intent !== "all") list = list.filter(p => p.intentions.includes(state.intent));
+  if (state.types.size) list = list.filter(p => state.types.has(p.type));
+  if (state.price !== "all") {
+    const [lo, hi] = state.price.split("-").map(Number);
+    list = list.filter(p => p.price >= lo && p.price <= hi);
+  }
+  document.getElementById("result-count").textContent = list.length + " handmade piece" + (list.length === 1 ? "" : "s") + " — all in stock, all one of a kind";
+  document.getElementById("grid-col").innerHTML = list.map(productCard).join("") ||
+    `<p style="grid-column:1/-1;color:var(--ink-soft)">Nothing matches these filters — try widening them.</p>`;
+}
+refresh();
+</script>
+</body>
+</html>

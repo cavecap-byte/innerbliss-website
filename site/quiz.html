@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find Your Crystal — 2-Minute Quiz | Inner Bliss Designs</title>
+<meta name="description" content="Answer five questions about what you're navigating and get a personal crystal reading with hand-picked stones from our certified healers.">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="quiz-shell">
+  <div class="center">
+    <span class="kicker">The Wheel of Inner Bliss</span>
+    <h1 class="display" style="font-size:clamp(28px,5vw,40px)">Find your crystal</h1>
+    <p style="color:var(--ink-soft);margin-top:8px">Five questions about the waters you're sailing. No crystal knowledge needed.</p>
+  </div>
+  <div class="quiz-progress"><div id="q-bar" style="width:0%"></div></div>
+  <div id="quiz-stage"></div>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="js/products-data.js"></script>
+<script src="js/main.js"></script>
+<script>
+renderChrome("quiz");
+
+const QUESTIONS = [
+  { q: "What are you navigating most right now?",
+    opts: [["🌪","A stressful, draining season", {calm:2, protection:1}],
+           ["💼","A big goal or ambition", {abundance:2, energy:1}],
+           ["💔","Matters of the heart", {love:2}],
+           ["🧭","A crossroads — I need clarity", {intuition:2, "new-beginnings":1}]] },
+  { q: "At the end of a hard day, what do you crave?",
+    opts: [["🛁","Quiet — to stop absorbing everyone's energy", {protection:2, calm:1}],
+           ["🌙","Sleep that actually restores", {calm:2}],
+           ["🔥","A spark to get moving again", {energy:2}],
+           ["🌿","To feel steady in my body", {grounding:2}]] },
+  { q: "Which words feel most like you lately?",
+    opts: [["🫧","Sensitive — I feel everything", {protection:2, intuition:1}],
+           ["🌀","Scattered — a hundred tabs open", {grounding:2, calm:1}],
+           ["🌱","Hopeful — something new is starting", {"new-beginnings":2}],
+           ["🕯","Searching — for meaning and direction", {intuition:2}]] },
+  { q: "What would you most like to invite in?",
+    opts: [["✨","Prosperity and confidence", {abundance:2, energy:1}],
+           ["🌸","Softness — toward myself too", {love:2, calm:1}],
+           ["🛡","Boundaries that hold", {protection:2}],
+           ["🌅","A genuine fresh start", {"new-beginnings":2, grounding:1}]] },
+  { q: "How do you want your crystal in your life?",
+    opts: [["📿","On my wrist, with me everywhere", {}],
+           ["🏠","In my space — desk, bedside, altar", {}],
+           ["🕯","As a ritual — candles, incense, practice", {}],
+           ["🎁","As a meaningful gift for someone", {}]] },
+];
+
+let step = 0;
+const scores = {};
+const stage = document.getElementById("quiz-stage");
+
+function renderStep() {
+  document.getElementById("q-bar").style.width = (step / QUESTIONS.length) * 100 + "%";
+  const item = QUESTIONS[step];
+  stage.innerHTML = `<div class="quiz-q">
+    <h2>${item.q}</h2>
+    <div class="quiz-opts">${item.opts.map(([em, label], i) =>
+      `<button class="quiz-opt" onclick="pick(${i})"><span class="em">${em}</span>${label}</button>`).join("")}
+    </div>
+    <p style="margin-top:16px;font-size:13px;color:var(--ink-soft)">Question ${step + 1} of ${QUESTIONS.length}</p>
+  </div>`;
+}
+
+function pick(i) {
+  const weights = QUESTIONS[step].opts[i][2];
+  for (const k in weights) scores[k] = (scores[k] || 0) + weights[k];
+  step++;
+  step < QUESTIONS.length ? renderStep() : renderGate();
+}
+
+function topIntent() {
+  return Object.entries(scores).sort((a, b) => b[1] - a[1])[0]?.[0] || "calm";
+}
+
+/* Email gate before results — the list-building step (40–70% opt-in benchmark) */
+function renderGate() {
+  document.getElementById("q-bar").style.width = "100%";
+  stage.innerHTML = `<div class="center">
+    <h2 class="display" style="font-size:28px;margin-bottom:10px">Your reading is ready 🌙</h2>
+    <p style="color:var(--ink-soft);max-width:440px;margin:0 auto 22px">Enter your email and we'll reveal your intention, your matched stones — and send the full reading plus <strong>HK$80 off</strong> your first piece.</p>
+    <form class="capture-form" onsubmit="event.preventDefault(); renderResult();">
+      <input type="email" required placeholder="Your email" autofocus>
+      <button class="btn btn-primary" type="submit">Reveal my reading</button>
+    </form>
+    <small style="display:block;margin-top:14px;color:var(--ink-soft)">
+      No spam — one or two thoughtful emails a month. <a href="#" style="text-decoration:underline" onclick="event.preventDefault(); renderResult()">Skip, just show me</a>
+    </small>
+  </div>`;
+}
+
+function renderResult() {
+  const key = topIntent();
+  const intent = INTENTIONS[key];
+  const picks = PRODUCTS.filter(p => p.intentions.includes(key)).slice(0, 4);
+  stage.innerHTML = `<div>
+    <div class="center">
+      <span class="quiz-result-badge">Your intention</span>
+      <h2 class="display" style="font-size:clamp(26px,4.5vw,36px)">${intent.name}</h2>
+      <p style="color:var(--ink-soft);max-width:480px;margin:10px auto 6px">${intent.desc}</p>
+      <p style="font-size:13.5px;color:var(--teal);font-weight:600;margin-bottom:26px">Your HK$80 code: <strong>INNERBLISS-QUIZ</strong> (mocked in prototype)</p>
+    </div>
+    <div class="product-grid">${picks.map(productCard).join("")}</div>
+    <div class="center mt-3">
+      <a class="btn btn-primary btn-lg" href="collection.html?intent=${key}">See everything for ${intent.name} →</a>
+      <p style="margin-top:14px"><a href="quiz.html" style="color:var(--ink-soft);text-decoration:underline;font-size:14px">Retake the quiz</a></p>
+    </div>
+  </div>`;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+renderStep();
+</script>
+</body>
+</html>
