@@ -19,8 +19,8 @@
 </section>
 
 <div class="wrap collection-layout">
-  <aside class="filter-rail">
-    <h3>Refine</h3>
+  <details class="filter-rail" id="filter-rail" open>
+    <summary><h3>Refine</h3><span class="filter-caret">▾</span></summary>
     <div class="filter-group">
       <h4>Intention</h4>
       <div class="chipset" id="chips-intent"></div>
@@ -36,7 +36,7 @@
       <label><input type="radio" name="price" value="150-300"> HK$150–300</label>
       <label><input type="radio" name="price" value="300-99999"> Over HK$300</label>
     </div>
-  </aside>
+  </details>
   <main>
     <div class="result-count" id="result-count"></div>
     <div class="product-grid" id="grid-col" style="grid-template-columns:repeat(2,1fr)"></div>
@@ -61,6 +61,9 @@
 <script src="js/main.js"></script>
 <script>
 renderChrome("shop");
+
+// On phones the filter rail stacks above the grid — start it collapsed so products are in the first scroll
+if (window.matchMedia("(max-width: 899px)").matches) document.getElementById("filter-rail").removeAttribute("open");
 
 const params = new URLSearchParams(location.search);
 

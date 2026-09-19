@@ -97,7 +97,7 @@ function addToCart(id, silent) {
   const line = c.find((l) => l.id === id);
   if (line) line.qty += 1; else c.push({ id, qty: 1 });
   cartSet(c);
-  if (!silent) { toast("Added to your ritual ✨"); openCart(); }
+  if (!silent) openCart();
 }
 function changeQty(id, d) {
   let c = cartGet();
@@ -176,5 +176,6 @@ function initStickyATC() {
   const bar = document.getElementById("sticky-atc");
   const anchor = document.getElementById("atc-main");
   if (!bar || !anchor || !("IntersectionObserver" in window)) return;
-  new IntersectionObserver(([e]) => bar.classList.toggle("show", !e.isIntersecting), { threshold: 0 }).observe(anchor);
+  // only once the button has been scrolled past — not while it's still below the first fold
+  new IntersectionObserver(([e]) => bar.classList.toggle("show", !e.isIntersecting && e.boundingClientRect.top < 0), { threshold: 0 }).observe(anchor);
 }
