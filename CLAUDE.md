@@ -1,7 +1,7 @@
 # Inner Bliss Designs — Website Relaunch
 
 ## Project Status
-- **Current Phase:** First draft complete and pushed to GitHub — full research pack, Shopify playbook, and working 7-page redesign prototype. Three feedback rounds from Michael incorporated. Awaiting Vercel connection + review by Yina (co-owner).
+- **Current Phase:** First draft complete and pushed to GitHub — full research pack, Shopify playbook, and working 7-page redesign prototype. Three feedback rounds from Michael incorporated, plus a full mobile audit with four polish fixes (commit `58883f6`). Awaiting Vercel connection + review by Yina (co-owner).
 - **Last Updated:** 19 September 2026
 - **Repo:** https://github.com/cavecap-byte/inner-bliss-relaunch (private, branch `main`)
 - **Deployment:** Vercel to be connected by Michael (import repo, Framework `Other`, **Root Directory = `site`**, no build command). Auto-deploys from `main` once connected.
@@ -54,9 +54,10 @@ site/                        the prototype (deploy root for Vercel)
 - **Workshop ticker** under hero: subtle (cream bg, muted bronze text) — round-4 feedback said the earlier bronze band was too dominant. Pauses on hover, static under reduced-motion.
 - **Header:** logo = cropped infinity mark + text wordmark (full logo's text illegible at header size); full logo in footer. Nav labels one line each, never two.
 - Currency always dual: `HK$X` + `≈ US$Y` (rate 7.82 in main.js). Free-ship ladder: HK over HK$400 / flat US$12 / free over US$120 — **proposal, needs margin validation**.
+- **Mobile behaviors (settled after mobile audit, don't regress):** no toast on add-to-cart — the cart drawer opening IS the confirmation (a toast covered its checkout button); PDP sticky add-to-cart appears only after scrolling *past* the main button, never on load (anti-pushy, matches round-3 feedback); collection filter rail is a `<details>` starting collapsed on mobile so products sit in the first scroll (desktop: always open, summary inert); tap-target sizes bumped under `@media (pointer: coarse)`. On the live Shopify store these map to Impulse theme settings, not custom code.
 
 ## Verification workflow
-Headless Chromium via `playwright-core` + cached browser at `~/Library/Caches/ms-playwright/chromium_headless_shell-1243/...` (scripts in session scratchpad: shot2.js, final.js, interact.js). Check every page desktop 1280px + mobile 390px for pageerrors; Lighthouse via `npx lighthouse` with `CHROME_PATH` pointed at the Playwright "Google Chrome for Testing" binary. Last scores (homepage, mobile-sim): **Perf 90 · A11y 95 · SEO 100 · TBT 0ms · CLS 0**.
+Headless Chromium via `playwright-core` + cached browser at `~/Library/Caches/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-mac-arm64/chrome-headless-shell` (`npm install playwright-core` in the session scratchpad, scripts live there too — they don't persist between sessions, rewrite as needed). Check every page desktop 1280px + mobile 390px **and 320px** for pageerrors + horizontal overflow (`document.documentElement.scrollWidth > clientWidth`); also exercise hamburger nav, cart drawer, sticky ATC, and collection filters. Caveat: full-page screenshots show blank boxes where `loading="lazy"` images haven't scrolled into view — artifact, not a bug. Lighthouse via `npx lighthouse` with `CHROME_PATH` pointed at the Playwright "Google Chrome for Testing" binary. Last scores (homepage, mobile-sim): **Perf 90 · A11y 95 · SEO 100 · TBT 0ms · CLS 0**. Mobile audit 19 Sep 2026: all 7 pages clean at 390px and 320px.
 
 ## Key facts from research (for quick reference)
 - Store currency HKD (median item HK$272 ≈ US$35); 24% of live listings out of stock; ~50 crystal-meaning pages exist but orphaned; Judge.me installed but no reviews displayed anywhere.
