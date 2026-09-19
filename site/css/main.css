@@ -476,7 +476,7 @@ body.cart-open .cart-drawer { transform: translateX(0); }
 /* Utility */
 .mt-2 { margin-top: 16px; } .mt-3 { margin-top: 28px; }
 .note-proto {
-  background: #fdf3d7; border: 1px solid #ecd9a0; color: #6b5620; font-size: 12.5px;
-  padding: 8px 14px; text-align: center;
+  background: #fdf3d7; border: 1px solid #ecd9a0; color: #6b5620; font-size: 13px;
+  padding: 9px 16px; text-align: center; letter-spacing: 0.02em;
 }
 .note-proto a { text-decoration: underline; font-weight: 600; }
