@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Thinking Behind This Prototype — Inner Bliss Designs</title>
+<meta name="description" content="Why this redesign exists: findings from the current innerblissdesigns.com, what successful comparable stores do differently, and what this first draft changes.">
+<link rel="stylesheet" href="css/main.css">
+<style>
+  .rat-wrap { max-width: 820px; margin: 0 auto; padding: 0 20px; }
+  .finding { background: var(--cream); border-radius: var(--radius); padding: 22px 24px; box-shadow: var(--shadow-sm); margin-bottom: 14px; }
+  .finding h3 { font-size: 17px; margin-bottom: 8px; }
+  .finding h3 span { color: var(--bronze); margin-right: 8px; }
+  .finding p { font-size: 14.5px; color: var(--ink-soft); margin-bottom: 8px; }
+  .finding p:last-child { margin-bottom: 0; }
+  .finding .vs { font-size: 13.5px; background: var(--teal-tint); border-radius: 10px; padding: 10px 14px; color: var(--teal-deep); }
+  .change-list { list-style: none; }
+  .change-list li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(34,48,58,0.08); font-size: 14.5px; color: var(--ink-soft); }
+  .change-list li::before { content: "✦"; color: var(--bronze); flex: 0 0 auto; }
+  .change-list li strong { color: var(--ink); }
+  .rat-note { background: #fdf3d7; border: 1px solid #ecd9a0; border-radius: var(--radius); padding: 18px 20px; font-size: 14px; color: #6b5620; }
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="collection-hero">
+  <div class="wrap">
+    <nav class="breadcrumbs"><a href="index.html">Prototype</a> / <span>The thinking behind it</span></nav>
+    <h1>Why this redesign, and what it changes</h1>
+    <p>A short, honest summary of what we found on the current innerblissdesigns.com, how the most successful comparable shops work, and what this first draft does about it. Written for review — nothing here is live or final.</p>
+  </div>
+</section>
+
+<main class="rat-wrap" style="padding-top:40px">
+
+  <span class="kicker">Part 1 · Findings</span>
+  <h2 class="display" style="font-size:clamp(24px,3.6vw,32px);margin-bottom:6px">What holds the current site back</h2>
+  <p style="color:var(--ink-soft);margin-bottom:24px">The shop and the craft are not the problem — the products, the story and even most of the content already exist. These seven things stand between them and growth. For each: what we saw, and what the successful shops in this space (Conscious Items ≈ US$200k/month, Tiny Rituals, House of Intuition) do instead.</p>
+
+  <div class="finding">
+    <h3><span>1</span>Prices in HK$ look 8–10× more expensive abroad</h3>
+    <p>The store shows HKD, often as a plain "$". An overseas visitor sees a bracelet at "$285" and reads US$285 — for a ~US$36 piece. On top of that, shipping messages contradict each other ("free worldwide" vs "free over USD 300"), and US$300 is about 8.5× the typical item price, so the offer never helps anyone.</p>
+    <p class="vs">Successful shops show every visitor their own currency automatically and set the free-shipping bar just above a two-item basket (US$79–125). Unclear extra costs are the single biggest reason carts get abandoned (40% — Baymard research).</p>
+  </div>
+
+  <div class="finding">
+    <h3><span>2</span>No reviews are visible — although they exist</h3>
+    <p>The review app (Judge.me) is installed and paid for, but no stars appear on products and no reviews on product pages. To a first-time visitor the shop looks untested.</p>
+    <p class="vs">Going from 0 to just 5 visible reviews raises the likelihood of purchase by ~270% (Northwestern University research) — the effect is even stronger for higher-priced pieces. Conscious Items shows its 4.9★ rating four times on the homepage alone.</p>
+  </div>
+
+  <div class="finding">
+    <h3><span>3</span>Product pages don't say what a piece is <em>for</em></h3>
+    <p>A best-seller like the Lapis Lazuli bracelet has beautiful photos but no meaning, no benefit, no ritual, no sizing help on the page — and "You may also like" recommends the same product back to itself.</p>
+    <p class="vs">The winners' product pages read like a small ceremony: an emotional headline, what each stone does, an affirmation, "how to use it", then reviews and a "complete the ritual" set. That storytelling is what justifies handmade prices.</p>
+  </div>
+
+  <div class="finding">
+    <h3><span>4</span>The shop is organised by mineral, not by what people need</h3>
+    <p>60+ collections named Abalone…Tourmaline, navigated A–E / F–O / P–Z. But nobody searches "botswana agate" — people search "crystals for anxiety", "protection bracelet", "gift for a new beginning".</p>
+    <p class="vs">Every leading shop sells by <strong>intention</strong> first — Protection, Calm, Love, Abundance — with the crystal A–Z as a second layer. It is at once the navigation, the copywriting and the Google strategy.</p>
+  </div>
+
+  <div class="finding">
+    <h3><span>5</span>~50 crystal-meaning pages already written — but invisible</h3>
+    <p>A real treasure: about fifty meaning pages (amethyst, citrine, selenite…) already exist on the site. But they sit at hidden URLs, unlinked from any collection or product, so neither visitors nor Google find them.</p>
+    <p class="vs">Energy Muse built the same content into a linked "crystal meanings" hub and grew organic traffic ~20×. The work is already done here — it only needs to be connected.</p>
+  </div>
+
+  <div class="finding">
+    <h3><span>6</span>The homepage leads with poetry, not with the shop</h3>
+    <p>"Be your captain — learn to navigate within" is beautiful, but a new visitor sees no products, no prices and no reason to stay in the first screen. The newsletter invitation hides at the very bottom.</p>
+    <p class="vs">The successful pattern: a clear one-line promise, best-sellers with prices within the first scroll, and a concrete welcome offer for the mailing list. Mission and story follow immediately after — they are not dropped, just not first.</p>
+  </div>
+
+  <div class="finding">
+    <h3><span>7</span>The site is heavier and slower than it needs to be</h3>
+    <p>The homepage alone ships 554&nbsp;KB of code and 59 scripts before a single image, from accumulated apps and page-builder layers. Speed is not cosmetic: controlled tests (Vodafone, Rakuten) tie faster pages directly to +8–33% more sales.</p>
+    <p class="vs">Shopify itself is fast — the fix is pruning the app/script layer, not changing platform. Also: 24% of listings are out of stock and little new has been published since 2023, which quietly tells returning visitors nothing is happening.</p>
+  </div>
+
+  <div style="height:34px"></div>
+
+  <span class="kicker">Part 2 · This first draft</span>
+  <h2 class="display" style="font-size:clamp(24px,3.6vw,32px);margin-bottom:6px">What the prototype changes</h2>
+  <p style="color:var(--ink-soft);margin-bottom:18px">Everything below is already working in this preview — built with the shop's real products, prices, photos and logo.</p>
+
+  <ul class="change-list">
+    <li><div><strong>Honest, readable pricing:</strong> every price shows HK$ with the approximate US$ next to it, and one single shipping promise replaces the contradictions (free HK over HK$400 · flat US$12 worldwide · free over US$120 — a proposal to validate against margins).</div></li>
+    <li><div><strong>Shop by intention:</strong> eight intentions (Protection, Calm, Love, Abundance, Energy, Grounding, Intuition, New Beginnings) as the primary way in, with jewelry / candles & rituals / stones and filters underneath. Products renamed to carry their purpose — "Guardian's Eye Protection Bracelet" instead of a mineral list.</div></li>
+    <li><div><strong>Product pages that tell the story:</strong> benefit headline, each stone's meaning, an affirmation, "your ritual", sizing inline, a transparent shipping table, reviews, and a "complete the ritual" set — plus a sticky add-to-cart on phones.</div></li>
+    <li><div><strong>Reviews everywhere</strong> (illustrative for now): stars on every card, a review wall on the homepage, full reviews on the product page — showing what it looks like once the real Judge.me reviews are switched on.</div></li>
+    <li><div><strong>A 2-minute crystal quiz:</strong> five gentle questions → your intention → matched pieces, with results by email. In this niche, quizzes convert 40–70% of takers to the mailing list vs ~4% for popups.</div></li>
+    <li><div><strong>Crystal Meanings glossary:</strong> the ~50 existing meaning pages get a proper home — an A–Z index, and each entry linking to the pieces that carry the stone (Amethyst is the built-out example).</div></li>
+    <li><div><strong>The mission, visible:</strong> Yina & Josh's own words over their sunset-sea imagery right after the best-sellers, the certified-healer story, the charity commitment, and a "join the crew" letter that leads with belonging — the welcome gift comes second.</div></li>
+    <li><div><strong>Workshops always in sight:</strong> a quiet moving line under the hero with upcoming dates (samples for now — later fed from the real booking calendar), plus workshops as a first-class menu item.</div></li>
+    <li><div><strong>Speed as a feature:</strong> this prototype ships zero frameworks and scores 90+ on Google's performance tests with instant interaction — the bar the real store should aim for.</div></li>
+  </ul>
+
+  <div style="height:26px"></div>
+
+  <div class="rat-note">
+    <strong>What is illustrative in this draft:</strong> review counts and quotes, the HK$80 welcome offer, workshop dates, and the shipping thresholds. All of these are placeholders showing the target experience — the real versions come from Judge.me, Klaviyo, the booking calendar, and a margin check. Nothing on the live store has been changed.
+  </div>
+
+  <div class="center" style="padding:36px 0 10px">
+    <a class="btn btn-primary btn-lg" href="index.html">Back to the prototype →</a>
+  </div>
+
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/products-data.js"></script>
+<script src="js/main.js"></script>
+<script>renderChrome("");</script>
+</body>
+</html>

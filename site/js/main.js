@@ -12,7 +12,7 @@ function renderChrome(active) {
   const header = document.getElementById("site-header");
   if (header) {
     header.innerHTML = `
-      <div class="note-proto">Design prototype for innerblissdesigns.com — review counts, offers and event dates are illustrative examples.</div>
+      <div class="note-proto">Design prototype for innerblissdesigns.com — <a href="rationale.html">read the thinking &amp; findings behind it →</a></div>
       <div class="announce">Free HK delivery over <strong>HK$400</strong> &nbsp;·&nbsp; Flat US$12 worldwide &nbsp;·&nbsp; <strong>Free worldwide over US$120</strong></div>
       <div class="site-header">
         <div class="header-inner">
