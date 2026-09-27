@@ -1,64 +1,64 @@
 # Inner Bliss Designs — Website Relaunch
 
 ## Project Status
-- **Current Phase:** First draft complete and pushed to GitHub — full research pack, Shopify playbook, and working 7-page redesign prototype. Three feedback rounds from Michael incorporated, plus a full mobile audit with four polish fixes (commit `58883f6`). Awaiting Vercel connection + review by Yina (co-owner).
-- **Last Updated:** 19 September 2026
-- **Repo:** https://github.com/cavecap-byte/inner-bliss-relaunch (private, branch `main`)
-- **Deployment:** Vercel to be connected by Michael (import repo, Framework `Other`, **Root Directory = `site`**, no build command). Auto-deploys from `main` once connected.
-- **Next Steps:** Vercel import + send preview link to Yina · replace illustrative data with real sources (Judge.me reviews, real welcome offer, workshop dates from their booking calendar, margin-check the shipping ladder) · optional founder portrait in the mission band · then start Week-1 quick wins on the live Shopify store per `playbook/shopify-implementation.md`
+- **Current Phase:** v2 **festive-season draft** built from Yina's feedback (27 Sep 2026) — ready for the in-person meeting with Yina. v1 (Shopify-redesign prototype) archived in `archive/site-v1-2026-09-19/` and on GitHub (`main`, last push 19 Sep).
+- **Last Updated:** 27 September 2026
+- **Big change (Yina, Sept 2026):** owners terminated their expensive main website; basic Shopify kept only for the URL, most apps paused. Agreed direction: new AI-built site **without Shopify**, lean and low-cost, ad budget ~HK$1–2k/month as a test. Focus = **cash in on the festive season** (Oct–Dec: workshops, gifts, private/Christmas parties), not a long-term vision.
+- **Repo:** https://github.com/cavecap-byte/inner-bliss-relaunch (private). ⚠️ The local folder is **not** a git checkout — v2 has not been pushed.
+- **Deployment:** **Netlify** (free plan allows commercial use; Vercel Hobby does not). `netlify.toml` publishes `site/`; `site/_redirects` maps old Shopify URLs. Drag-and-drop of `site/` also works.
+- **Next Steps:** meeting with Yina using `site/feedback.html` → she supplies the yellow placeholders (service prices/durations, workshop dates, voucher amounts, delivery fee & Christmas cut-offs, tea/sage/palo santo/cedar products, real testimonials, shop address/hours, DIY/Designer bracelet assignments) → fill in → push + deploy to Netlify → point domain → Google Business Profile → ad test. **Before Shopify is cancelled:** self-host all product photos (the draft hot-links Shopify's CDN), keep `tools/data/products_*.json`, export customers.
 
 ## Project Goal
-Advise the owners of innerblissdesigns.com (HK crystal jewelry / spiritual-wellness Shopify store, flat sales for ~2 years). Michael is an advisor and minority investor. Deliverables: deep audit of the current site, competitor research, growth strategy, and a high-fidelity static prototype of the redesigned store to align the owners before touching the live Shopify site. **The prototype is a design/UX demonstration — the real store stays on Shopify; every prototype change maps to Shopify steps in the playbook.**
+Advise the owners of innerblissdesigns.com (HK crystal / healing practice in Mui Wo, flat sales for years). Michael is an advisor and minority investor. v1 delivered the research pack + a Shopify-redesign prototype. **v2 is the site itself: a lean static site where orders and bookings go to WhatsApp and payment is FPS / PayMe / Alipay** (their existing manual process, published on their old site) — zero platform cost.
 
 ## Context on the owners (matters for all design decisions)
 - Josh & Yina Hyder, certified healers, founded 2022 after Yina's postnatal-depression journey. Physical shop + atelier in Mui Wo, Lantau Island.
 - **Very spiritual and personal — the shop is secondary to their healing mission.** Design must lead with warmth/mission, never with discounts or hard-sell (see feedback round 3). Michael pushes for functionality/speed; the design must hold both.
 - Brand DNA: bronze infinity logo, golden sunset-over-water imagery, nautical "navigate within" language ("Wheel of Inner Bliss", "join the crew").
+- Yina's own evidence: years of pushing shop visitors, social followers and workshop guests to the webshop produced almost no orders — their people buy experiences and relationship. Hence v2 leads with services, workshops and gifts; jewellery is a curated shop, not the centrepiece.
+- Yina reads with care and brings her own (AI-assisted) research; her customer knowledge is the tie-breaker. Changes to her menu/labels get flagged as questions on `feedback.html`, never silently overridden.
 
 ## Tech Stack
-- Prototype: plain static HTML/CSS/JS, zero frameworks, no build step. Open `site/index.html` or serve `site/` with any static server.
-- Fonts: system stacks only. Images: hot-linked from Shopify CDN with `width=`/`quality=` params; logo assets extracted locally to `site/assets/`.
-- Product data: `site/js/products-data.js` — 32 real products (real HKD prices, real images) adapted from the live store's `products.json`; names rewritten intention-led. **Ratings/review counts are illustrative placeholders.**
-- Live store (not touched): Shopify, Impulse theme v8.1.0, apps: Klaviyo, Judge.me, Avada SEO, PageFly, appointments.
+- Plain static HTML/CSS/JS, zero frameworks, no build step. Open `site/index.html` or serve `site/` with any static server.
+- Fonts: system stacks only. Images: hot-linked from Shopify CDN via `img(url, width)` (adds `width=`/`quality=70`; CDN serves WebP ≈55 KB vs ≈800 KB PNG). **Must be self-hosted before Shopify is cancelled.**
+- Orders: cart (localStorage `ib-cart-v2`, lines keyed by product + chosen options) → "Send order on WhatsApp" builds a pre-written message to `SHOP.whatsapp` (+852 6504 6384, their published business number). Bookings/questions use `wa(text)` links everywhere.
+- Data: `js/site-data.js` (SHOP config, SERVICES, WORKSHOPS, EVENTS, IMG) · `js/products-data.js` (37 real products + CATEGORIES/INTENTIONS/VOUCHERS; generated by `tools/gen_products.py` from `tools/data/products_*.json`).
 
 ## Project Structure
 ```
-CLAUDE.md                    this file
+CLAUDE.md / README.md        this file / overview
+netlify.toml                 publish = "site"
+archive/site-v1-2026-09-19/  v1 Shopify-redesign prototype (quiz, crystal guide, rationale page)
 logs/                        session logs
-README.md                    overview + honesty notes (what's illustrative)
-research/
-  01-site-audit.md           current-site audit, 9 ranked issues
-  02-competitor-teardowns.md 6 store teardowns + 12 winner patterns
-  03-benchmarks-evidence.md  CRO/perf evidence, all claims sourced + flagged
-  04-strategy.md             positioning, 7 moves, KPIs, 90-day roadmap
-playbook/
-  shopify-implementation.md  Week-1 quick wins vs structural changes, mapped to Shopify admin
-site/                        the prototype (deploy root for Vercel)
-  index.html                 homepage
-  collection.html            intentions + ?intent=<key> + ?group=jewelry|rituals|stones
-  product.html               rebuilt PDP (Guardian's Eye bracelet, product id 1)
-  quiz.html                  5-question quiz → email gate → picks
-  guide.html                 "Crystal Meanings" glossary hub + Amethyst sample entry
-  about.html                 story, workshops, healing sessions
-  rationale.html             findings + what-this-draft-changes (linked from top banner, for Yina)
-  css/main.css               single stylesheet, design tokens in :root
-  js/main.js                 shared chrome (header/footer/cart drawer/toast), renderChrome(active)
-  js/products-data.js        product + intention data (regenerate: scratchpad gen_products.py)
-  assets/                    logo-mark.png (cropped infinity), logo-full.png
+research/, playbook/         v1 research pack + Shopify playbook (playbook now largely moot)
+tools/gen_products.py        regenerates site/js/products-data.js (curated list inside); tools/data = last products.json
+site/                        the v2 site (deploy root)
+  index.html                 festive home: hero · upcoming dates · festive gifts · services · mission+quotes · visit
+  services.html              7 services (#slug anchors), book via WhatsApp
+  shop.html                  ?cat= &sub= &style= (bracelets: zodiac|designer|diy) &intent= ; ?by=intention = tiles
+  product.html               ?id=N — "At a glance" box first, options (required ones must be chosen), story folded
+  workshops.html             3 workshops, dates by month (#dates), private/Christmas events (#private)
+  gifts.html                 festive gift guide: price bands, experiences, vouchers (#vouchers), corporate (#teams)
+  about.html, contact.html   short story; WhatsApp/visit/email + delivery & payment (#delivery)
+  feedback.html              FOR THE MEETING: Yina's quotes → changes, yellow-item checklist, decisions, launch plan
+  _redirects                 old Shopify URLs → new pages
+  css/main.css  js/main.js   single stylesheet (tokens in :root); shared chrome, cart, cards, events, sticky ATC
 ```
 
-## Design System (settled through 3 feedback rounds — don't regress these)
-- **Palette:** warm sand/cream base, **bronze `#a06428`** (from their logo) for kickers/accents, deep sea-teal `#206059`/`#163f40` for CTAs/footer only. Golden-hour glow on hero. NOT cool-teal-dominant (round-3 feedback: read too commercial, like Conscious Items).
-- **Type:** serif display (Iowan Old Style stack) + system sans. Italic serif for spiritual voice (mission quotes, affirmations).
-- **Mission-first-but-shop-functional:** bestsellers with prices in first scroll, then the founders' mission band (their sunset image + their own words + charity line) within two scrolls. Email capture leads with belonging ("Sail with us, inward"), offer second.
-- **Workshop ticker** under hero: subtle (cream bg, muted bronze text) — round-4 feedback said the earlier bronze band was too dominant. Pauses on hover, static under reduced-motion.
-- **Header:** logo = cropped infinity mark + text wordmark (full logo's text illegible at header size); full logo in footer. Nav labels one line each, never two.
-- **Top bars:** the prototype note (`.note-proto`) and announcement bar (`.announce`) share identical typography — 13px, 0.02em letter-spacing, 9px/16px padding. Keep them in sync if either changes.
-- Currency always dual: `HK$X` + `≈ US$Y` (rate 7.82 in main.js). Free-ship ladder: HK over HK$400 / flat US$12 / free over US$120 — **proposal, needs margin validation**.
-- **Mobile behaviors (settled after mobile audit, don't regress):** no toast on add-to-cart — the cart drawer opening IS the confirmation (a toast covered its checkout button); PDP sticky add-to-cart appears only after scrolling *past* the main button, never on load (anti-pushy, matches round-3 feedback); collection filter rail is a `<details>` starting collapsed on mobile so products sit in the first scroll (desktop: always open, summary inert); tap-target sizes bumped under `@media (pointer: coarse)`. On the live Shopify store these map to Impulse theme settings, not custom code.
+## Design System (v2 — don't regress)
+- **Palette:** warm sand/cream base, **bronze `#a06428`** kickers, sea-teal `#206059`/`#163f40` for CTAs/footer, **festive red `#8c3b2e`** only for the festive layer (hero em, "Festive Gifts ✦" nav, badges, vouchers).
+- **Type:** serif display (Iowan Old Style stack) + system sans; italic serif for the founders' voice.
+- **IA = Yina's menu map:** Services · Shop · Workshops · Festive Gifts ✦ · About · Contact. Desktop hover/focus dropdowns; mobile `<details>` with "+" like her map. **Max 2 menu levels** — Zodiac/Designer/DIY are chips on the Bracelets page; *Shop by intention* filters across all categories. "Goodies" renamed "Shop" and Candles added (not in her map) — both flagged as open questions.
+- **Placeholders:** every unconfirmed fact is `<mark class="tbc">` (yellow); `tbc()` helper in JS. Top-bar button toggles `body.hide-tbc` (persisted in localStorage `ib-tbc`). Never present an unconfirmed price/date/quote without it.
+- **Festive layer** (removable after the season): home hero + dates, announce bar text, gifts.html, "Festive Gifts ✦" nav item, festive badge. The rest is evergreen.
+- **Product page:** "At a glance" (Good for · Stones/What's in it · For who — from Yina's own "For Who" copy) before options; story/care/delivery collapsed. No star ratings (no review system any more) — real testimonials to come from Yina.
+- **Top bars:** `.note-proto` and `.announce` share typography (13px, 0.02em, 9px/16px padding) via one rule.
+- **Mobile behaviours kept from v1:** no toast on add (the drawer opening is the confirmation); sticky add-to-order appears only after scrolling *past* the main button (scroll listener, not IntersectionObserver — a jump to top must hide it); tap targets bumped under `@media (pointer: coarse)`. Chip rows scroll horizontally on phones.
+- `img { height: auto }` is required — the width/height attributes otherwise override `aspect-ratio`.
+- Avoid health claims in names/copy (e.g. "Anti-Anxiety & Depression" → "Calm Mind Set") — ad platforms reject them.
 
 ## Verification workflow
-Headless Chromium via `playwright-core` + cached browser at `~/Library/Caches/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-mac-arm64/chrome-headless-shell` (`npm install playwright-core` in the session scratchpad, scripts live there too — they don't persist between sessions, rewrite as needed). Check every page desktop 1280px + mobile 390px **and 320px** for pageerrors + horizontal overflow (`document.documentElement.scrollWidth > clientWidth`); also exercise hamburger nav, cart drawer, sticky ATC, and collection filters. Caveat: full-page screenshots show blank boxes where `loading="lazy"` images haven't scrolled into view — artifact, not a bug. Lighthouse via `npx lighthouse` with `CHROME_PATH` pointed at the Playwright "Google Chrome for Testing" binary. Last scores (homepage, mobile-sim): **Perf 90 · A11y 95 · SEO 100 · TBT 0ms · CLS 0**. Mobile audit 19 Sep 2026: all 7 pages clean at 390px and 320px.
+Headless Chromium via `playwright-core` + cached browser at `~/Library/Caches/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-mac-arm64/chrome-headless-shell` (`npm install playwright-core` in the session scratchpad, scripts live there too — they don't persist between sessions, rewrite as needed). Check every page desktop 1280px + mobile 390px **and 320px** for pageerrors + horizontal overflow (`document.documentElement.scrollWidth > clientWidth`); also exercise mobile menu + desktop dropdowns, required options on the PDP, cart + WhatsApp message (stub `window.open`), zodiac sign → photo swap, shop chips, vouchers, tbc toggle, sticky ATC incl. jump-to-top. v2 (27 Sep 2026): 17 URLs × 3 widths clean, all interaction checks pass. Caveat: full-page screenshots show blank boxes where `loading="lazy"` images haven't scrolled into view — artifact, not a bug. Lighthouse via `npx lighthouse` with `CHROME_PATH` pointed at the Playwright "Google Chrome for Testing" binary. v1 Lighthouse (homepage, mobile-sim): Perf 90 · A11y 95 · SEO 100 — not yet re-measured for v2.
 
 ## Key facts from research (for quick reference)
 - Store currency HKD (median item HK$272 ≈ US$35); 24% of live listings out of stock; ~50 crystal-meaning pages exist but orphaned; Judge.me installed but no reviews displayed anywhere.

@@ -1,5 +1,7 @@
 # Inner Bliss Designs — Website Relaunch
 
+> **Update 27 Sep 2026 — v2 festive-season draft.** After Yina's feedback (main site terminated, leaving Shopify, lean budget) `site/` is now a lean static site built around her menu: Services · Shop · Workshops · Festive Gifts · About · Contact. Orders and bookings go to WhatsApp and are paid by FPS / PayMe / Alipay — no platform fees. Start with **`site/feedback.html`** (her feedback → what changed, what's still needed, decisions). Yellow highlights on the site = placeholders for Yina to confirm. Deploy: Netlify (`netlify.toml`). The v1 prototype below is archived in `archive/site-v1-2026-09-19/`; the Shopify playbook is largely moot now.
+
 Research, strategy and a working redesign prototype for [innerblissdesigns.com](https://innerblissdesigns.com), prepared 2026-09 for the owners' advisor. Goal: reverse two flat years by fixing the site's merchandising, information architecture and conversion mechanics.
 
 ## The 60-second version

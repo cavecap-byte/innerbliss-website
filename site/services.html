@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Healing Sessions in Mui Wo & Online — Reiki, Akashic Records, Crystal Healing | Inner Bliss</title>
+<meta name="description" content="Crystal healing, Reiki, Akashic Records readings, kinesiology, sound baths, women's circles and tarot with certified healers in Mui Wo, Lantau Island — or online.">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="breadcrumbs"><a href="index.html">Home</a> / <span>Services</span></nav>
+    <h1>Healing sessions</h1>
+    <p>One-to-one and small-group sessions with certified healers Yina and Josh — in person at our Mui Wo atelier, or online. Book in one WhatsApp message.</p>
+    <div class="cred-row">
+      <span class="cred">🎓 Certified Crystal Healer (IICT &amp; IEHA)</span>
+      <span class="cred">🙏 Reiki &amp; Akashic Records — Yina</span>
+      <span class="cred">🧠 Neuro-Energetic Kinesiology — Josh</span>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="service-cards" id="service-cards"></div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="private-band">
+      <div>
+        <span class="kicker" style="color:var(--gold-soft)">A gift that stays with someone</span>
+        <h2>Give a session this season</h2>
+        <p>Gift vouchers work for any session, workshop or the shop — sent to you on WhatsApp, ready to print or forward.</p>
+      </div>
+      <a class="btn btn-lg" href="gifts.html#vouchers">See gift vouchers →</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/site-data.js"></script>
+<script src="js/products-data.js"></script>
+<script src="js/main.js"></script>
+<script>
+renderChrome("services");
+document.getElementById("service-cards").innerHTML = SERVICES.map(s => `
+  <article class="service-card" id="${s.slug}">
+    <div class="sc-head"><span class="glyph">${s.glyph}</span>
+      <div><h3>${s.name}</h3>${s.with ? `<span class="with">with ${s.with}</span>` : ""}</div></div>
+    <p>${s.line}</p>
+    <div class="meta">${tbc(s.meta)} · ${tbc("HK$ price")}</div>
+    <div class="btn-row">
+      <a class="btn btn-primary btn-sm btn-wa" href="${wa(`Hi Yina! I'd like to book a ${s.name} session. My preferred days/times: `)}" target="_blank" rel="noopener">${WA_ICON} Book on WhatsApp</a>
+      <a class="btn btn-ghost btn-sm" href="${wa(`Hi Yina! I have a question about ${s.name}: `)}" target="_blank" rel="noopener">Ask a question</a>
+    </div>
+  </article>`).join("");
+</script>
+</body>
+</html>

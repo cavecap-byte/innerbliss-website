@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop — Crystal Jewellery, Tumbled Stone Sets, Smudging & Candles | Inner Bliss</title>
+<meta name="description" content="Handmade crystal bracelets, necklaces and earrings, tumbled stone sets, smudging kits, crystal candles and incense from Mui Wo, Lantau Island. Order on WhatsApp.">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="breadcrumbs" id="crumbs"></nav>
+    <h1 id="shop-title">Shop</h1>
+    <p id="shop-desc">Handmade in Mui Wo — genuine stones, each chosen with an intention.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div id="intent-tiles"></div>
+  <div class="shop-controls">
+    <div class="chip-row tabs" id="row-cat"></div>
+    <div class="chip-row" id="row-sub"></div>
+    <div class="chip-row" id="row-style"></div>
+    <div class="chip-row" id="row-intent"></div>
+  </div>
+  <div class="result-count" id="result-count"></div>
+  <div class="product-grid" id="grid-shop"></div>
+</div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/site-data.js"></script>
+<script src="js/products-data.js"></script>
+<script src="js/main.js"></script>
+<script>
+renderChrome("shop");
+
+const q = new URLSearchParams(location.search);
+const state = { cat: q.get("cat"), sub: q.get("sub"), style: q.get("style"), intent: q.get("intent"), by: q.get("by") };
+
+function setState(patch) {
+  Object.assign(state, patch);
+  const p = new URLSearchParams();
+  ["cat", "sub", "style", "intent", "by"].forEach(k => state[k] && p.set(k, state[k]));
+  history.replaceState(null, "", "shop.html" + (p.toString() ? "?" + p : ""));
+  render();
+}
+const chip = (label, active, patch) =>
+  `<button class="chip${active ? " active" : ""}" onclick='setState(${JSON.stringify(patch)})'>${label}</button>`;
+
+function render() {
+  const cat = CATEGORIES[state.cat];
+  const intent = INTENTIONS[state.intent];
+
+  // headline + breadcrumbs
+  let title = "Shop", desc = "Handmade in Mui Wo — genuine stones, each chosen with an intention.";
+  if (intent) { title = intent.glyph + " " + intent.name; desc = intent.tag + " — everything we make for this intention, across jewellery, stones and rituals."; }
+  else if (cat) { title = state.sub && cat.subs ? cat.subs[state.sub] : cat.name; desc = cat.desc; }
+  else if (state.by === "intention") { title = "Shop by intention"; desc = "Start with what you need more of — we'll show you the pieces that carry it."; }
+  document.getElementById("shop-title").textContent = title;
+  document.getElementById("shop-desc").textContent = desc;
+  document.title = (intent ? intent.name : title) + " — Inner Bliss";
+  document.getElementById("crumbs").innerHTML = `<a href="index.html">Home</a> / <a href="shop.html">Shop</a>` +
+    (cat ? ` / <a href="shop.html?cat=${state.cat}">${cat.name}</a>` : "") +
+    (cat && state.sub && cat.subs ? ` / <span>${cat.subs[state.sub]}</span>` : "");
+
+  // intention tiles (the "Shop by intention" landing)
+  document.getElementById("intent-tiles").innerHTML = state.by === "intention" && !intent
+    ? `<div class="intent-grid" style="margin-bottom:26px">${Object.entries(INTENTIONS).map(([k, i]) => `
+        <a class="intent-tile g-${k}" href="shop.html?intent=${k}"><span class="glyph">${i.glyph}</span><h3>${i.name}</h3><p>${i.tag}</p></a>`).join("")}</div>` : "";
+
+  // category tabs
+  document.getElementById("row-cat").innerHTML = chip("All", !state.cat, { cat: null, sub: null, style: null }) +
+    Object.entries(CATEGORIES).map(([k, c]) => chip(c.name, state.cat === k, { cat: k, sub: null, style: null, by: null })).join("");
+  // sub-categories (Yina's second menu level)
+  document.getElementById("row-sub").innerHTML = cat && cat.subs
+    ? chip("All " + cat.name.toLowerCase(), !state.sub, { sub: null, style: null }) +
+      Object.entries(cat.subs).map(([k, n]) => chip(n, state.sub === k, { sub: k, style: null })).join("") : "";
+  // bracelet styles: Zodiac / Designer / DIY
+  document.getElementById("row-style").innerHTML = state.cat === "jewellery" && state.sub === "bracelets"
+    ? chip("All bracelets", !state.style, { style: null }) +
+      Object.entries(BRACELET_STYLES).map(([k, n]) => chip(n, state.style === k, { style: k })).join("") : "";
+  // intention filter works across every category
+  document.getElementById("row-intent").innerHTML = `<span class="row-label">Intention</span>` +
+    chip("Any", !state.intent, { intent: null }) +
+    Object.entries(INTENTIONS).map(([k, i]) => chip(i.glyph + " " + i.name, state.intent === k, { intent: k, by: null })).join("");
+
+  let list = PRODUCTS;
+  if (state.cat) list = list.filter(p => p.cat === state.cat);
+  if (state.sub) list = list.filter(p => p.sub === state.sub);
+  if (state.style) list = list.filter(p => p.style === state.style);
+  if (intent) list = list.filter(p => p.intentions.includes(state.intent));
+
+  document.getElementById("result-count").textContent = list.length ? list.length + " handmade piece" + (list.length === 1 ? "" : "s") : "";
+  document.getElementById("grid-shop").innerHTML = list.length ? list.map(productCard).join("") : `
+    <div class="empty-state">
+      ${["tea", "cleansing"].includes(state.cat) && !intent
+        ? `${tbc("Yina to add these products — photos, names and prices.")}<br>They're in the atelier already; until they're online, just ask us.`
+        : "Nothing here yet for this combination — try another intention or category."}
+      <br><a class="btn btn-ghost btn-sm" href="${wa("Hi Inner Bliss! I'm looking for: ")}" target="_blank" rel="noopener">Ask on WhatsApp</a>
+    </div>`;
+}
+render();
+</script>
+</body>
+</html>

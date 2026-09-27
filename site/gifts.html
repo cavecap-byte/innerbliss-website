@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Festive Gift Guide 2026 — Crystal Candles, Jewellery, Workshops & Vouchers | Inner Bliss</title>
+<meta name="description" content="Meaningful Christmas gifts from Mui Wo, Hong Kong: crystal candles, zodiac sets, handmade jewellery, workshop seats and gift vouchers. Order on WhatsApp.">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+<section class="page-hero festive">
+  <div class="wrap split">
+    <div>
+      <nav class="breadcrumbs"><a href="index.html">Home</a> / <span>Festive Gifts</span></nav>
+      <h1>The festive gift guide</h1>
+      <p>Gifts with a stone and an intention behind them — made by hand in Mui Wo. Add what you like, then send your order on WhatsApp.</p>
+      <div class="deadline-box mt-2">
+        <span>🎁 <strong>Free gift wrapping</strong> <mark class="tbc">on every order this season</mark></span>
+        <span>🇭🇰 Order by <mark class="tbc">Fri 18 Dec</mark> for Christmas delivery in Hong Kong</span>
+        <span>✈️ Overseas: order by <mark class="tbc">Fri 4 Dec</mark></span>
+      </div>
+    </div>
+    <img id="gifts-img" alt="Crystal candle with dried orange and cloves" width="700" height="525">
+  </div>
+</section>
+
+<div class="wrap">
+  <nav class="gift-nav" aria-label="Gift guide sections">
+    <a class="chip" href="#under-200">Under HK$200</a>
+    <a class="chip" href="#200-400">HK$200–400</a>
+    <a class="chip" href="#special">Something special</a>
+    <a class="chip" href="#experiences">Experiences</a>
+    <a class="chip" href="#vouchers">Gift vouchers</a>
+    <a class="chip" href="#teams">For teams &amp; clients</a>
+  </nav>
+</div>
+
+<section class="section-tight" id="under-200">
+  <div class="wrap"><span class="kicker">Stocking fillers</span><h2 class="gift-h">Under HK$200</h2><div class="product-grid" id="g-under"></div></div>
+</section>
+<section class="section-tight" id="200-400">
+  <div class="wrap"><span class="kicker">Thoughtful gifts</span><h2 class="gift-h">HK$200–400</h2><div class="product-grid" id="g-mid"></div></div>
+</section>
+<section class="section-tight" id="special">
+  <div class="wrap"><span class="kicker">For someone special</span><h2 class="gift-h">HK$400 and up</h2><div class="product-grid" id="g-high"></div></div>
+</section>
+
+<section class="section-tight" id="experiences">
+  <div class="wrap">
+    <span class="kicker">Give an experience</span><h2 class="gift-h">A seat, a session, a memory</h2>
+    <div class="exp-cards" id="exp-cards"></div>
+  </div>
+</section>
+
+<section class="section-tight" id="vouchers">
+  <div class="wrap">
+    <span class="kicker">Let them choose</span><h2 class="gift-h">Gift vouchers</h2>
+    <p class="section-sub">For any session, workshop or the shop. We send a printable voucher on WhatsApp. Amounts: <mark class="tbc">to confirm</mark></p>
+    <div class="voucher-grid" id="voucher-grid"></div>
+  </div>
+</section>
+
+<section class="section-tight" id="teams">
+  <div class="wrap">
+    <div class="private-band">
+      <div>
+        <span class="kicker" style="color:var(--gold-soft)">Corporate &amp; team gifts</span>
+        <h2>Gifts for your team or clients</h2>
+        <p>Tumbled intention sets, crystal candles or incense — packed with your own card. Tell us the number and budget, and we'll suggest a mix.</p>
+        <ul class="mt-2"><li>From <mark class="tbc">10</mark> gifts</li><li>Your message on every card</li><li>Delivered in Hong Kong</li></ul>
+      </div>
+      <a class="btn btn-lg" id="teams-btn" target="_blank" rel="noopener">Ask for a quote →</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/site-data.js"></script>
+<script src="js/products-data.js"></script>
+<script src="js/main.js"></script>
+<script>
+renderChrome("gifts");
+document.getElementById("gifts-img").src = img(IMG.giftsCandle, 700);
+document.querySelectorAll(".gift-h").forEach(h => h.style.cssText = "font-size:26px;margin-bottom:16px");
+
+const gifts = PRODUCTS.filter(p => p.gift).sort((a, b) => (b.badge === "festive") - (a.badge === "festive") || a.price - b.price);
+renderGrid("g-under", gifts.filter(p => p.price < 200).slice(0, 8));
+renderGrid("g-mid", gifts.filter(p => p.price >= 200 && p.price < 400).slice(0, 8));
+renderGrid("g-high", gifts.filter(p => p.price >= 400));
+
+const candle = WORKSHOPS.find(w => w.slug === "candle-making");
+document.getElementById("exp-cards").innerHTML = `
+  <div class="service-card"><div class="sc-head"><span class="glyph">🕯</span><div><h3>A candle-making seat</h3><span class="with">${fmtHKD(candle.price)} · ${candle.duration}</span></div></div>
+    <p>They pick the date, blend their own scent and take home the candle they made. We send a gift card to hand over.</p>
+    <div class="btn-row"><a class="btn btn-primary btn-sm btn-wa" target="_blank" rel="noopener" href="${wa("Hi Yina! I'd like to gift a candle-making workshop seat. Number of seats: ")}">${WA_ICON} Gift a seat</a></div></div>
+  <div class="service-card"><div class="sc-head"><span class="glyph">📜</span><div><h3>A healing session</h3><span class="with">Reiki · Akashic Records · Crystal Healing</span></div></div>
+    <p>Time to rest and reset with a certified healer — in Mui Wo or online. Use a voucher below, or message us to gift a specific session.</p>
+    <div class="btn-row"><a class="btn btn-ghost btn-sm" href="services.html">See the sessions</a></div></div>`;
+
+document.getElementById("voucher-grid").innerHTML = VOUCHERS.map(v => `
+  <div class="voucher-card"><span class="kicker" style="color:var(--gold-soft);margin:0">Inner Bliss gift voucher</span>
+    <span class="v-amt">${fmtHKD(v.price)}</span><p>${v.subtitle}</p>
+    <button onclick="addToCart(${v.id})">Add to order</button></div>`).join("");
+
+document.getElementById("teams-btn").href = wa("Hi Yina! I'm looking for corporate/team gifts. Number of gifts: \nBudget per gift: \nDelivery date: ");
+</script>
+</body>
+</html>

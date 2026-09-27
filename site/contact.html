@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Us — WhatsApp, Visit Mui Wo, Delivery & Payment | Inner Bliss</title>
+<meta name="description" content="Message Inner Bliss on WhatsApp, visit the atelier in Mui Wo, Lantau Island, and see delivery and payment options (FPS, PayMe, Alipay).">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="breadcrumbs"><a href="index.html">Home</a> / <span>Contact Us</span></nav>
+    <h1>Say hello</h1>
+    <p>The quickest way to reach us is WhatsApp — for orders, bookings, questions, or just to say hi.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap contact-grid" id="contact-grid"></div>
+</section>
+
+<section class="section-tight" id="delivery">
+  <div class="wrap">
+    <span class="kicker">How ordering works</span>
+    <h2 style="font-size:28px;margin-bottom:16px">Delivery &amp; payment</h2>
+    <table class="table-simple" id="delivery-table"></table>
+    <div class="pay-row mt-2"><span>FPS</span><span>PayMe</span><span>Alipay</span><span><mark class="tbc">Card (payment link)</mark></span></div>
+  </div>
+</section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/site-data.js"></script>
+<script src="js/products-data.js"></script>
+<script src="js/main.js"></script>
+<script>
+renderChrome("contact");
+document.getElementById("contact-grid").innerHTML = `
+  <div class="contact-card"><h3>💬 WhatsApp</h3><p>Orders, bookings and questions. We reply within <mark class="tbc">a day</mark>.</p>
+    <a class="btn btn-primary btn-wa mt-2" href="${wa("Hi Inner Bliss! ")}" target="_blank" rel="noopener">${WA_ICON} ${SHOP.whatsappDisplay}</a></div>
+  <div class="contact-card"><h3>📍 Visit the atelier</h3><p><mark class="tbc">Shop address</mark><br>Mui Wo, Lantau Island, Hong Kong</p>
+    <p><mark class="tbc">Opening hours</mark> · or by appointment</p><p>About 40 min by fast ferry from Central Pier 6.</p></div>
+  <div class="contact-card"><h3>✉️ Email &amp; social</h3>
+    <a class="link" href="mailto:${SHOP.email}">${SHOP.email}</a>
+    <a class="link" href="${SHOP.instagram}" target="_blank" rel="noopener">Instagram</a>
+    <a class="link" href="${SHOP.facebook}" target="_blank" rel="noopener">Facebook</a></div>`;
+document.getElementById("delivery-table").innerHTML = `
+  <tr><td>1 · Send your order</td><td>Add items and tap <em>Send order on WhatsApp</em> — or just message us what you'd like.</td></tr>
+  <tr><td>2 · We confirm</td><td>Every piece is handmade, so we check stock and confirm your total and delivery.</td></tr>
+  <tr><td>3 · Pay</td><td>FPS, PayMe or Alipay — send us the screenshot. Nothing is charged before we confirm.</td></tr>
+  <tr><td>Pick up in Mui Wo</td><td>Free</td></tr>
+  <tr><td>Hong Kong delivery</td><td>Free over ${tbc(fmtHKD(SHOP.freeDeliveryHK))}, otherwise ${tbc("HK$ fee")}</td></tr>
+  <tr><td>Overseas</td><td>We quote tracked shipping on WhatsApp before you pay.</td></tr>`;
+</script>
+</body>
+</html>

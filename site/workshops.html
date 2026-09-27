@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candle Making, DIY Jewellery & Incense Workshops in Mui Wo, Lantau | Inner Bliss</title>
+<meta name="description" content="Crystal candle-making, DIY crystal jewellery and incense-making workshops in Mui Wo, Lantau Island. Festive dates, private parties and team events. Book on WhatsApp.">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="breadcrumbs"><a href="index.html">Home</a> / <span>Workshops</span></nav>
+    <h1>Workshops</h1>
+    <p>Make something by hand, slow down, and take it home. Small groups at our atelier in Mui Wo — solo, with friends, or as a couple.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <div class="workshop-cards" id="workshop-cards"></div>
+  </div>
+</section>
+
+<section class="section" id="dates">
+  <div class="wrap">
+    <span class="kicker">Festive season 2026</span>
+    <h2>Upcoming dates</h2>
+    <p class="section-sub">Tap <strong>Book</strong> and your message to Yina is already written — just add how many people.</p>
+    <div id="event-months"></div>
+  </div>
+</section>
+
+<section class="section-tight" id="private">
+  <div class="wrap">
+    <div class="private-band">
+      <div>
+        <span class="kicker" style="color:var(--gold-soft)">Private &amp; group events</span>
+        <h2>Your Christmas party, done differently</h2>
+        <p>Candle making or a crystal bracelet workshop for your team, friends or family — at our Mui Wo atelier or at your venue. Everyone leaves with something they made.</p>
+        <ul class="mt-2">
+          <li>🎄 Christmas &amp; year-end parties</li><li>🧘 Team stress-reset sessions</li><li>🎂 Birthdays &amp; hen parties</li>
+          <li>From <mark class="tbc">6</mark> guests · <mark class="tbc">HK$ per person</mark></li>
+        </ul>
+      </div>
+      <a class="btn btn-lg" id="private-btn" target="_blank" rel="noopener">Plan your event →</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/site-data.js"></script>
+<script src="js/products-data.js"></script>
+<script src="js/main.js"></script>
+<script>
+renderChrome("workshops");
+
+document.getElementById("workshop-cards").innerHTML = WORKSHOPS.map(w => {
+  const next = EVENTS.find(e => e.workshop === w.slug);
+  return `<article class="workshop-card" id="${w.slug}">
+    ${w.img ? `<img src="${img(w.img, 700)}" alt="${w.name} workshop at Inner Bliss" loading="lazy" width="700" height="438">` : `<div class="w-glyph">${w.glyph}</div>`}
+    <div class="w-body">
+      <h3>${w.name}</h3>
+      <p>${w.line}</p>
+      <div class="meta">${w.confirmed ? w.duration : tbc(w.duration)} · ${w.price ? fmtHKD(w.price) + " per person" : tbc("HK$ price")}</div>
+      <a class="btn btn-primary btn-sm btn-wa" target="_blank" rel="noopener"
+        href="${wa(`Hi Yina! I'd like to book the ${w.name} workshop${next ? " (" + next.title + ", " + next.day + " " + next.date.slice(8).replace(/^0/, "") + " " + new Date(next.date).toLocaleString("en-US", { month: "short" }) + ")" : ""}. Number of people: `)}">${WA_ICON} Book a seat</a>
+    </div></article>`;
+}).join("");
+
+// dates grouped by month
+const byMonth = {};
+EVENTS.forEach(e => {
+  const m = new Date(e.date + "T12:00:00").toLocaleString("en-US", { month: "long", year: "numeric" });
+  (byMonth[m] = byMonth[m] || []).push(e);
+});
+document.getElementById("event-months").innerHTML = Object.entries(byMonth).map(([m, list]) =>
+  `<h3 class="month-head">${m}</h3><div class="event-list">${list.map(eventRow).join("")}</div>`).join("");
+
+document.getElementById("private-btn").href = wa("Hi Yina! I'd like to plan a private workshop. Type of event: \nDate: \nNumber of guests: \nAt your atelier or our venue: ");
+</script>
+</body>
+</html>
