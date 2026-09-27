@@ -24,7 +24,7 @@
       <p class="pdp-sub" id="p-sub"></p>
       <div class="pdp-price" id="p-price"></div>
 
-      <!-- Yina: "customers want key properties quickly" — the essentials, before anything else -->
+      <!-- Yina: "customers want key properties quickly". The essentials, before anything else -->
       <dl class="glance" id="p-glance"></dl>
 
       <div id="p-options"></div>
@@ -65,7 +65,7 @@ const CAT = CATEGORIES[P.cat];
 const REQUIRED = /wrist|sign|zodiac|intention|size|scent/i;   // the customer must choose these; others default to the first value
 const chosen = P.options.map(o => (REQUIRED.test(o.name) && o.values.length > 1 ? null : o.values[0]));
 
-document.title = `${P.name} — ${P.subtitle} | Inner Bliss`;
+document.title = `${P.name} | ${P.subtitle} | Inner Bliss`;
 document.querySelector('meta[name="description"]').content = `${P.name}: ${P.blurb} Handmade in Mui Wo, Hong Kong. From ${fmtHKD(P.price)}.`;
 document.getElementById("crumbs").innerHTML = `<a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <a href="shop.html?cat=${P.cat}">${CAT.name}</a>` +
   (P.sub && CAT.subs ? ` / <a href="shop.html?cat=${P.cat}&sub=${P.sub}">${CAT.subs[P.sub]}</a>` : "");
@@ -104,7 +104,7 @@ function currentVariant() {
 function renderOptions() {
   document.getElementById("p-options").innerHTML = P.options.map((o, i) => `
     <div class="variant-group">
-      <h4>${o.name}${chosen[i] ? `: <small>${chosen[i]}</small>` : ` <small>— please choose</small>`}</h4>
+      <h4>${o.name}${chosen[i] ? `: <small>${chosen[i]}</small>` : ` <small>(please choose)</small>`}</h4>
       <div class="chipset">${o.values.map((v, k) => `<button class="chip${chosen[i] === v ? " active" : ""}" data-o="${i}" data-v="${k}">${v}</button>`).join("")}</div>
       ${/wrist/i.test(o.name) ? `<small style="color:var(--ink-soft);font-size:12.5px">Not sure? Measure snugly around your wrist bone and add 1 cm.</small>` : ""}
     </div>`).join("");
@@ -116,8 +116,8 @@ function renderOptions() {
   document.getElementById("s-price").textContent = `${from}${fmtHKD(price)}`;
   const btn = document.getElementById("atc-main");
   if (missing) btn.textContent = `Choose your ${missing.name.toLowerCase()}`;
-  else if (v && !v.a) btn.textContent = "Sold out in this option — ask us";
-  else btn.textContent = `Add to order — ${fmtHKD(price)}`;
+  else if (v && !v.a) btn.textContent = "Sold out in this option: ask us";
+  else btn.textContent = `Add to order · ${fmtHKD(price)}`;
   glance();
 }
 document.getElementById("p-options").addEventListener("click", (e) => {
@@ -143,17 +143,17 @@ renderOptions();
 
 // details, folded away
 const CARE = {
-  jewellery: "Take it off for swimming, showers and workouts. Cleanse monthly — under the full moon, on selenite, or with sage or Palo Santo smoke.",
+  jewellery: "Take it off for swimming, showers and workouts. Cleanse monthly under the full moon, on selenite, or with sage or Palo Santo smoke.",
   tumbled: "Keep your stones in the pouch or on a windowsill. Cleanse under the full moon, with sage or Palo Santo, or on a selenite plate.",
-  cleansing: "Keep selenite dry — wipe with a soft dry cloth. Burn sage and Palo Santo in a fireproof dish with a window open.",
-  candles: "Burn for 2–3 hours at a time, trim the wick to 5 mm, and keep the crystal once it's done.",
+  cleansing: "Keep selenite dry and wipe it with a soft dry cloth. Burn sage and Palo Santo in a fireproof dish with a window open.",
+  candles: "Burn for 2 to 3 hours at a time, trim the wick to 5 mm, and keep the crystal once it's done.",
   incense: "Burn in a heat-safe holder with a window open; never leave burning unattended.",
 };
 document.getElementById("p-acc").innerHTML = `
-  <details><summary>The story</summary><div class="acc-body"><p>${P.blurb}</p><p>Yina and Josh — certified in crystal healing, Reiki and kinesiology — make or choose every piece themselves in their Mui Wo atelier, and cleanse it before it leaves.</p></div></details>
+  <details><summary>The story</summary><div class="acc-body"><p>${P.blurb}</p><p>Yina and Josh, certified in crystal healing, Reiki and kinesiology, make or choose every piece themselves in their Mui Wo atelier, and cleanse it before it leaves.</p></div></details>
   <details><summary>Care</summary><div class="acc-body">${CARE[P.cat] || ""}</div></details>
   <details><summary>Delivery &amp; payment</summary><div class="acc-body">
-    <p><strong>Pick up</strong> in Mui Wo — free. <strong>Hong Kong delivery</strong> — free over ${tbc(fmtHKD(SHOP.freeDeliveryHK))}. <strong>Overseas</strong> — we quote shipping on WhatsApp.</p>
+    <p><strong>Pick up</strong> in Mui Wo: free. <strong>Hong Kong delivery</strong>: free over ${tbc(fmtHKD(SHOP.freeDeliveryHK))}. <strong>Overseas</strong>: we quote shipping on WhatsApp.</p>
     <p>Send your order on WhatsApp, we confirm stock, then you pay by FPS, PayMe or Alipay.</p></div></details>`;
 
 // related: same intention, other products

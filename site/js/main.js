@@ -1,5 +1,5 @@
-/* Inner Bliss — festive-season draft. Shared UI, vanilla JS, no dependencies.
-   Orders and bookings go to WhatsApp (their existing FPS / PayMe / Alipay process) — no shop platform needed. */
+/* Inner Bliss: festive-season draft. Shared UI, vanilla JS, no dependencies.
+   Orders and bookings go to WhatsApp (their existing FPS / PayMe / Alipay process), no shop platform needed. */
 
 const HKD_TO_USD = 7.82;                 // display-only approximation
 
@@ -13,28 +13,76 @@ const BADGES = { festive: "Festive edition", "one-of-a-kind": "One of a kind" };
 const ALL_ITEMS = () => PRODUCTS.concat(VOUCHERS);
 
 /* ---------- shared chrome ---------- */
+// One menu item: label + a one-line description (Yina: "people should understand quickly what that is")
+const menuItem = (href, label, desc, glyph = "") =>
+  `<a class="mi" href="${href}">${glyph ? `<span class="mi-ico">${glyph}</span>` : ""}<span class="mi-txt"><span class="mi-label">${label}</span><span class="mi-desc">${desc}</span></span></a>`;
+const subLinks = (subs) => subs ? `<div class="mi-subs">${subs.map(([l, h]) => `<a href="${h}">${l}</a>`).join("")}</div>` : "";
+
+function nextEvent() {
+  const today = new Date().toISOString().slice(0, 10);
+  return EVENTS.find((e) => e.date >= today) || EVENTS[0];
+}
+
+function menuContent() {
+  const services = SERVICES.map((s) => menuItem(`services.html#${s.slug}`, s.name, s.short, s.glyph)).join("");
+  const shopGroups = SHOP_MENU.map((g) => `
+    <div class="mega-col">
+      ${g.href && g.href !== "shop.html" ? `<a class="group-title" href="${g.href}">${g.icon} ${g.title}</a>` : `<div class="group-title">${g.icon} ${g.title}</div>`}
+      ${g.items.map((i) => `<div class="mi-wrap">${menuItem(i.href, i.label, i.desc)}${subLinks(i.subs)}</div>`).join("")}
+    </div>`).join("");
+  const intents = `
+    <div class="mega-col intent-col">
+      <a class="group-title" href="shop.html?by=intention">✦ Shop by intention</a>
+      <p class="group-sub">Start with what you need. We match the stones.</p>
+      <div class="intent-menu">${Object.entries(INTENTIONS).map(([k, i]) =>
+        `<a class="im" href="shop.html?intent=${k}"><span class="im-dot g-${k}">${i.glyph}</span><span><b>${i.name}</b><small>${i.tag}</small></span></a>`).join("")}</div>
+    </div>`;
+  const workshops = WORKSHOPS.map((w) => menuItem(`workshops.html#${w.slug}`, w.name, w.short + (w.price ? ` · ${fmtHKD(w.price)}` : ""), w.glyph)).join("");
+  const e = nextEvent();
+  const d = new Date(e.date + "T12:00:00");
+  const mon = d.toLocaleString("en-US", { month: "short" });
+  const next = `
+    <div class="next-card">
+      <span class="next-kicker">Next date</span>
+      <span class="next-date">${tbc(`${e.day} ${d.getDate()} ${mon}`)}</span>
+      <span class="mi-label">${e.title}</span>
+      <span class="mi-desc">${tbc(e.time)} · Mui Wo atelier</span>
+      <a class="btn btn-primary btn-sm btn-wa" href="${wa(`Hi Yina! I'd like to book: ${e.title} on ${e.day} ${d.getDate()} ${mon}. Number of people: `)}" target="_blank" rel="noopener">${WA_ICON} Book a seat</a>
+    </div>`;
+  return { services, shopGroups, intents, workshops, next };
+}
+
 function renderChrome(active) {
   const isActive = (k) => (active === k ? ' class="active"' : "");
-  const shopLinks = `
-    <span class="drop-head">Jewellery</span>
-    <a href="shop.html?cat=jewellery&sub=bracelets">Bracelets</a>
-    <a href="shop.html?cat=jewellery&sub=necklaces">Necklaces</a>
-    <a href="shop.html?cat=jewellery&sub=earrings">Earrings</a>
-    <span class="drop-head">More goodies</span>
-    <a href="shop.html?cat=tumbled">Tumbled Stone Sets</a>
-    <a href="shop.html?cat=cleansing">Smudging &amp; Cleansing</a>
-    <a href="shop.html?cat=candles">Candles</a>
-    <a href="shop.html?cat=incense">Incense</a>
-    <a href="shop.html?cat=tea">Tea</a>
-    <a class="drop-strong" href="shop.html?by=intention">Shop by intention →</a>`;
-  const serviceLinks = SERVICES.map((s) => `<a href="services.html#${s.slug}">${s.name}</a>`).join("");
-  const workshopLinks = WORKSHOPS.map((w) => `<a href="workshops.html#${w.slug}">${w.name}</a>`).join("") +
-    `<a href="workshops.html#private">Private &amp; group events</a><a class="drop-strong" href="workshops.html#dates">All upcoming dates →</a>`;
+  const m = menuContent();
+  const privateItem = menuItem("workshops.html#private", "Private &amp; group events", MENU_DESC.private, "🎄");
+  const askCard = `<a class="mi ask-card" href="${wa("Hi Yina! I'm not sure which session is right for me. ")}" target="_blank" rel="noopener">
+    <span class="mi-txt"><span class="mi-label">Not sure which?</span><span class="mi-desc">Ask Yina on WhatsApp and she'll suggest one</span></span></a>`;
+
+  const dropServices = `
+    <div class="nav-drop">
+      <div class="mega-head"><div><span class="mega-title">Healing sessions</span><span class="mega-sub">With certified healers Yina and Josh, in Mui Wo or online</span></div>
+        <a class="mega-link" href="services.html">All services, prices and booking →</a></div>
+      <div class="mega-grid">${m.services}${askCard}</div>
+    </div>`;
+  const dropShop = `
+    <div class="nav-drop">
+      <div class="mega-cols">${m.shopGroups}${m.intents}</div>
+      <div class="mega-foot"><a href="shop.html">Browse all products →</a><a class="nav-festive" href="gifts.html">🎁 Festive gift guide →</a></div>
+    </div>`;
+  const dropWorkshops = `
+    <div class="nav-drop">
+      <div class="mega-cols two">
+        <div class="mega-col"><div class="group-title">🕯 Workshops in Mui Wo</div>${m.workshops}
+          <div class="group-title group-gap">🎄 For groups</div>${privateItem}</div>
+        <div class="mega-col next-col">${m.next}<a class="mega-link" href="workshops.html#dates">All upcoming dates →</a></div>
+      </div>
+    </div>`;
 
   const header = document.getElementById("site-header");
   if (header) {
     header.innerHTML = `
-      <div class="note-proto">Festive-season draft, built from Yina's feedback — <a href="feedback.html">see what changed →</a>
+      <div class="note-proto">Festive-season draft, built from Yina's feedback: <a href="feedback.html">see what changed →</a>
         <button class="tbc-toggle" id="tbc-toggle" onclick="toggleTbc()"></button></div>
       <div class="announce">🕯 Festive workshops now booking &nbsp;·&nbsp; Free HK delivery over <strong>${tbc(fmtHKD(SHOP.freeDeliveryHK))}</strong> &nbsp;·&nbsp; Order easily on WhatsApp</div>
       <div class="site-header">
@@ -44,9 +92,9 @@ function renderChrome(active) {
             <span class="logo-word">Inner Bliss <em>Designs</em><small>Mui Wo · Lantau Island</small></span>
           </a>
           <nav class="main-nav" aria-label="Main">
-            <div class="nav-item"><a href="services.html"${isActive("services")}>Services <span class="caret">▾</span></a><div class="nav-drop">${serviceLinks}</div></div>
-            <div class="nav-item"><a href="shop.html"${isActive("shop")}>Shop <span class="caret">▾</span></a><div class="nav-drop nav-drop-wide">${shopLinks}</div></div>
-            <div class="nav-item"><a href="workshops.html"${isActive("workshops")}>Workshops <span class="caret">▾</span></a><div class="nav-drop">${workshopLinks}</div></div>
+            <div class="nav-item"><a href="services.html"${isActive("services")}>Services <span class="caret">▾</span></a>${dropServices}</div>
+            <div class="nav-item"><a href="shop.html"${isActive("shop")}>Shop <span class="caret">▾</span></a>${dropShop}</div>
+            <div class="nav-item"><a href="workshops.html"${isActive("workshops")}>Workshops <span class="caret">▾</span></a>${dropWorkshops}</div>
             <div class="nav-item"><a href="gifts.html" class="nav-festive${active === "gifts" ? " active" : ""}">Festive Gifts ✦</a></div>
             <div class="nav-item"><a href="about.html"${isActive("about")}>About</a></div>
             <div class="nav-item"><a href="contact.html"${isActive("contact")}>Contact</a></div>
@@ -57,13 +105,16 @@ function renderChrome(active) {
           </div>
         </div>
         <nav class="mobile-nav" id="m-nav" aria-label="Mobile">
-          <a href="index.html">Home</a>
-          <details><summary>Services</summary><div class="m-sub">${serviceLinks}<a class="drop-strong" href="services.html">All services →</a></div></details>
-          <details><summary>Shop</summary><div class="m-sub">${shopLinks}</div></details>
-          <details><summary>Workshops</summary><div class="m-sub">${workshopLinks}</div></details>
-          <a href="gifts.html" class="nav-festive">Festive Gifts ✦</a>
-          <a href="about.html">About Us</a>
-          <a href="contact.html">Contact Us</a>
+          <a class="m-top" href="index.html"><span class="mi-label">Home</span></a>
+          <details><summary class="m-top"><span class="mi-label">Services</span><span class="mi-desc">${MENU_DESC.services}</span></summary>
+            <div class="m-sub">${m.services}<a class="m-all" href="services.html">All services, prices and booking →</a></div></details>
+          <details><summary class="m-top"><span class="mi-label">Shop</span><span class="mi-desc">${MENU_DESC.shop}</span></summary>
+            <div class="m-sub">${m.shopGroups}${m.intents}<a class="m-all" href="shop.html">Browse all products →</a></div></details>
+          <details><summary class="m-top"><span class="mi-label">Workshops</span><span class="mi-desc">${MENU_DESC.workshops}</span></summary>
+            <div class="m-sub">${m.workshops}${privateItem}<a class="m-all" href="workshops.html#dates">All upcoming dates →</a></div></details>
+          <a class="m-top nav-festive" href="gifts.html"><span class="mi-label">Festive Gifts ✦</span><span class="mi-desc">${MENU_DESC.gifts}</span></a>
+          <a class="m-top" href="about.html"><span class="mi-label">About Us</span><span class="mi-desc">${MENU_DESC.about}</span></a>
+          <a class="m-top" href="contact.html"><span class="mi-label">Contact Us</span><span class="mi-desc">${MENU_DESC.contact}</span></a>
         </nav>
       </div>`;
   }
@@ -78,7 +129,7 @@ function renderChrome(active) {
               <img src="assets/logo-full.png" alt="Inner Bliss Designs" width="483" height="360" loading="lazy">
             </a>
             <p>Healing sessions, workshops and handmade crystal goods from two certified healers in Mui Wo, Lantau Island.</p>
-            <p class="footer-quote">"Healing ripples outward — one heart at a time."</p>
+            <p class="footer-quote">"Healing ripples outward, one heart at a time."</p>
           </div>
           <div><div class="f-head">Explore</div>
             <a href="services.html">Services</a><a href="shop.html">Shop</a><a href="workshops.html">Workshops</a>
@@ -199,7 +250,7 @@ function sendOrder() {
   const d = { pickup: "Pick up in Mui Wo", hk: "Hong Kong delivery", overseas: "Overseas delivery (please quote shipping)" }[deliveryChoice()];
   const total = lines.reduce((s, l) => s + linePrice(l.p, l.opts) * l.qty, 0);
   const msg = "Hi Inner Bliss! I'd like to order:\n" +
-    lines.map((l) => `• ${l.qty} × ${l.p.name}${l.opts.length ? " (" + l.opts.join(", ") + ")" : ""} — ${fmtHKD(linePrice(l.p, l.opts) * l.qty)}`).join("\n") +
+    lines.map((l) => `• ${l.qty} × ${l.p.name}${l.opts.length ? " (" + l.opts.join(", ") + ")" : ""}: ${fmtHKD(linePrice(l.p, l.opts) * l.qty)}`).join("\n") +
     `\nTotal: ${fmtHKD(total)}\nDelivery: ${d}\nMy name: `;
   window.open(wa(msg), "_blank", "noopener");
 }
@@ -261,7 +312,7 @@ function initStickyATC() {
   const bar = document.getElementById("sticky-atc");
   const anchor = document.getElementById("atc-main");
   if (!bar || !anchor) return;
-  // only once the button has been scrolled past — not while it's still below the first fold.
+  // only once the button has been scrolled past, not while it's still below the first fold.
   // A scroll listener (not IntersectionObserver) so a jump straight back to the top also hides it.
   let queued = false;
   const update = () => { queued = false; bar.classList.toggle("show", anchor.getBoundingClientRect().bottom < 0); };

@@ -26,7 +26,7 @@ const PRODUCTS = [
   ],
   "badge": null,
   "gift": true,
-  "blurb": "A watchful shield for empaths — keep your calm in any room.",
+  "blurb": "A watchful shield for empaths, to keep your calm in any room.",
   "forWho": "This bracelet is for someone looking to give their internal voice more recognition, and who is looking for more confidence",
   "options": [
    {
@@ -369,8 +369,8 @@ const PRODUCTS = [
   ],
   "badge": null,
   "gift": true,
-  "blurb": "Crystals chosen for your sign's strengths — a birthday or festive gift that means something.",
-  "forWho": "For anyone who wants their sign's strengths close — choose the sign and the band colour.",
+  "blurb": "Crystals chosen for your sign's strengths. A birthday or festive gift that means something.",
+  "forWho": "For anyone who wants their sign's strengths close. Choose the sign and the band colour.",
   "options": [
    {
     "name": "Zodiac",
@@ -714,7 +714,7 @@ const PRODUCTS = [
   ],
   "badge": null,
   "gift": true,
-  "blurb": "Pick the intention and the band — we hand-pick the stones and make it for you in Mui Wo.",
+  "blurb": "Pick the intention and the band, and we hand-pick the stones and make it for you in Mui Wo.",
   "forWho": "For anyone who knows what they're calling in and wants a bracelet made for exactly that.",
   "options": [
    {
@@ -955,7 +955,7 @@ const PRODUCTS = [
   ],
   "badge": "one-of-a-kind",
   "gift": true,
-  "blurb": "A guardian Pixiu on golden-threaded quartz — the prosperity piece.",
+  "blurb": "A guardian Pixiu on golden-threaded quartz: the prosperity piece.",
   "forWho": "This bracelet is for someone look for aura protection and chakra enhancement, and looking to attract wealth and abundance.",
   "options": [
    {
@@ -1033,7 +1033,7 @@ const PRODUCTS = [
   ],
   "badge": "one-of-a-kind",
   "gift": false,
-  "blurb": "Rare red-threaded quartz — our most striking designer piece.",
+  "blurb": "Rare red-threaded quartz, our most striking designer piece.",
   "forWho": "For anyone wanting a bold, energising piece with real presence.",
   "options": [
    {
@@ -1106,8 +1106,8 @@ const PRODUCTS = [
   ],
   "badge": null,
   "gift": true,
-  "blurb": "Soft pink kunzite for kindness — towards others and yourself.",
-  "forWho": "For anyone learning to be kinder to themselves — and to others.",
+  "blurb": "Soft pink kunzite for kindness towards others and yourself.",
+  "forWho": "For anyone learning to be kinder to themselves and to others.",
   "options": [
    {
     "name": "Bead Size",
@@ -1284,7 +1284,7 @@ const PRODUCTS = [
   ],
   "badge": null,
   "gift": false,
-  "blurb": "The merchant's stone — worn for confidence, warmth and abundance.",
+  "blurb": "The merchant's stone, worn for confidence, warmth and abundance.",
   "forWho": "This bracelet cleanses and reenergizes, bringing vibrance and clarity and focus to the things that truly matter in your life.",
   "options": [
    {
@@ -1375,7 +1375,7 @@ const PRODUCTS = [
   ],
   "badge": null,
   "gift": true,
-  "blurb": "For momentum — the stone makers and founders reach for when they need spark.",
+  "blurb": "For momentum: the stone makers and founders reach for when they need a spark.",
   "forWho": "This bracelet has been crafted to aid the wearer in creativity and to bring a bit of grounding.",
   "options": [
    {
@@ -1744,7 +1744,7 @@ const PRODUCTS = [
   ],
   "badge": "one-of-a-kind",
   "gift": false,
-  "blurb": "The bodyguard stone — a boundary you can wear.",
+  "blurb": "The bodyguard stone: a boundary you can wear.",
   "forWho": "This bracelet has been crafted to aid the wearer as a psychic shield, bringing calm and increased awareness, mixed with a sense of self love and tenderness",
   "options": [
    {
@@ -1897,7 +1897,7 @@ const PRODUCTS = [
   ],
   "badge": null,
   "gift": false,
-  "blurb": "All seven chakras on one wrist — the everyday alignment piece.",
+  "blurb": "All seven chakras on one wrist, the everyday alignment piece.",
   "forWho": "For anyone wanting to feel balanced and steady through busy days.",
   "options": [
    {
@@ -2396,7 +2396,7 @@ const PRODUCTS = [
   ],
   "badge": null,
   "gift": false,
-  "blurb": "The stone of self-compassion — for the tender places.",
+  "blurb": "The stone of self-compassion, for the tender places.",
   "forWho": "This bracelet will help bring repressed emotions to the surface to be acknowledged, addressed, and released, allowing for growth",
   "options": [
    {
@@ -2635,7 +2635,7 @@ const PRODUCTS = [
   ],
   "badge": "one-of-a-kind",
   "gift": true,
-  "blurb": "Blossoms frozen in stone — for the chapter just beginning.",
+  "blurb": "Blossoms frozen in stone, for the chapter just beginning.",
   "forWho": "This necklace is great for your path to self discovery, new beginnings, and self exploration.",
   "options": [
    {
@@ -2695,7 +2695,7 @@ const PRODUCTS = [
   ],
   "badge": null,
   "gift": true,
-  "blurb": "Warm honey tones — ancient sunlight against the skin.",
+  "blurb": "Warm honey tones, like ancient sunlight against the skin.",
   "forWho": "This necklace cleanses spaces, places, and people as its constant warmth shields you from pain and negative energies.",
   "options": [
    {
@@ -2776,7 +2776,7 @@ const PRODUCTS = [
   ],
   "badge": "one-of-a-kind",
   "gift": true,
-  "blurb": "Quiet elegance — the ocean's own stone.",
+  "blurb": "Quiet elegance from the ocean's own stone.",
   "forWho": "For anyone who loves understated elegance with a gentle, loving energy.",
   "options": [],
   "variants": []
@@ -2800,7 +2800,7 @@ const PRODUCTS = [
   ],
   "badge": null,
   "gift": true,
-  "blurb": "Deep-sky lapis for speaking your truth — subtle enough for every day.",
+  "blurb": "Deep-sky lapis for speaking your truth, subtle enough for every day.",
   "forWho": "For anyone finding their inner voice and learning to speak their truth.",
   "options": [],
   "variants": []
@@ -2892,7 +2892,7 @@ const PRODUCTS = [
   ],
   "badge": null,
   "gift": true,
-  "blurb": "Lucky stones for a fresh run of good fortune — a favourite for Lunar New Year.",
+  "blurb": "Lucky stones for a fresh run of good fortune. A favourite for Lunar New Year.",
   "forWho": "For anyone ready to invite good luck, wealth and new opportunities.",
   "options": [],
   "variants": []
@@ -2938,7 +2938,7 @@ const PRODUCTS = [
   ],
   "badge": null,
   "gift": true,
-  "blurb": "Five stones for fresh starts — new job, new home, new chapter.",
+  "blurb": "Five stones for fresh starts: new job, new home, new chapter.",
   "forWho": "Perfect for anyone experiencing changes, such as moving, ending a long-term relationship, starting a new job, or leaving a long-time position.",
   "options": [],
   "variants": []
@@ -2961,7 +2961,7 @@ const PRODUCTS = [
   ],
   "badge": null,
   "gift": true,
-  "blurb": "For powering through — and believing you can.",
+  "blurb": "For powering through, and believing you can.",
   "forWho": "Ideal for anyone seeking strength and a renewed sense of confidence.",
   "options": [],
   "variants": []
@@ -2985,7 +2985,7 @@ const PRODUCTS = [
   ],
   "badge": null,
   "gift": true,
-  "blurb": "The exam-season set — clear head, steady focus.",
+  "blurb": "The exam-season set: clear head, steady focus.",
   "forWho": "Ideal for anyone needing assistance with studying and concentration for upcoming tests, exams, work-related projects, or major tasks.",
   "options": [],
   "variants": []
@@ -3033,7 +3033,7 @@ const PRODUCTS = [
   "badge": null,
   "gift": false,
   "blurb": "A complete chakra kit to come back to your body.",
-  "forWho": "For anyone wanting to rebalance and feel grounded — a great first set.",
+  "forWho": "For anyone wanting to rebalance and feel grounded. A great first set.",
   "options": [],
   "variants": []
  },
@@ -3057,7 +3057,7 @@ const PRODUCTS = [
   ],
   "badge": null,
   "gift": true,
-  "blurb": "Everything to clear a home or a new year — beautifully boxed.",
+  "blurb": "Everything to clear a home or welcome a new year, beautifully boxed.",
   "forWho": "For anyone moving house, starting fresh, or wanting to clear heavy energy from a space.",
   "options": [],
   "variants": []
@@ -3084,7 +3084,7 @@ const PRODUCTS = [
   ],
   "badge": null,
   "gift": false,
-  "blurb": "Recharges your other crystals overnight — every collection's first tool.",
+  "blurb": "Recharges your other crystals overnight. Every collection's first tool.",
   "forWho": "This healing energy thin tower is for anyone looking to bring cleansing into their lives.",
   "options": [
    {
@@ -3251,8 +3251,8 @@ const PRODUCTS = [
   ],
   "badge": "festive",
   "gift": true,
-  "blurb": "Winter spice and holiday warmth, hand-poured with a crystal inside — this season only.",
-  "forWho": "For anyone who wants the season's cosiness in a candle — and a crystal to keep when it's burned.",
+  "blurb": "Winter spice and holiday warmth, hand-poured with a crystal inside. This season only.",
+  "forWho": "For anyone who wants the season's cosiness in a candle, and a crystal to keep when it's burned.",
   "options": [
    {
     "name": "Scent",
@@ -3327,8 +3327,8 @@ const PRODUCTS = [
   ],
   "badge": null,
   "gift": true,
-  "blurb": "The candles that started it all — slow-burning, crystal-charged, poured in Mui Wo.",
-  "forWho": "For anyone new to our candles — start with the scents Hong Kong loves most.",
+  "blurb": "The candles that started it all: slow-burning, crystal-charged, poured in Mui Wo.",
+  "forWho": "For anyone new to our candles. Start with the scents Hong Kong loves most.",
   "options": [
    {
     "name": "Scent",
@@ -3550,8 +3550,8 @@ const PRODUCTS = [
   ],
   "badge": null,
   "gift": true,
-  "blurb": "Hand-rolled in Hong Kong — clears a room and settles the mind.",
-  "forWho": "For anyone wanting a simple daily ritual — and a lovely stocking filler.",
+  "blurb": "Hand-rolled in Hong Kong. Clears a room and settles the mind.",
+  "forWho": "For anyone wanting a simple daily ritual. Also a lovely stocking filler.",
   "options": [
    {
     "name": "Scent",
@@ -3695,8 +3695,8 @@ const PRODUCTS = [
   ],
   "badge": null,
   "gift": true,
-  "blurb": "Five tumbled stones matched to your sign — a birthday or stocking gift with meaning.",
-  "forWho": "For every sign — choose yours and see its five stones.",
+  "blurb": "Five tumbled stones matched to your sign. A birthday or stocking gift with meaning.",
+  "forWho": "For every sign. Choose yours and see its five stones.",
   "options": [
    {
     "name": "Sign",
@@ -3834,13 +3834,13 @@ const PRODUCTS = [
 ];
 
 const CATEGORIES = {
-  jewellery: { name: "Jewellery", desc: "Hand-knotted bracelets, necklaces and earrings — genuine stones, made in Mui Wo.",
+  jewellery: { name: "Jewellery", desc: "Hand-knotted bracelets, necklaces and earrings with genuine stones, made in Mui Wo.",
     subs: { bracelets: "Bracelets", necklaces: "Necklaces", earrings: "Earrings" } },
   tumbled: { name: "Tumbled Stone Sets", desc: "Small pouches of polished stones, chosen for one intention or your zodiac sign.",
     subs: { intention: "Intention sets", zodiac: "Zodiac sets" } },
   cleansing: { name: "Smudging & Cleansing", desc: "Sage, Palo Santo and selenite to clear your space and recharge your crystals.",
     subs: { sage: "Sage", "palo-santo": "Palo Santo", cedar: "Cedar", sets: "Smudging Sets", selenite: "Selenite" } },
-  candles: { name: "Candles", desc: "Hand-poured crystal candles — every one has a stone inside to keep." },
+  candles: { name: "Candles", desc: "Hand-poured crystal candles. Every one has a stone inside to keep." },
   incense: { name: "Incense", desc: "Hong Kong artisan incense for your daily ritual." },
   tea: { name: "Tea", desc: "Our ritual teas." },
 };
@@ -3857,6 +3857,6 @@ const INTENTIONS = {
   "new-beginnings": { name: "New Beginnings", glyph: "🌅", tag: "Start the chapter" },
 };
 
-// Gift vouchers — redeemable for sessions, workshops or the shop (amounts to confirm with Yina)
+// Gift vouchers: redeemable for sessions, workshops or the shop (amounts to confirm with Yina)
 const VOUCHERS = [300, 500, 1000].map((v, i) => ({ id: 900 + i, name: `Gift Voucher HK$${v}`, subtitle: "Sessions, workshops or the shop",
   cat: "voucher", price: v, priceMax: v, images: [], intentions: [], options: [], variants: [] }));

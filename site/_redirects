@@ -58,7 +58,7 @@
 /pages/contact-us  /contact.html  301
 /pages/advanced-payment-options  /contact.html#delivery  301
 /pages/shipping-policy  /contact.html#delivery  301
-# The ~50 crystal-meaning pages are not rebuilt yet (decision pending) — send them to the shop for now.
+# The ~50 crystal-meaning pages are not rebuilt yet (decision pending): send them to the shop for now.
 /pages/*  /shop.html  301
 /blogs/*  /  301
 /cart  /shop.html  301

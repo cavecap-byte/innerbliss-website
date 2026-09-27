@@ -1,5 +1,6 @@
-/* Business info, services, workshops and upcoming dates.
-   Anything rendered inside <mark class="tbc"> is a placeholder for Yina to confirm (see feedback.html). */
+/* Business info, services, workshops, upcoming dates and menu copy.
+   Anything rendered inside <mark class="tbc"> is a placeholder for Yina to confirm (see feedback.html).
+   House style: no em dashes anywhere in visible text. */
 
 const SHOP = {
   whatsapp: "85265046384",                 // published on innerblissdesigns.com/pages/advanced-payment-options
@@ -7,7 +8,7 @@ const SHOP = {
   email: "namaste@innerblissdesigns.com",
   instagram: "https://www.instagram.com/innerblissdesigns/",
   facebook: "https://www.facebook.com/innerblissdesigns",
-  freeDeliveryHK: 400,                     // proposal — needs margin check
+  freeDeliveryHK: 400,                     // proposal, needs a margin check
 };
 
 const IMG = {
@@ -19,40 +20,73 @@ const IMG = {
   aromatherapy: "https://innerblissdesigns.com/cdn/shop/files/AROMATHERAPY_-_Inner_Bliss_Designs.png",
 };
 
-// Order follows Yina's menu map. Durations/prices are placeholders until Yina confirms.
+// Order follows Yina's menu map. "short" is the one-liner shown in the menus.
+// Durations and prices are placeholders until Yina confirms.
 const SERVICES = [
-  { slug: "crystal-healing", name: "Crystal Healing", glyph: "💎", with: "Yina & Josh",
+  { slug: "crystal-healing", name: "Crystal Healing", glyph: "💎", with: "Yina & Josh", short: "Rebalance your energy with crystals",
     line: "Crystals placed on and around you to release tension and rebalance your energy.", meta: "60 min · in person, Mui Wo" },
-  { slug: "reiki", name: "Reiki", glyph: "🤲", with: "Yina",
+  { slug: "reiki", name: "Reiki", glyph: "🤲", with: "Yina", short: "Gentle hands-on healing for deep rest",
     line: "Gentle, hands-on energy healing for deep rest and calm.", meta: "60 min · in person or distance" },
-  { slug: "akashic-records", name: "Akashic Records Reading", glyph: "📜", with: "Yina",
-    line: "A guided reading of your soul's records — clarity on patterns, purpose and next steps.", meta: "60–90 min · in person or online" },
-  { slug: "kinesiology", name: "Kinesiology", glyph: "🧠", with: "Josh",
+  { slug: "akashic-records", name: "Akashic Records Reading", glyph: "📜", with: "Yina", short: "Clarity on your path and patterns",
+    line: "A guided reading of your soul's records, for clarity on patterns, purpose and next steps.", meta: "60 to 90 min · in person or online" },
+  { slug: "kinesiology", name: "Kinesiology", glyph: "🧠", with: "Josh", short: "Find and release stress held in the body",
     line: "Neuro-energetic kinesiology uses gentle muscle testing to find and release stress held in the body.", meta: "75 min · in person, Mui Wo" },
-  { slug: "sound-bath", name: "Sound Bath", glyph: "🔔", with: null,
-    line: "Lie back as singing bowls wash over you — privately or in a small group.", meta: "60 min · private or group" },
-  { slug: "womens-circles", name: "Women's Circles", glyph: "🌕", with: null,
+  { slug: "sound-bath", name: "Sound Bath", glyph: "🔔", with: null, short: "Singing bowls to calm body and mind",
+    line: "Lie back as singing bowls wash over you, privately or in a small group.", meta: "60 min · private or group" },
+  { slug: "womens-circles", name: "Women's Circles", glyph: "🌕", with: null, short: "Share, reflect and set intentions together",
     line: "A warm gathering to share, reflect and set intentions with other women.", meta: "Monthly · group, Mui Wo" },
-  { slug: "tarot", name: "Tarot Card Reading", glyph: "🃏", with: null,
+  { slug: "tarot", name: "Tarot Card Reading", glyph: "🃏", with: null, short: "Insight for a question or a crossroads",
     line: "Insight into a question or a crossroads, read with care.", meta: "45 min · in person or online" },
 ];
 
 const WORKSHOPS = [
   { slug: "candle-making", name: "Candle Making", glyph: "🕯", img: IMG.workshopPeople, price: 450, confirmed: true,
-    duration: "1.5–2 hours", line: "Blend your own scent, choose your crystals and pour a candle to take home. Come solo, with friends or as a couple." },
+    duration: "1.5 to 2 hours", short: "Pour your own crystal candle",
+    line: "Blend your own scent, choose your crystals and pour a candle to take home. Come solo, with friends or as a couple." },
   { slug: "diy-jewellery", name: "DIY Jewellery", glyph: "📿", img: IMG.workshopTable, price: null,
-    duration: "2 hours", line: "Design and knot your own crystal bracelet, with stones chosen for your intention." },
+    duration: "2 hours", short: "Design and knot your own bracelet",
+    line: "Design and knot your own crystal bracelet, with stones chosen for your intention." },
   { slug: "incense-making", name: "Incense Making", glyph: "🌿", img: null, price: null,
-    duration: "1.5 hours", line: "Hand-roll incense from natural herbs, resins and oils — and leave with your own blend." },
+    duration: "1.5 hours", short: "Hand-roll your own natural incense",
+    line: "Hand-roll incense from natural herbs, resins and oils, and leave with your own blend." },
 ];
 
-// Upcoming dates — ALL placeholders, to be replaced with Yina's real season calendar
+// Upcoming dates: ALL placeholders, to be replaced with Yina's real season calendar
 const EVENTS = [
-  { date: "2026-10-17", day: "Sat", workshop: "candle-making", title: "Candle Making — Autumn Scents", time: "2:30 pm" },
+  { date: "2026-10-17", day: "Sat", workshop: "candle-making", title: "Candle Making: Autumn Scents", time: "2:30 pm" },
   { date: "2026-10-25", day: "Sun", workshop: "incense-making", title: "Incense Making", time: "2:30 pm" },
   { date: "2026-11-07", day: "Sat", workshop: "diy-jewellery", title: "DIY Crystal Bracelets", time: "2:30 pm" },
-  { date: "2026-11-21", day: "Sat", workshop: "candle-making", title: "Candle Making — Holiday Edition", time: "2:30 pm" },
+  { date: "2026-11-21", day: "Sat", workshop: "candle-making", title: "Candle Making: Holiday Edition", time: "2:30 pm" },
   { date: "2026-12-05", day: "Sat", workshop: "candle-making", title: "Christmas Gift Candle Making", time: "2:30 pm" },
   { date: "2026-12-12", day: "Sat", workshop: "candle-making", title: "Christmas Gift Candle Making", time: "2:30 pm" },
   { date: "2026-12-21", day: "Mon", workshop: null, service: "sound-bath", title: "Winter Solstice Sound Bath", time: "7:30 pm" },
 ];
+
+// Menu copy. The Shop groups mirror Yina's menu map (Jewellery > Bracelets > Zodiac / Designer / DIY etc.)
+const SHOP_MENU = [
+  { title: "Jewellery", icon: "📿", href: "shop.html?cat=jewellery", items: [
+    { label: "Bracelets", href: "shop.html?cat=jewellery&sub=bracelets", desc: "Hand-knotted with genuine stones",
+      subs: [["Zodiac", "shop.html?cat=jewellery&sub=bracelets&style=zodiac"], ["Designer", "shop.html?cat=jewellery&sub=bracelets&style=designer"], ["DIY", "shop.html?cat=jewellery&sub=bracelets&style=diy"]] },
+    { label: "Necklaces", href: "shop.html?cat=jewellery&sub=necklaces", desc: "Pendants and beaded pieces" },
+    { label: "Earrings", href: "shop.html?cat=jewellery&sub=earrings", desc: "Studs and drops with meaning" },
+  ] },
+  { title: "Crystals & rituals", icon: "🕯", href: "shop.html", items: [
+    { label: "Tumbled Stone Sets", href: "shop.html?cat=tumbled", desc: "Pocket stones for an intention or your sign",
+      subs: [["Intention sets", "shop.html?cat=tumbled&sub=intention"], ["Zodiac sets", "shop.html?cat=tumbled&sub=zodiac"]] },
+    { label: "Smudging & Cleansing", href: "shop.html?cat=cleansing", desc: "Clear your space and recharge your crystals",
+      subs: [["Sage", "shop.html?cat=cleansing&sub=sage"], ["Palo Santo", "shop.html?cat=cleansing&sub=palo-santo"], ["Cedar", "shop.html?cat=cleansing&sub=cedar"], ["Smudging Sets", "shop.html?cat=cleansing&sub=sets"]] },
+    { label: "Candles", href: "shop.html?cat=candles", desc: "Hand-poured, with a crystal inside" },
+    { label: "Incense", href: "shop.html?cat=incense", desc: "Hong Kong artisan sticks" },
+    { label: "Tea", href: "shop.html?cat=tea", desc: "Ritual blends for quiet moments" },
+  ] },
+];
+
+const MENU_DESC = {
+  services: "Healing sessions in Mui Wo or online",
+  shop: "Jewellery, crystals, candles and rituals",
+  workshops: "Candle, jewellery and incense making",
+  gifts: "Gift guide, vouchers and team gifts",
+  about: "Yina and Josh's story",
+  contact: "WhatsApp, visits and delivery",
+  private: "Christmas parties, teams and birthdays",
+};

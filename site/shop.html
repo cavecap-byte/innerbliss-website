@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shop — Crystal Jewellery, Tumbled Stone Sets, Smudging & Candles | Inner Bliss</title>
+<title>Shop | Crystal Jewellery, Tumbled Stone Sets, Smudging & Candles | Inner Bliss</title>
 <meta name="description" content="Handmade crystal bracelets, necklaces and earrings, tumbled stone sets, smudging kits, crystal candles and incense from Mui Wo, Lantau Island. Order on WhatsApp.">
 <link rel="stylesheet" href="css/main.css">
 </head>
@@ -15,7 +15,7 @@
   <div class="wrap">
     <nav class="breadcrumbs" id="crumbs"></nav>
     <h1 id="shop-title">Shop</h1>
-    <p id="shop-desc">Handmade in Mui Wo — genuine stones, each chosen with an intention.</p>
+    <p id="shop-desc">Handmade in Mui Wo. Genuine stones, each chosen with an intention.</p>
   </div>
 </section>
 
@@ -25,7 +25,7 @@
     <div class="chip-row tabs" id="row-cat"></div>
     <div class="chip-row" id="row-sub"></div>
     <div class="chip-row" id="row-style"></div>
-    <div class="chip-row" id="row-intent"></div>
+    <div class="chip-row intent-row" id="row-intent"></div>
   </div>
   <div class="result-count" id="result-count"></div>
   <div class="product-grid" id="grid-shop"></div>
@@ -58,13 +58,17 @@ function render() {
   const intent = INTENTIONS[state.intent];
 
   // headline + breadcrumbs
-  let title = "Shop", desc = "Handmade in Mui Wo — genuine stones, each chosen with an intention.";
-  if (intent) { title = intent.glyph + " " + intent.name; desc = intent.tag + " — everything we make for this intention, across jewellery, stones and rituals."; }
-  else if (cat) { title = state.sub && cat.subs ? cat.subs[state.sub] : cat.name; desc = cat.desc; }
-  else if (state.by === "intention") { title = "Shop by intention"; desc = "Start with what you need more of — we'll show you the pieces that carry it."; }
+  let title = "Shop", desc = "Handmade in Mui Wo. Genuine stones, each chosen with an intention.";
+  if (intent) { title = intent.glyph + " " + intent.name; desc = intent.tag + ". Everything we make for this intention, across jewellery, stones and rituals."; }
+  else if (cat) {
+    title = state.sub && cat.subs ? cat.subs[state.sub] : cat.name;
+    const item = SHOP_MENU.flatMap(g => g.items).find(i => i.label === title);   // sub-pages reuse their menu one-liner
+    desc = item && state.sub ? item.desc + "." : cat.desc;
+  }
+  else if (state.by === "intention") { title = "Shop by intention"; desc = "Start with what you need more of, and we'll show you the pieces that carry it."; }
   document.getElementById("shop-title").textContent = title;
   document.getElementById("shop-desc").textContent = desc;
-  document.title = (intent ? intent.name : title) + " — Inner Bliss";
+  document.title = (intent ? intent.name : title) + " | Inner Bliss";
   document.getElementById("crumbs").innerHTML = `<a href="index.html">Home</a> / <a href="shop.html">Shop</a>` +
     (cat ? ` / <a href="shop.html?cat=${state.cat}">${cat.name}</a>` : "") +
     (cat && state.sub && cat.subs ? ` / <span>${cat.subs[state.sub]}</span>` : "");
@@ -86,7 +90,7 @@ function render() {
     ? chip("All bracelets", !state.style, { style: null }) +
       Object.entries(BRACELET_STYLES).map(([k, n]) => chip(n, state.style === k, { style: k })).join("") : "";
   // intention filter works across every category
-  document.getElementById("row-intent").innerHTML = `<span class="row-label">Intention</span>` +
+  document.getElementById("row-intent").innerHTML = `<span class="row-label">✦ Shop by intention</span>` +
     chip("Any", !state.intent, { intent: null }) +
     Object.entries(INTENTIONS).map(([k, i]) => chip(i.glyph + " " + i.name, state.intent === k, { intent: k, by: null })).join("");
 
@@ -100,8 +104,8 @@ function render() {
   document.getElementById("grid-shop").innerHTML = list.length ? list.map(productCard).join("") : `
     <div class="empty-state">
       ${["tea", "cleansing"].includes(state.cat) && !intent
-        ? `${tbc("Yina to add these products — photos, names and prices.")}<br>They're in the atelier already; until they're online, just ask us.`
-        : "Nothing here yet for this combination — try another intention or category."}
+        ? `${tbc("Yina to add these products: photos, names and prices.")}<br>They're in the atelier already; until they're online, just ask us.`
+        : "Nothing here yet for this combination. Try another intention or category."}
       <br><a class="btn btn-ghost btn-sm" href="${wa("Hi Inner Bliss! I'm looking for: ")}" target="_blank" rel="noopener">Ask on WhatsApp</a>
     </div>`;
 }
