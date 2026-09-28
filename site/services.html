@@ -30,6 +30,22 @@
   </div>
 </section>
 
+<section class="section-tight" id="how-it-works">
+  <div class="wrap">
+    <span class="kicker">Booking a session</span>
+    <h2 class="about-h2">How it works</h2>
+    <table class="table-simple" id="booking-steps"></table>
+  </div>
+</section>
+
+<section class="section-tight" id="faq">
+  <div class="wrap">
+    <span class="kicker">Good to know</span>
+    <h2 class="about-h2">Questions people often ask</h2>
+    <div class="accordion faq" id="faq-list"></div>
+  </div>
+</section>
+
 <section class="section-tight">
   <div class="wrap">
     <div class="private-band">
@@ -56,12 +72,30 @@ document.getElementById("service-cards").innerHTML = SERVICES.map(s => `
     <div class="sc-head"><span class="glyph">${s.glyph}</span>
       <div><h3>${s.name}</h3>${s.with ? `<span class="with">with ${s.with}</span>` : ""}</div></div>
     <p>${s.line}</p>
+    ${s.expect ? `<div class="sc-expect"><strong>What happens</strong><p>${tbc(s.expect)}</p></div>` : ""}
     <div class="meta">${tbc(s.meta)} · ${tbc("HK$ price")}</div>
     <div class="btn-row">
       <a class="btn btn-primary btn-sm btn-wa" href="${wa(`Hi Yina! I'd like to book a ${s.name} session. My preferred days/times: `)}" target="_blank" rel="noopener">${WA_ICON} Book on WhatsApp</a>
       <a class="btn btn-ghost btn-sm" href="${wa(`Hi Yina! I have a question about ${s.name}: `)}" target="_blank" rel="noopener">Ask a question</a>
     </div>
   </article>`).join("");
+
+document.getElementById("booking-steps").innerHTML = `
+  <tr><td>1 · Message us</td><td>Tap <em>Book on WhatsApp</em> under the session and tell us a few days and times that suit you.</td></tr>
+  <tr><td>2 · We confirm</td><td>We reply with a time, the place (our Mui Wo atelier, or online) and anything to prepare.</td></tr>
+  <tr><td>3 · Pay</td><td>FPS, PayMe or Alipay, ${tbc("when we confirm your time")}.</td></tr>
+  <tr><td>Changing your time</td><td>${tbc("Just let us know at least 24 hours before")}.</td></tr>`;
+
+const FAQ = [
+  ["It's my first time. Which session should I choose?", `Tell us what's going on and what you'd like to feel afterwards, and Yina will suggest one. <a class="link" href="${wa("Hi Yina! It's my first time and I'm not sure which session is right for me. ")}" target="_blank" rel="noopener">Ask on WhatsApp →</a>`],
+  ["Do I need any experience or beliefs?", "No. Come as you are, curious or sceptical. We explain everything as we go."],
+  ["What should I wear or bring?", "Comfortable clothes. For readings, bring your questions. Water is always there for you."],
+  ["Can I do a session online?", tbc("Reiki can be done at a distance, and Akashic Records and Tarot readings online. Crystal Healing and Kinesiology are in person in Mui Wo.")],
+  ["Can I give a session as a gift?", `Yes, with a <a class="link" href="gifts.html#vouchers">gift voucher</a> for any session, workshop or the shop.`],
+  ["Does this replace medical care?", tbc("Our sessions support relaxation and wellbeing. They don't replace medical or psychological care, and we're happy to work alongside it.")],
+];
+document.getElementById("faq-list").innerHTML = FAQ.map(([q, a]) =>
+  `<details><summary>${q}</summary><div class="acc-body"><p>${a}</p></div></details>`).join("");
 </script>
 </body>
 </html>

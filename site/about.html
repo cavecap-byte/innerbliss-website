@@ -24,21 +24,70 @@
   </div>
 </section>
 
+<!-- Story: drafted from Yina's own "Our Story" page on the old site, shortened for reading on a phone -->
 <section class="section-tight">
   <div class="wrap split">
+    <img id="story-img" alt="Golden sunset over the water near Mui Wo" loading="lazy" width="900" height="675">
+    <div class="story">
+      <span class="kicker">Our story</span>
+      <h2>From life partners to spiritual wayfinders</h2>
+      <p>Our voyage began in 2022. After the birth of our daughter, Luna, Yina navigated the stormy waters of postnatal depression and found her anchor in mindfulness. What began as a practice to quiet the mind became a compass, guiding her back toward peace when other paths fell short.</p>
+      <p>As mindfulness reshaped our inner world, it opened the door to deeper exploration. Together we discovered meditation, energy work and the quiet language of the body and spirit.</p>
+      <h3>Finding crystals</h3>
+      <p>Our search for meaning led us to crystals, where energy and intention meet in something tangible, beautiful and deeply human. We began crafting pieces not just as jewellery, but as companions for self-discovery. What started as a quiet hobby soon became a calling.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <span class="kicker">Who we are</span>
+    <h2 class="about-h2">Yina &amp; Josh Hyder</h2>
+    <div class="service-cards" id="people"></div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap split rev">
     <img id="about-img" alt="Workshop guests making crystal candles at the Inner Bliss atelier" loading="lazy" width="900" height="675">
     <div>
       <span class="kicker">What we do</span>
       <h2>Sessions, workshops and things made by hand</h2>
-      <p>We offer healing sessions, run workshops where people slow down and make something beautiful, and make crystal jewellery and candles in our atelier. Every piece passes through our hands and is cleansed before it leaves.</p>
-      <p>Our stones are genuine and chosen for their purpose. When a one-of-a-kind piece finds its home, it's gone. We'll make another, but never the same one.</p>
+      <p>From crystal jewellery came candles, incense and other sacred tools, each made with the same devotion to mindfulness and intention. What began as a small island pop-up has grown into a space where people can slow down, reconnect and remember who they are beneath the noise.</p>
+      <ul class="info-list">
+        <li><span>💎</span><span>Genuine stones, chosen for their purpose</span></li>
+        <li><span>🤲</span><span>Made by hand in our Mui Wo atelier, and cleansed before it leaves</span></li>
+        <li><span>✨</span><span>One-of-a-kind pieces: when one finds its home, it's gone</span></li>
+      </ul>
       <div class="btn-row"><a class="btn btn-primary" href="services.html">Our services</a><a class="btn btn-ghost" href="workshops.html">Workshops</a></div>
     </div>
   </div>
 </section>
 
+<section class="section-tight">
+  <div class="wrap">
+    <div class="private-band">
+      <div>
+        <span class="kicker" style="color:var(--gold-soft)">The next chapter</span>
+        <h2>The Wheel of Inner Bliss</h2>
+        <p>Both a book and a living philosophy: a guide to steering your own vessel through calm and storm alike. We share the tools, insights and rituals that carried us, so that you, too, can chart a course toward peace, purpose and self-discovery. Our first book, <em>The Wheel of Inner Bliss: A Captain's Guide to Safe Self-Exploration and Spiritual Navigation</em>, is <mark class="tbc">coming soon</mark>.</p>
+      </div>
+      <a class="btn btn-lg" id="follow-btn" target="_blank" rel="noopener">Follow the journey →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <span class="kicker">Come and see us</span>
+    <h2 class="about-h2">The atelier in Mui Wo</h2>
+    <ul class="info-list" id="about-visit"></ul>
+    <div class="btn-row"><a class="btn btn-ghost" href="contact.html">Contact &amp; directions</a></div>
+  </div>
+</section>
+
 <section class="mission-ribbon mt-3">
-  <p class="quote">"We believe crystals are companions for self-discovery, small beacons of light for the waters ahead."</p>
+  <p class="quote">"Bliss was never a destination. It's the current that carries us home."</p>
   <span class="sig">Yina &amp; Josh</span>
 </section>
 </main>
@@ -50,7 +99,32 @@
 <script src="js/main.js"></script>
 <script>
 renderChrome("about");
+document.getElementById("story-img").src = img(IMG.sunset, 900);
 document.getElementById("about-img").src = img(IMG.workshopPeople, 900);
+document.getElementById("follow-btn").href = SHOP.instagram;
+
+// Who we are: bios from the old "Our Story" page; sessions linked from SERVICES
+const PEOPLE = [
+  { name: "Yina", initial: "Y", role: "Co-founder · Reiki &amp; Akashic Records",
+    bio: "Yina's own healing journey is where Inner Bliss began. She is trained in Akashic Records Reading and Reiki Healing, helping others access their soul's wisdom." },
+  { name: "Josh", initial: "J", role: "Co-founder · Crystal Healing &amp; Kinesiology",
+    bio: "Josh is a certified Healing Facilitator in Crystal Healing and Neuro-Energetic Kinesiology, integrating energy work with emotional awareness." },
+];
+document.getElementById("people").innerHTML = PEOPLE.map(p => {
+  const sessions = SERVICES.filter(s => s.with && s.with.includes(p.name));
+  return `<article class="service-card">
+    <div class="sc-head"><span class="glyph">${p.initial}</span>
+      <div><h3>${p.name}</h3><span class="with">${p.role}</span></div></div>
+    <p>${p.bio}</p>
+    <div class="meta">${tbc("Photo of " + p.name + " to come")}</div>
+    <div class="pill-links">${sessions.map(s => `<a href="services.html#${s.slug}">${s.glyph} ${s.name}</a>`).join("")}</div>
+  </article>`;
+}).join("");
+
+document.getElementById("about-visit").innerHTML = `
+  <li><span>📍</span><span>${tbc(SHOP.address)}, Mui Wo, Lantau Island</span></li>
+  <li><span>🕰</span><span>${tbc(SHOP.hours)} · or by appointment</span></li>
+  <li><span>⛴</span><span>About 40 min by fast ferry from Central Pier 6</span></li>`;
 </script>
 </body>
 </html>

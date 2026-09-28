@@ -9,6 +9,10 @@ const SHOP = {
   instagram: "https://www.instagram.com/innerblissdesigns/",
   facebook: "https://www.facebook.com/innerblissdesigns",
   freeDeliveryHK: 400,                     // proposal, needs a margin check
+  // From the old "Our Story" page (still live on innerblissdesigns.com). Yina to confirm both are current.
+  address: "Shop S2, Mui Wo Cooked Food Market, Ferry Pier Road",
+  hours: "Daily, 11 am to 7:30 pm",
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=Mui+Wo+Cooked+Food+Market+Ferry+Pier+Road+Lantau",
 };
 
 const IMG = {
@@ -21,22 +25,29 @@ const IMG = {
 };
 
 // Order follows Yina's menu map. "short" is the one-liner shown in the menus.
-// Durations and prices are placeholders until Yina confirms.
+// Durations and prices are placeholders until Yina confirms. "expect" is a first draft for Yina to correct (shown in yellow).
 const SERVICES = [
   { slug: "crystal-healing", name: "Crystal Healing", glyph: "💎", with: "Yina & Josh", short: "Rebalance your energy with crystals",
-    line: "Crystals placed on and around you to release tension and rebalance your energy.", meta: "60 min · in person, Mui Wo" },
+    line: "Crystals placed on and around you to release tension and rebalance your energy.", meta: "60 min · in person, Mui Wo",
+    expect: "We start with a short chat about what you'd like support with. You then rest, fully clothed, while we place crystals on and around you and work quietly with the stones. We finish by talking through what came up and simple ways to carry it into your week." },
   { slug: "reiki", name: "Reiki", glyph: "🤲", with: "Yina", short: "Gentle hands-on healing for deep rest",
-    line: "Gentle, hands-on energy healing for deep rest and calm.", meta: "60 min · in person or distance" },
+    line: "Gentle, hands-on energy healing for deep rest and calm.", meta: "60 min · in person or distance",
+    expect: "You lie fully clothed on a treatment table while Yina works with light touch or with her hands just above you. Many people drift into deep rest. For a distance session you simply lie down at home at the agreed time." },
   { slug: "akashic-records", name: "Akashic Records Reading", glyph: "📜", with: "Yina", short: "Clarity on your path and patterns",
-    line: "A guided reading of your soul's records, for clarity on patterns, purpose and next steps.", meta: "60 to 90 min · in person or online" },
+    line: "A guided reading of your soul's records, for clarity on patterns, purpose and next steps.", meta: "60 to 90 min · in person or online",
+    expect: "Bring a few questions, about relationships, work, purpose or a pattern that keeps repeating. Yina opens your records and shares what comes through, and you can ask follow-up questions. Many people take notes." },
   { slug: "kinesiology", name: "Kinesiology", glyph: "🧠", with: "Josh", short: "Find and release stress held in the body",
-    line: "Neuro-energetic kinesiology uses gentle muscle testing to find and release stress held in the body.", meta: "75 min · in person, Mui Wo" },
+    line: "Neuro-energetic kinesiology uses gentle muscle testing to find and release stress held in the body.", meta: "75 min · in person, Mui Wo",
+    expect: "Josh uses gentle muscle testing to find where stress is held, then simple techniques to help release it. You stay fully clothed, so wear something comfortable." },
   { slug: "sound-bath", name: "Sound Bath", glyph: "🔔", with: null, short: "Singing bowls to calm body and mind",
-    line: "Lie back as singing bowls wash over you, privately or in a small group.", meta: "60 min · private or group" },
+    line: "Lie back as singing bowls wash over you, privately or in a small group.", meta: "60 min · private or group",
+    expect: "You lie on a mat under a blanket while singing bowls play around you. No experience needed: you simply listen and rest." },
   { slug: "womens-circles", name: "Women's Circles", glyph: "🌕", with: null, short: "Share, reflect and set intentions together",
-    line: "A warm gathering to share, reflect and set intentions with other women.", meta: "Monthly · group, Mui Wo" },
+    line: "A warm gathering to share, reflect and set intentions with other women.", meta: "Monthly · group, Mui Wo",
+    expect: "A small group sits together in a calm, held space: a short meditation, sharing only if you wish, and setting intentions for the month ahead." },
   { slug: "tarot", name: "Tarot Card Reading", glyph: "🃏", with: null, short: "Insight for a question or a crossroads",
-    line: "Insight into a question or a crossroads, read with care.", meta: "45 min · in person or online" },
+    line: "Insight into a question or a crossroads, read with care.", meta: "45 min · in person or online",
+    expect: "Bring a question or a situation. The cards are drawn and read with care, and we talk through what they show and what could help you move forward." },
 ];
 
 const WORKSHOPS = [

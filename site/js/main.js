@@ -11,6 +11,9 @@ const tbc = (s) => `<mark class="tbc">${s}</mark>`;
 const WA_ICON = `<svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>`;
 const BADGES = { festive: "Festive edition", "one-of-a-kind": "One of a kind" };
 const ALL_ITEMS = () => PRODUCTS.concat(VOUCHERS);
+// Tumbled-set photos are printed cards with stone names near the edges, so they are shown whole, never cropped
+const WHOLE_PHOTO_CATS = ["tumbled"];
+const photoFit = (p) => (WHOLE_PHOTO_CATS.includes(p.cat) ? "whole" : "");
 
 /* ---------- shared chrome ---------- */
 // One menu item: label + a one-line description (Yina: "people should understand quickly what that is")
@@ -231,7 +234,7 @@ function updateCartUI() {
   const subtotal = lines.reduce((s, l) => s + linePrice(l.p, l.opts) * l.qty, 0);
   document.getElementById("cart-foot").style.display = lines.length ? "" : "none";
   items.innerHTML = lines.length ? lines.map((l) => {
-    const thumb = l.p.images.length ? `<img src="${img(l.p.images[0], 160)}" alt="" loading="lazy">` : `<div class="voucher-thumb">🎁</div>`;
+    const thumb = l.p.images.length ? `<img class="${photoFit(l.p)}" src="${img(l.p.images[0], 160)}" alt="" loading="lazy">` : `<div class="voucher-thumb">🎁</div>`;
     return `<div class="cart-item">${thumb}
       <div><div class="ci-name">${l.p.name}</div>
         ${l.opts.length ? `<div class="ci-opts">${l.opts.join(" · ")}</div>` : ""}
@@ -273,7 +276,7 @@ function productCard(p) {
     : `<button class="card-add" onclick="addToCart(${p.id})">Add to order</button>`;
   return `<div class="card">
     ${badge}
-    <a href="${href}"><img class="card-img" src="${img(u, 600)}" srcset="${img(u, 360)} 360w, ${img(u, 600)} 600w"
+    <a href="${href}"><img class="card-img ${photoFit(p)}" src="${img(u, 600)}" srcset="${img(u, 360)} 360w, ${img(u, 600)} 600w"
       sizes="(min-width: 720px) 280px, 50vw" alt="${p.name}" loading="lazy" width="600" height="600"></a>
     <div class="card-body">
       <a class="card-name" href="${href}">${p.name}</a>

@@ -77,13 +77,14 @@ document.getElementById("p-ask").href = wa(`Hi Yina! I have a question about the
 
 // gallery
 const main = document.getElementById("g-main");
+if (photoFit(P)) { main.classList.add("whole"); main.parentElement.classList.add("whole"); }
 function showImg(i) {
   main.src = img(P.images[i], 900);
   main.alt = P.name;
   document.querySelectorAll(".gallery-thumbs img").forEach((t, k) => t.classList.toggle("active", k === i));
 }
 document.getElementById("g-thumbs").innerHTML = P.images.length > 1 ? P.images.map((u, i) =>
-  `<img src="${img(u, 160)}" alt="View ${i + 1}" loading="lazy" onclick="showImg(${i})">`).join("") : "";
+  `<img class="${photoFit(P)}" src="${img(u, 160)}" alt="View ${i + 1}" loading="lazy" onclick="showImg(${i})">`).join("") : "";
 showImg(0);
 
 // at a glance

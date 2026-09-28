@@ -90,8 +90,8 @@
       <span class="kicker">Visit or message us</span>
       <h2>Come by the atelier in Mui Wo</h2>
       <ul class="info-list">
-        <li><span>📍</span><span><mark class="tbc">Shop address</mark>, Mui Wo, Lantau Island</span></li>
-        <li><span>🕰</span><span><mark class="tbc">Opening hours</mark> · or by appointment</span></li>
+        <li><span>📍</span><span id="visit-address"></span></li>
+        <li><span>🕰</span><span id="visit-hours"></span></li>
         <li><span>⛴</span><span>About 40 min by fast ferry from Central, so make a day of it</span></li>
       </ul>
       <div class="btn-row" id="visit-btns"></div>
@@ -115,6 +115,8 @@ renderGrid("grid-gifts", [32, 37, 28, 3].map(id => PRODUCTS.find(p => p.id === i
 document.getElementById("service-tiles").innerHTML = SERVICES.map(s => `
   <a class="service-tile" href="services.html#${s.slug}"><span class="glyph">${s.glyph}</span><h3>${s.name}</h3><p>${s.line}</p></a>`).join("") +
   `<a class="service-tile all" href="services.html"><h3>All services →</h3><p>Prices, times and booking</p></a>`;
+document.getElementById("visit-address").innerHTML = `${tbc(SHOP.address)}, Mui Wo, Lantau Island`;
+document.getElementById("visit-hours").innerHTML = `${tbc(SHOP.hours)} · or by appointment`;
 document.getElementById("visit-btns").innerHTML = `
   <a class="btn btn-primary btn-wa" href="${wa("Hi Inner Bliss! I'd like to visit the atelier. When are you open?")}" target="_blank" rel="noopener">${WA_ICON} WhatsApp us</a>
   <a class="btn btn-ghost" href="contact.html">Contact &amp; directions</a>`;
