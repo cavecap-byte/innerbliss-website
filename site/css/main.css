@@ -553,6 +553,41 @@ body.cart-open .cart-drawer { transform: translateX(0); }
   .round > summary::after { grid-column: 2; grid-row: 1 / span 2; }
   .round-body { padding: 0 12px 14px; }
 }
+/* Platform recommendation (feedback.html #platform) */
+.rec-card { background: var(--cream); border-radius: 20px; box-shadow: var(--shadow); padding: 26px 24px; border-top: 4px solid var(--teal); }
+.rec-card h2 { font-size: clamp(25px, 4vw, 34px); margin-bottom: 8px; }
+.rec-lead { color: var(--ink-soft); max-width: 780px; font-size: 16px; }
+.benefits { display: grid; gap: 12px; margin-top: 20px; }
+@media (min-width: 640px) { .benefits { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1040px) { .benefits { grid-template-columns: repeat(5, 1fr); } }
+.benefit { background: var(--sand); border-radius: 12px; padding: 14px 16px; font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
+.benefit .b-ico { font-size: 22px; display: block; margin-bottom: 4px; }
+.benefit strong { display: block; color: var(--ink); font-size: 15px; margin-bottom: 3px; }
+.sub-h3 { font-size: 21px; margin: 32px 0 6px; }
+.sub-h3 + .section-sub { margin-bottom: 14px; }
+.check-table td:first-child { color: var(--ink); }
+.check-table td:last-child { color: var(--ink-soft); }
+@media (max-width: 600px) {   /* phones: item on top, answer below */
+  .check-table td { display: block; width: auto; }
+  .check-table td:first-child { width: auto; padding-bottom: 2px; border-bottom: none; }
+}
+.editor-demo { display: grid; gap: 20px; align-items: start; }
+@media (min-width: 860px) { .editor-demo { grid-template-columns: 1.15fr 0.85fr; gap: 32px; } }
+.editor-demo p { color: var(--ink-soft); font-size: 15px; margin-bottom: 12px; }
+.editor-demo .rec-note { font-size: 14px; background: var(--sand-2); border-radius: 10px; padding: 10px 14px; color: var(--ink); }
+.sketch { background: #fff; border-radius: 14px; box-shadow: var(--shadow-sm); border: 1px solid rgba(34,48,58,0.1); overflow: hidden; font-size: 14px; max-width: 420px; }
+.sketch-bar { background: var(--teal-deep); color: #fff; padding: 8px 14px; font-size: 12px; font-weight: 700; letter-spacing: 0.03em; overflow-wrap: anywhere; }
+.sketch-body { padding: 14px; display: grid; gap: 10px; }
+.sketch-field label { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 3px; }
+.sketch-field > div { border: 1px solid rgba(34,48,58,0.18); border-radius: 8px; padding: 7px 10px; background: var(--cream); }
+.sketch-photo { display: flex; gap: 10px; align-items: center; color: var(--teal); font-weight: 600; font-size: 13px; }
+.sketch-photo img { width: 56px; height: 56px; object-fit: cover; border-radius: 6px; flex: 0 0 56px; }
+.sketch-photo img.whole { object-fit: contain; background: var(--photo-card); }
+.sketch-save { justify-self: end; background: var(--teal); color: #fff; border-radius: 999px; padding: 6px 18px; font-weight: 700; font-size: 13px; }
+.sketch-cap { font-size: 12px; color: var(--ink-soft); text-align: center; padding: 0 12px 10px; font-style: italic; }
+.switch-note { background: var(--teal-tint); border-radius: var(--radius); padding: 18px 20px; margin-top: 24px; font-size: 15px; color: var(--ink-soft); }
+.switch-note strong { color: var(--teal-deep); }
+.rec-cta { margin-top: 14px; font-family: var(--serif); font-style: italic; font-size: 17px; }
 .checklist { list-style: none; display: grid; gap: 8px; }
 .checklist li { background: var(--cream); border-radius: 10px; padding: 11px 14px; box-shadow: var(--shadow-sm); font-size: 14.5px; display: flex; gap: 10px; }
 .checklist li::before { content: "☐"; color: var(--bronze); }
