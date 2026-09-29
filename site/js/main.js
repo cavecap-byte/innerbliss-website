@@ -1,10 +1,38 @@
 /* Inner Bliss: festive-season draft. Shared UI, vanilla JS, no dependencies.
    Orders and bookings go to WhatsApp (their existing FPS / PayMe / Alipay process), no shop platform needed. */
 
-const HKD_TO_USD = 7.82;                 // display-only approximation
+/* ---------- currency: prices are set and paid in HK$, US$ is a display option ---------- */
+// The HK$ is pegged to the US$ (7.75 to 7.85), so a fixed rate stays within about 1%
+const HKD_PER_USD = 7.8;
+const CUR_KEY = "ib-cur";
+// Saved choice first, otherwise by the browser's time zone: Hong Kong, Macau and mainland China start in HK$
+let CUR = (() => {
+  try { const c = localStorage.getItem(CUR_KEY); if (c === "HKD" || c === "USD") return c; } catch (e) {}
+  try { return /^Asia\/(Hong_Kong|Macau|Shanghai|Urumqi)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? "HKD" : "USD"; } catch (e) { return "HKD"; }
+})();
 
 const fmtHKD = (n) => "HK$" + Math.round(n).toLocaleString("en-US");
-const fmtUSD = (n) => "≈ US$" + Math.round(n / HKD_TO_USD).toLocaleString("en-US");
+const fmtUSD = (n) => "US$" + Math.round(n / HKD_PER_USD).toLocaleString("en-US");
+const fmtCur = (n) => (CUR === "USD" ? fmtUSD(n) : fmtHKD(n));
+const altCur = (s) => ` <span class="alt-cur">${s}</span>`;   // a plain space, so a wrapped line starts flush
+const MONEY = {
+  plain: (n) => fmtCur(n),                                                     // menus, dates, cart lines, buttons
+  main: (n) => fmtCur(n) + (CUR === "USD" ? altCur(fmtHKD(n)) : ""),           // product prices: HK$ beside the US$
+  hkd: (n) => fmtHKD(n) + (CUR === "USD" ? altCur("≈ " + fmtUSD(n)) : ""),     // what is paid (cart total) and HK$ vouchers
+  num: (n) => (CUR === "USD" ? Math.round(n / HKD_PER_USD) : Math.round(n)).toLocaleString("en-US"),  // "HK$200 to 400"
+};
+// Every price is a .money span, so switching currency rewrites them in place (no reload)
+const money = (n, kind = "plain") => `<span class="money" data-hkd="${n}" data-kind="${kind}">${MONEY[kind](n)}</span>`;
+function applyMoney() {
+  document.querySelectorAll(".money").forEach((el) => { el.innerHTML = MONEY[el.dataset.kind || "plain"](+el.dataset.hkd); });
+  document.querySelectorAll(".cur-select").forEach((el) => { el.value = CUR; });
+}
+function setCurrency(c) {
+  CUR = c === "USD" ? "USD" : "HKD";
+  try { localStorage.setItem(CUR_KEY, CUR); } catch (e) {}
+  applyMoney();
+  updateCartUI();
+}
 const img = (u, w) => u + (u.includes("?") ? "&" : "?") + "width=" + w + "&quality=70";
 const wa = (text) => `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(text)}`;
 const tbc = (s) => `<mark class="tbc">${s}</mark>`;
@@ -40,7 +68,7 @@ function menuContent() {
       <div class="intent-menu">${Object.entries(INTENTIONS).map(([k, i]) =>
         `<a class="im" href="shop.html?intent=${k}"><span class="im-dot g-${k}">${i.glyph}</span><span><b>${i.name}</b><small>${i.tag}</small></span></a>`).join("")}</div>
     </div>`;
-  const workshops = WORKSHOPS.map((w) => menuItem(`workshops.html#${w.slug}`, w.name, w.short + (w.price ? ` · ${fmtHKD(w.price)}` : ""), w.glyph)).join("");
+  const workshops = WORKSHOPS.map((w) => menuItem(`workshops.html#${w.slug}`, w.name, w.short + (w.price ? ` · ${money(w.price)}` : ""), w.glyph)).join("");
   const e = nextEvent();
   const d = new Date(e.date + "T12:00:00");
   const mon = d.toLocaleString("en-US", { month: "short" });
@@ -82,6 +110,10 @@ function renderChrome(active) {
       </div>
     </div>`;
 
+  // In the header from 440px up; on small phones it sits at the top of the menu instead
+  const curPick = `<label class="cur-pick"><select class="cur-select" aria-label="Show prices in" onchange="setCurrency(this.value)">
+    <option value="HKD">HK$</option><option value="USD">US$</option></select></label>`;
+
   const header = document.getElementById("site-header");
   if (header) {
     header.innerHTML = `
@@ -103,11 +135,13 @@ function renderChrome(active) {
             <div class="nav-item"><a href="contact.html"${isActive("contact")}>Contact</a></div>
           </nav>
           <div class="header-actions">
+            ${curPick}
             <button class="cart-btn" onclick="openCart()" aria-label="Open your order">🛍<span class="cart-count" id="cart-count">0</span></button>
             <button class="menu-btn" onclick="document.getElementById('m-nav').classList.toggle('open')" aria-label="Menu">☰</button>
           </div>
         </div>
         <nav class="mobile-nav" id="m-nav" aria-label="Mobile">
+          <div class="m-cur"><span>Show prices in</span>${curPick}</div>
           <a class="m-top" href="index.html"><span class="mi-label">Home</span></a>
           <details><summary class="m-top"><span class="mi-label">Services</span><span class="mi-desc">${MENU_DESC.services}</span></summary>
             <div class="m-sub">${m.services}<a class="m-all" href="services.html">All services, prices and booking →</a></div></details>
@@ -163,12 +197,13 @@ function renderChrome(active) {
         </fieldset>
         <div class="cart-total"><span>Total</span><span id="cart-subtotal">HK$0</span></div>
         <button class="btn btn-primary btn-block btn-wa" onclick="sendOrder()">${WA_ICON} Send order on WhatsApp</button>
-        <small>Nothing is charged now. We confirm stock and delivery, then you pay by FPS, PayMe or Alipay.</small>
+        <small>Nothing is charged now. We confirm stock and delivery, then you pay in HK$ by FPS, PayMe or Alipay.</small>
       </div>
     </aside>
     <div class="toast" id="toast"></div>`);
   document.addEventListener("change", (e) => { if (e.target.name === "delivery") updateCartUI(); });
   initTbc();
+  applyMoney();
   updateCartUI();
 }
 
@@ -238,13 +273,13 @@ function updateCartUI() {
     return `<div class="cart-item">${thumb}
       <div><div class="ci-name">${l.p.name}</div>
         ${l.opts.length ? `<div class="ci-opts">${l.opts.join(" · ")}</div>` : ""}
-        <div class="ci-price">${fmtHKD(linePrice(l.p, l.opts))}</div>
+        <div class="ci-price">${money(linePrice(l.p, l.opts))}</div>
         <div class="ci-qty"><button onclick="changeQty(${l.i},-1)" aria-label="One less">−</button>${l.qty}<button onclick="changeQty(${l.i},1)" aria-label="One more">+</button></div>
       </div></div>`;
   }).join("") : `<div class="cart-empty">Your order is empty.<br><a href="gifts.html">Browse the festive gifts →</a></div>`;
   const hkFree = subtotal >= SHOP.freeDeliveryHK;
   document.getElementById("hk-fee").innerHTML = hkFree ? "free" : `free over ${tbc(fmtHKD(SHOP.freeDeliveryHK))}`;
-  document.getElementById("cart-subtotal").textContent = fmtHKD(subtotal);
+  document.getElementById("cart-subtotal").innerHTML = money(subtotal, "hkd");
 }
 
 function sendOrder() {
@@ -254,7 +289,7 @@ function sendOrder() {
   const total = lines.reduce((s, l) => s + linePrice(l.p, l.opts) * l.qty, 0);
   const msg = "Hi Inner Bliss! I'd like to order:\n" +
     lines.map((l) => `• ${l.qty} × ${l.p.name}${l.opts.length ? " (" + l.opts.join(", ") + ")" : ""}: ${fmtHKD(linePrice(l.p, l.opts) * l.qty)}`).join("\n") +
-    `\nTotal: ${fmtHKD(total)}\nDelivery: ${d}\nMy name: `;
+    `\nTotal: ${fmtHKD(total)}${CUR === "USD" ? ` (about ${fmtUSD(total)})` : ""}\nDelivery: ${d}\nMy name: `;
   window.open(wa(msg), "_blank", "noopener");
 }
 
@@ -281,7 +316,7 @@ function productCard(p) {
     <div class="card-body">
       <a class="card-name" href="${href}">${p.name}</a>
       <div class="card-sub">${p.subtitle}</div>
-      <div class="card-price">${p.priceMax > p.price ? "from " : ""}${fmtHKD(p.price)}<span class="usd">${fmtUSD(p.price)}</span></div>
+      <div class="card-price">${p.priceMax > p.price ? "from " : ""}${money(p.price, "main")}</div>
     </div>
     ${action}
   </div>`;
@@ -294,7 +329,7 @@ function renderGrid(elId, list) {
 /* ---------- events & bookings ---------- */
 function eventPrice(e) {
   const w = WORKSHOPS.find((w) => w.slug === e.workshop);
-  if (w && w.price) return fmtHKD(w.price);
+  if (w && w.price) return money(w.price);
   return tbc("HK$ price");
 }
 function eventRow(e) {

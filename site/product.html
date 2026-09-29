@@ -113,12 +113,12 @@ function renderOptions() {
   const missing = P.options.find((o, i) => chosen[i] === null);
   const price = v ? v.p : P.price;
   const from = !v && P.priceMax > P.price ? "from " : "";
-  document.getElementById("p-price").innerHTML = `${from}${fmtHKD(price)}<span class="usd">${fmtUSD(price)}</span>`;
-  document.getElementById("s-price").textContent = `${from}${fmtHKD(price)}`;
+  document.getElementById("p-price").innerHTML = `${from}${money(price, "main")}`;
+  document.getElementById("s-price").innerHTML = `${from}${money(price)}`;
   const btn = document.getElementById("atc-main");
   if (missing) btn.textContent = `Choose your ${missing.name.toLowerCase()}`;
   else if (v && !v.a) btn.textContent = "Sold out in this option: ask us";
-  else btn.textContent = `Add to order · ${fmtHKD(price)}`;
+  else btn.innerHTML = `Add to order · ${money(price)}`;
   glance();
 }
 document.getElementById("p-options").addEventListener("click", (e) => {

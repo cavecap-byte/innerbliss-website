@@ -29,8 +29,8 @@
 
 <div class="wrap">
   <nav class="gift-nav" aria-label="Gift guide sections">
-    <a class="chip" href="#under-200">Under HK$200</a>
-    <a class="chip" href="#200-400">HK$200 to 400</a>
+    <a class="chip" href="#under-200">Under <span class="money" data-hkd="200">HK$200</span></a>
+    <a class="chip" href="#200-400"><span class="money" data-hkd="200">HK$200</span> to <span class="money" data-hkd="400" data-kind="num">400</span></a>
     <a class="chip" href="#special">Something special</a>
     <a class="chip" href="#experiences">Experiences</a>
     <a class="chip" href="#vouchers">Gift vouchers</a>
@@ -39,13 +39,13 @@
 </div>
 
 <section class="section-tight" id="under-200">
-  <div class="wrap"><span class="kicker">Stocking fillers</span><h2 class="gift-h">Under HK$200</h2><div class="product-grid" id="g-under"></div></div>
+  <div class="wrap"><span class="kicker">Stocking fillers</span><h2 class="gift-h">Under <span class="money" data-hkd="200">HK$200</span></h2><div class="product-grid" id="g-under"></div></div>
 </section>
 <section class="section-tight" id="200-400">
-  <div class="wrap"><span class="kicker">Thoughtful gifts</span><h2 class="gift-h">HK$200 to 400</h2><div class="product-grid" id="g-mid"></div></div>
+  <div class="wrap"><span class="kicker">Thoughtful gifts</span><h2 class="gift-h"><span class="money" data-hkd="200">HK$200</span> to <span class="money" data-hkd="400" data-kind="num">400</span></h2><div class="product-grid" id="g-mid"></div></div>
 </section>
 <section class="section-tight" id="special">
-  <div class="wrap"><span class="kicker">For someone special</span><h2 class="gift-h">HK$400 and up</h2><div class="product-grid" id="g-high"></div></div>
+  <div class="wrap"><span class="kicker">For someone special</span><h2 class="gift-h"><span class="money" data-hkd="400">HK$400</span> and up</h2><div class="product-grid" id="g-high"></div></div>
 </section>
 
 <section class="section-tight" id="experiences">
@@ -95,7 +95,7 @@ renderGrid("g-high", gifts.filter(p => p.price >= 400));
 
 const candle = WORKSHOPS.find(w => w.slug === "candle-making");
 document.getElementById("exp-cards").innerHTML = `
-  <div class="service-card"><div class="sc-head"><span class="glyph">🕯</span><div><h3>A candle-making seat</h3><span class="with">${fmtHKD(candle.price)} · ${candle.duration}</span></div></div>
+  <div class="service-card"><div class="sc-head"><span class="glyph">🕯</span><div><h3>A candle-making seat</h3><span class="with">${money(candle.price)} · ${candle.duration}</span></div></div>
     <p>They pick the date, blend their own scent and take home the candle they made. We send a gift card to hand over.</p>
     <div class="btn-row"><a class="btn btn-primary btn-sm btn-wa" target="_blank" rel="noopener" href="${wa("Hi Yina! I'd like to gift a candle-making workshop seat. Number of seats: ")}">${WA_ICON} Gift a seat</a></div></div>
   <div class="service-card"><div class="sc-head"><span class="glyph">📜</span><div><h3>A healing session</h3><span class="with">Reiki · Akashic Records · Crystal Healing</span></div></div>
@@ -104,7 +104,7 @@ document.getElementById("exp-cards").innerHTML = `
 
 document.getElementById("voucher-grid").innerHTML = VOUCHERS.map(v => `
   <div class="voucher-card"><span class="kicker" style="color:var(--gold-soft);margin:0">Inner Bliss gift voucher</span>
-    <span class="v-amt">${fmtHKD(v.price)}</span><p>${v.subtitle}</p>
+    <span class="v-amt">${money(v.price, "hkd")}</span><p>${v.subtitle}</p>
     <button onclick="addToCart(${v.id})">Add to order</button></div>`).join("");
 
 document.getElementById("teams-btn").href = wa("Hi Yina! I'm looking for corporate/team gifts. Number of gifts: \nBudget per gift: \nDelivery date: ");
