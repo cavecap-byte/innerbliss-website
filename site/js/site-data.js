@@ -16,7 +16,6 @@ const SHOP = {
 };
 
 const IMG = {
-  heroCandle: "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/KashgarBazaar-InnerBlissDesigns-InHands_335d7ad3-bf26-4723-add2-fbf9f8b67ddb.png?v=1725511807",
   giftsCandle: "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/KashgarBazaar--InnerBlissDesigns-Orange_Clove.png?v=1725511824",
   workshopPeople: "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/7979d1d5-eebd-4bfe-a4cc-85b99c9cae33.jpg?v=1761863411",
   workshopTable: "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/e0c2dcc0-5eb0-4ed4-bfed-0a79df143752.jpg?v=1761863410",

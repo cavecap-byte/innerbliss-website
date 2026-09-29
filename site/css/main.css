@@ -215,12 +215,15 @@ a.group-title:hover { color: var(--teal); }
 .hero-note { font-size: 13.5px; color: var(--ink-soft); display: flex; align-items: center; gap: 8px; }
 .hero-note .wa-ico { color: var(--teal); }
 .hero-media { position: relative; }
-.hero-media img { border-radius: 22px; box-shadow: var(--shadow); aspect-ratio: 4/3.1; object-fit: cover; width: 100%; max-height: 440px; }
+.hero-media img { border-radius: 22px; box-shadow: var(--shadow); aspect-ratio: 1844/1187; object-fit: cover; width: 100%; max-height: 440px; }
 .hero-chip {
   position: absolute; left: 14px; bottom: 14px; background: rgba(255,253,248,0.96);
   border-radius: 12px; padding: 10px 14px; font-size: 12.5px; box-shadow: var(--shadow-sm); max-width: calc(100% - 28px);
 }
 .hero-chip strong { display: block; font-size: 13.5px; }
+@media (max-width: 600px) {   /* phones: chip overlaps only the blurred bottom edge, candles stay visible */
+  .hero-chip { position: relative; left: auto; bottom: auto; margin: -26px 12px 0; max-width: none; }
+}
 @media (min-width: 880px) { .hero-inner { grid-template-columns: 1.05fr 0.95fr; gap: 56px; } }
 
 /* Small page hero (inner pages) */

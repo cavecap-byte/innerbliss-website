@@ -6,7 +6,7 @@
 <title>Inner Bliss | Healing, Workshops & Crystal Gifts in Mui Wo, Lantau Island</title>
 <meta name="description" content="Candle-making workshops, healing sessions and handmade crystal gifts from two certified healers in Mui Wo, Lantau Island, Hong Kong. Book or order on WhatsApp.">
 <link rel="stylesheet" href="css/main.css">
-<link rel="preload" as="image" href="https://cdn.shopify.com/s/files/1/0592/2655/4500/files/KashgarBazaar-InnerBlissDesigns-InHands_335d7ad3-bf26-4723-add2-fbf9f8b67ddb.png?v=1725511807&width=900&quality=70" fetchpriority="high">
+<link rel="preload" as="image" href="images/cover-900.webp" imagesrcset="images/cover-900.webp 900w, images/cover-1600.webp 1600w" imagesizes="(min-width: 880px) 560px, calc(100vw - 40px)" fetchpriority="high">
 </head>
 <body>
 <div id="site-header"></div>
@@ -26,7 +26,7 @@
       <p class="hero-note" id="hero-note"></p>
     </div>
     <div class="hero-media">
-      <img id="hero-img" alt="A hand-poured Inner Bliss crystal candle held in two hands" fetchpriority="high" width="900" height="700">
+      <img id="hero-img" src="images/cover-900.webp" srcset="images/cover-900.webp 900w, images/cover-1600.webp 1600w" sizes="(min-width: 880px) 560px, calc(100vw - 40px)" alt="Four hand-poured Inner Bliss crystal candles in bronze tins, each topped with a different mix of crystals" fetchpriority="high" width="900" height="580">
       <div class="hero-chip" id="hero-chip"></div>
     </div>
   </div>
@@ -107,7 +107,6 @@
 <script src="js/main.js"></script>
 <script>
 renderChrome("home");
-document.getElementById("hero-img").src = img(IMG.heroCandle, 900);
 document.getElementById("hero-note").innerHTML = `${WA_ICON} Book or order in one WhatsApp message · pay by FPS, PayMe or Alipay`;
 document.getElementById("hero-chip").innerHTML = `<strong>🕯 Christmas Gift Candle Making</strong>Sat ${tbc("5 &amp; 12 Dec")} · make gifts for the people you love`;
 document.getElementById("events-home").innerHTML = EVENTS.slice(0, 4).map(eventRow).join("");
