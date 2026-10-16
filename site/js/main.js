@@ -39,9 +39,10 @@ const tbc = (s) => `<mark class="tbc">${s}</mark>`;
 const WA_ICON = `<svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>`;
 const BADGES = { festive: "Festive edition", "one-of-a-kind": "One of a kind" };
 const ALL_ITEMS = () => PRODUCTS.concat(VOUCHERS);
-// Tumbled-set photos are printed cards with stone names near the edges, so they are shown whole, never cropped
+// Tumbled-set photos are printed cards with stone names near the edges, so they are shown whole, never cropped.
+// A product can also set its own fit: "top" keeps the square crop but anchors it high (zodiac bracelet cards are tall).
 const WHOLE_PHOTO_CATS = ["tumbled"];
-const photoFit = (p) => (WHOLE_PHOTO_CATS.includes(p.cat) ? "whole" : "");
+const photoFit = (p) => p.photoFit || (WHOLE_PHOTO_CATS.includes(p.cat) ? "whole" : "");
 
 /* ---------- shared chrome ---------- */
 // One menu item: label + a one-line description (Yina: "people should understand quickly what that is")
@@ -77,7 +78,7 @@ function menuContent() {
       <span class="next-kicker">Next date</span>
       <span class="next-date">${tbc(`${e.day} ${d.getDate()} ${mon}`)}</span>
       <span class="mi-label">${e.title}</span>
-      <span class="mi-desc">${tbc(e.time)} · Mui Wo atelier</span>
+      <span class="mi-desc">${tbc(e.time)} · Mui Wo shop</span>
       <a class="btn btn-primary btn-sm btn-wa" href="${wa(`Hi Yina! I'd like to book: ${e.title} on ${e.day} ${d.getDate()} ${mon}. Number of people: `)}" target="_blank" rel="noopener">${WA_ICON} Book a seat</a>
     </div>`;
   return { services, shopGroups, intents, workshops, next };
@@ -119,7 +120,7 @@ function renderChrome(active) {
     header.innerHTML = `
       <div class="note-proto">Festive-season draft, built from Yina's feedback: <a href="feedback.html">see what changed →</a>
         <button class="tbc-toggle" id="tbc-toggle" onclick="toggleTbc()"></button></div>
-      <div class="announce">🕯 Festive workshops now booking &nbsp;·&nbsp; Free HK delivery over <strong>${tbc(fmtHKD(SHOP.freeDeliveryHK))}</strong> &nbsp;·&nbsp; Order easily on WhatsApp</div>
+      <div class="announce">🕯 Festive workshops now booking &nbsp;·&nbsp; <strong>Free shipping in Hong Kong</strong> &nbsp;·&nbsp; Order easily on WhatsApp</div>
       <div class="site-header">
         <div class="header-inner">
           <a class="logo" href="index.html" aria-label="Inner Bliss Designs home">
@@ -192,7 +193,7 @@ function renderChrome(active) {
         <fieldset class="delivery-opts">
           <legend>Delivery</legend>
           <label><input type="radio" name="delivery" value="pickup"> Pick up in Mui Wo <span>free</span></label>
-          <label><input type="radio" name="delivery" value="hk" checked> Hong Kong delivery <span id="hk-fee"></span></label>
+          <label><input type="radio" name="delivery" value="hk" checked> Hong Kong delivery <span>free</span></label>
           <label><input type="radio" name="delivery" value="overseas"> Overseas <span>quoted on WhatsApp</span></label>
         </fieldset>
         <div class="cart-total"><span>Total</span><span id="cart-subtotal">HK$0</span></div>
@@ -277,8 +278,6 @@ function updateCartUI() {
         <div class="ci-qty"><button onclick="changeQty(${l.i},-1)" aria-label="One less">−</button>${l.qty}<button onclick="changeQty(${l.i},1)" aria-label="One more">+</button></div>
       </div></div>`;
   }).join("") : `<div class="cart-empty">Your order is empty.<br><a href="gifts.html">Browse the festive gifts →</a></div>`;
-  const hkFree = subtotal >= SHOP.freeDeliveryHK;
-  document.getElementById("hk-fee").innerHTML = hkFree ? "free" : `free over ${tbc(fmtHKD(SHOP.freeDeliveryHK))}`;
   document.getElementById("cart-subtotal").innerHTML = money(subtotal, "hkd");
 }
 
@@ -340,7 +339,7 @@ function eventRow(e) {
   return `<div class="event-row">
     <div class="event-date">${tbc(`<span class="ed-day">${d.getDate()}</span><span class="ed-mon">${mon}</span>`)}</div>
     <div class="event-info"><a href="${link}" class="event-title">${e.title}</a>
-      <div class="event-meta">${e.day} · ${tbc(e.time)} · Mui Wo atelier · ${eventPrice(e)}</div></div>
+      <div class="event-meta">${e.day} · ${tbc(e.time)} · Mui Wo shop · ${eventPrice(e)}</div></div>
     <a class="btn btn-ghost btn-sm" href="${book}" target="_blank" rel="noopener">Book</a>
   </div>`;
 }

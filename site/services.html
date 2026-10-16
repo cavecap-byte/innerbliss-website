@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Healing Sessions in Mui Wo & Online | Reiki, Akashic Records, Crystal Healing | Inner Bliss</title>
-<meta name="description" content="Crystal healing, Reiki, Akashic Records readings, kinesiology, sound baths, women's circles and tarot with certified healers in Mui Wo, Lantau Island, or online.">
+<meta name="description" content="Crystal healing, Reiki, Akashic Records consultations, kinesiology, sound baths, women's circles and tarot with certified healers in Mui Wo, Lantau Island, or online.">
 <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
@@ -15,7 +15,7 @@
   <div class="wrap">
     <nav class="breadcrumbs"><a href="index.html">Home</a> / <span>Services</span></nav>
     <h1>Healing sessions</h1>
-    <p>One-to-one and small-group sessions with certified healers Yina and Josh, in person at our Mui Wo atelier or online. Book in one WhatsApp message.</p>
+    <p>One-to-one and small-group sessions with certified healers Yina and Josh, in person at our shop in Mui Wo or online. Book in one WhatsApp message.</p>
     <div class="cred-row">
       <span class="cred">🎓 Certified Crystal Healer (IICT &amp; IEHA)</span>
       <span class="cred">🙏 Reiki &amp; Akashic Records: Yina</span>
@@ -67,13 +67,16 @@
 <script src="js/main.js"></script>
 <script>
 renderChrome("services");
+// Confirmed services (Yina's own copy and prices) show plainly, the rest stay yellow until she sends them
+const keep = (s, text) => (s.confirmed ? text : tbc(text));
 document.getElementById("service-cards").innerHTML = SERVICES.map(s => `
   <article class="service-card" id="${s.slug}">
     <div class="sc-head"><span class="glyph">${s.glyph}</span>
-      <div><h3>${s.name}</h3>${s.with ? `<span class="with">with ${s.with}</span>` : ""}</div></div>
+      <div><h3>${s.name}</h3>${s.with ? `<span class="with">with ${s.with}</span>` : ""}</div>
+      ${s.badge ? `<span class="sc-badge">${s.badge}</span>` : ""}</div>
     <p>${s.line}</p>
-    ${s.expect ? `<div class="sc-expect"><strong>What happens</strong><p>${tbc(s.expect)}</p></div>` : ""}
-    <div class="meta">${tbc(s.meta)} · ${tbc("HK$ price")}</div>
+    ${s.expect ? `<div class="sc-expect"><strong>${s.expectTitle || "What happens"}</strong><p>${keep(s, s.expect)}</p></div>` : ""}
+    <div class="meta">${keep(s, s.meta)} · ${s.price ? money(s.price, "main") : s.priceNote || tbc("HK$ price")}</div>
     <div class="btn-row">
       <a class="btn btn-primary btn-sm btn-wa" href="${wa(`Hi Yina! I'd like to book a ${s.name} session. My preferred days/times: `)}" target="_blank" rel="noopener">${WA_ICON} Book on WhatsApp</a>
       <a class="btn btn-ghost btn-sm" href="${wa(`Hi Yina! I have a question about ${s.name}: `)}" target="_blank" rel="noopener">Ask a question</a>
@@ -82,15 +85,15 @@ document.getElementById("service-cards").innerHTML = SERVICES.map(s => `
 
 document.getElementById("booking-steps").innerHTML = `
   <tr><td>1 · Message us</td><td>Tap <em>Book on WhatsApp</em> under the session and tell us a few days and times that suit you.</td></tr>
-  <tr><td>2 · We confirm</td><td>We reply with a time, the place (our Mui Wo atelier, or online) and anything to prepare.</td></tr>
-  <tr><td>3 · Pay</td><td>FPS, PayMe or Alipay, ${tbc("when we confirm your time")}.</td></tr>
-  <tr><td>Changing your time</td><td>${tbc("Just let us know at least 24 hours before")}.</td></tr>`;
+  <tr><td>2 · We confirm</td><td>We reply with a time, the place (our shop in Mui Wo, or online) and anything to prepare.</td></tr>
+  <tr><td>3 · Pay</td><td>We accept FPS, PayMe and Alipay. Payment and appointment details are finalized <strong>when we confirm your booking</strong>.</td></tr>
+  <tr><td>Changing your time</td><td>Need to reschedule? Just let us know <strong>at least 48 hours before</strong> your scheduled time.</td></tr>`;
 
 const FAQ = [
   ["It's my first time. Which session should I choose?", `Tell us what's going on and what you'd like to feel afterwards, and Yina will suggest one. <a class="link" href="${wa("Hi Yina! It's my first time and I'm not sure which session is right for me. ")}" target="_blank" rel="noopener">Ask on WhatsApp →</a>`],
   ["Do I need any experience or beliefs?", "No. Come as you are, curious or sceptical. We explain everything as we go."],
   ["What should I wear or bring?", "Comfortable clothes. For readings, bring your questions. Water is always there for you."],
-  ["Can I do a session online?", tbc("Reiki can be done at a distance, and Akashic Records and Tarot readings online. Crystal Healing and Kinesiology are in person in Mui Wo.")],
+  ["Can I do a session online?", `Yes. Reiki works as distance healing, and Akashic Records consultations are online too${tbc(", and so are Tarot readings")}. Crystal Healing and Kinesiology are in person in Mui Wo.`],
   ["Can I give a session as a gift?", `Yes, with a <a class="link" href="gifts.html#vouchers">gift voucher</a> for any session, workshop or the shop.`],
   ["Does this replace medical care?", tbc("Our sessions support relaxation and wellbeing. They don't replace medical or psychological care, and we're happy to work alongside it.")],
 ];

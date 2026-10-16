@@ -3,4 +3,5 @@ node_modules/
 
 # private correspondence (Yina feedback etc.) — never commit
 input/
+feedback/
 ~$*

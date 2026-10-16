@@ -231,6 +231,7 @@ a.group-title:hover { color: var(--teal); }
 .hero-inner { display: grid; gap: 26px; padding: 32px 20px 36px; align-items: center; }
 .hero h1 { font-size: clamp(32px, 5.2vw, 54px); margin: 12px 0 14px; }
 .hero h1 em { font-style: italic; color: var(--festive); }
+.hero .hero-sub { font-family: var(--serif); font-style: italic; font-size: clamp(19px, 2.4vw, 24px); color: var(--bronze); margin: -6px 0 12px; }
 .hero p.lede { font-size: 17px; color: var(--ink-soft); max-width: 500px; margin-bottom: 22px; }
 .hero .btn-row { margin-bottom: 18px; }
 .hero-note { font-size: 13.5px; color: var(--ink-soft); display: flex; align-items: center; gap: 8px; }
@@ -267,6 +268,8 @@ a.group-title:hover { color: var(--teal); }
 .card-img { aspect-ratio: 1/1; object-fit: cover; background: var(--sand-2); width: 100%; }
 /* Printed info-card photos (tumbled sets) carry the stone names near the edges: show them whole, never crop (Yina, 28 Sep) */
 .card-img.whole, .gallery-thumbs img.whole, .cart-item img.whole { object-fit: contain; background: var(--photo-card); }
+/* Tall printed-card photos (zodiac bracelet): keep the square crop, anchored high so the sign name and dates stay in view */
+.card-img.top, .gallery-main img.top, .gallery-thumbs img.top, .cart-item img.top { object-position: 50% 16%; }
 .card-badge {
   position: absolute; top: 10px; left: 10px; font-size: 10.5px; font-weight: 700; z-index: 1;
   letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px;
@@ -346,6 +349,8 @@ a.group-title:hover { color: var(--teal); }
 .accordion.faq summary { gap: 12px; }
 .accordion.faq details:last-child { border-bottom: none; }
 .service-card .btn-row { margin-top: 6px; }
+.service-card .sc-head { flex-wrap: wrap; }
+.sc-badge { margin-left: auto; background: var(--teal-tint); color: var(--teal-deep); border-radius: 999px; padding: 4px 12px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
 .cred-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .cred { background: var(--cream); border-radius: 999px; padding: 7px 16px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow-sm); }
 
@@ -445,7 +450,12 @@ a.group-title:hover { color: var(--teal); }
 .pdp { display: grid; gap: 28px; padding: 18px 0 20px; }
 .pdp > * { min-width: 0; }   /* keeps the scrollable thumb strip from widening the grid column */
 @media (min-width: 900px) { .pdp { grid-template-columns: 1.05fr 0.95fr; gap: 54px; align-items: start; } }
-.gallery-main { border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-sm); background: var(--sand-2); }
+.gallery-main { border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-sm); background: var(--sand-2); position: relative; }
+.gallery-main > img { touch-action: pan-y; }   /* horizontal swipes flip the photo, vertical ones scroll the page */
+.g-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; background: rgba(255,253,248,0.92); color: var(--ink); box-shadow: var(--shadow-sm); font-size: 26px; line-height: 1; display: flex; align-items: center; justify-content: center; padding-bottom: 3px; }
+.g-nav:hover { background: var(--cream); color: var(--teal); }
+.g-prev { left: 10px; }
+.g-next { right: 10px; }
 .gallery-main img { aspect-ratio: 1/1; object-fit: cover; width: 100%; }
 .gallery-main.whole { background: var(--photo-card); }
 .gallery-main img.whole { aspect-ratio: auto 1.41 / 1; object-fit: contain; }   /* natural shape once loaded */
@@ -460,6 +470,7 @@ a.group-title:hover { color: var(--teal); }
 .glance div { display: grid; grid-template-columns: 96px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid rgba(34,48,58,0.07); font-size: 14.5px; }
 .glance div:last-child { border-bottom: none; }
 .glance dt { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bronze); padding-top: 2px; }
+.glance dd .gf-text { display: block; margin-bottom: 6px; }
 .glance dd a { display: inline-block; font-size: 13px; font-weight: 700; background: var(--teal-tint); color: var(--teal-deep); padding: 2px 10px; border-radius: 999px; margin: 0 4px 4px 0; }
 .variant-group { margin-bottom: 14px; }
 .variant-group h4 { font-size: 13px; margin-bottom: 8px; }
@@ -674,6 +685,7 @@ body.cart-open .cart-drawer { transform: translateX(0); }
   .ci-qty button { width: 32px; height: 32px; }
   .delivery-opts label { padding: 7px 0; }
   .delivery-opts input { width: 18px; height: 18px; }
+  .g-nav { width: 44px; height: 44px; }
 }
 
 /* Utility */

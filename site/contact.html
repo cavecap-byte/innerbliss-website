@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact Us | WhatsApp, Visit Mui Wo, Delivery & Payment | Inner Bliss</title>
-<meta name="description" content="Message Inner Bliss on WhatsApp, visit the atelier in Mui Wo, Lantau Island, ask for a free crystal consultation or a custom piece, and see delivery and payment options (FPS, PayMe, Alipay).">
+<meta name="description" content="Message Inner Bliss on WhatsApp, visit the shop in Mui Wo, Lantau Island, ask for a free crystal consultation or a custom piece, and see delivery and payment options (FPS, PayMe, Alipay).">
 <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
@@ -26,7 +26,7 @@
 <section class="section-tight" id="directions">
   <div class="wrap">
     <span class="kicker">Getting here</span>
-    <h2 class="about-h2">Finding the atelier</h2>
+    <h2 class="about-h2">Finding the shop</h2>
     <ul class="info-list" id="directions-list"></ul>
   </div>
 </section>
@@ -60,7 +60,7 @@ renderChrome("contact");
 document.getElementById("contact-grid").innerHTML = `
   <div class="contact-card"><h3>💬 WhatsApp</h3><p>Orders, bookings and questions. We usually reply within ${tbc("a day")}.</p>
     <a class="btn btn-primary btn-wa mt-2" href="${wa("Hi Inner Bliss! ")}" target="_blank" rel="noopener">${WA_ICON} ${SHOP.whatsappDisplay}</a></div>
-  <div class="contact-card"><h3>📍 Visit the atelier</h3><p>${tbc(SHOP.address)}<br>Mui Wo, Lantau Island, Hong Kong</p>
+  <div class="contact-card"><h3>📍 Visit the shop</h3><p>${SHOP.address}<br>Mui Wo, Lantau Island, Hong Kong</p>
     <p>${tbc(SHOP.hours)} · or by appointment</p>
     <a class="link" href="${SHOP.mapUrl}" target="_blank" rel="noopener">Open in Google Maps →</a></div>
   <div class="contact-card"><h3>✉️ Email &amp; social</h3>
@@ -69,14 +69,14 @@ document.getElementById("contact-grid").innerHTML = `
     <a class="link" href="${SHOP.facebook}" target="_blank" rel="noopener">Facebook</a></div>`;
 
 document.getElementById("directions-list").innerHTML = `
-  <li><span>⛴</span><span><strong>By ferry:</strong> from Central Pier 6 to Mui Wo, about 40 min by fast ferry. The market is on Ferry Pier Road, a short walk from the pier.</span></li>
+  <li><span>⛴</span><span><strong>By ferry:</strong> from Central Pier 6 to Mui Wo, about 40 min by fast ferry, followed by a 2-minute walk to the shop in the market on Ferry Pier Road.</span></li>
   <li><span>🚌</span><span><strong>By bus:</strong> bus 3M from Tung Chung MTR station ends at the Mui Wo ferry pier.</span></li>
   <li><span>🗓</span><span><strong>Coming for a session or workshop?</strong> We'll send you the details on WhatsApp when we confirm your booking.</span></li>`;
 
 document.getElementById("help-grid").innerHTML = `
   <div class="contact-card"><h3>🔮 Free crystal consultation</h3>
-    <p>New to crystals, or not sure which ones suit you? Tell us what you'd like support with and we'll suggest stones, a piece of jewellery or where to place crystals at home or at work.</p>
-    <p>For jewellery, send your birthday, what you'd like support with and your favourite colour. For your home or workplace, add a photo of the spot.</p>
+    <p>New to crystals, or not sure which ones suit you? Tell us what you'd like support with and we'll suggest stones, a piece of jewelry or where to place crystals at home or at work.</p>
+    <p>For jewelry, send your birthday, what you'd like support with and your favourite colour. For your home or workplace, add a photo of the spot.</p>
     <a class="btn btn-ghost btn-sm btn-wa mt-2" href="${wa("Hi Yina! I'd love a free crystal consultation.\nMy birthday: \nWhat I'd like support with: \nFavourite colour: ")}" target="_blank" rel="noopener">${WA_ICON} Ask for a consultation</a></div>
   <div class="contact-card"><h3>📿 Custom pieces</h3>
     <p>Want something made just for you or as a gift? Tell us the stones or colours you love and what it's for, and we'll design a piece around it.</p>
@@ -90,7 +90,7 @@ document.getElementById("delivery-table").innerHTML = `
   <tr><td>2 · We confirm</td><td>Every piece is handmade, so we check stock and confirm your total and delivery.</td></tr>
   <tr><td>3 · Pay</td><td>FPS, PayMe or Alipay. Send us the screenshot. Nothing is charged before we confirm.</td></tr>
   <tr><td>Pick up in Mui Wo</td><td>Free</td></tr>
-  <tr><td>Hong Kong delivery</td><td>Free over ${tbc(fmtHKD(SHOP.freeDeliveryHK))}, otherwise ${tbc("HK$ fee")}</td></tr>
+  <tr><td>Hong Kong delivery</td><td>We offer free shipping in Hong Kong.</td></tr>
   <tr><td>Overseas</td><td>We quote tracked shipping on WhatsApp before you pay.</td></tr>`;
 </script>
 </body>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Candle Making, DIY Jewellery & Incense Workshops in Mui Wo, Lantau | Inner Bliss</title>
-<meta name="description" content="Crystal candle-making, DIY crystal jewellery and incense-making workshops in Mui Wo, Lantau Island. Festive dates, private parties and team events. Book on WhatsApp.">
+<title>Candle Making, DIY Jewelry & Incense Workshops in Mui Wo, Lantau | Inner Bliss</title>
+<meta name="description" content="Crystal candle-making, DIY crystal jewelry and incense-making workshops in Mui Wo, Lantau Island. Festive dates, private parties and team events. Book on WhatsApp.">
 <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
@@ -15,7 +15,7 @@
   <div class="wrap">
     <nav class="breadcrumbs"><a href="index.html">Home</a> / <span>Workshops</span></nav>
     <h1>Workshops</h1>
-    <p>Make something by hand, slow down, and take it home. Small groups at our atelier in Mui Wo, solo, with friends or as a couple.</p>
+    <p>Escape the everyday rush and step into a serene seaside workshop where you can slow down, breathe, and create. Nestled right by the beach, our hands-on sessions offer a relaxing holiday vibe: the perfect space to unwind and craft beautiful memories with friends and family.</p>
   </div>
 </section>
 
@@ -40,10 +40,10 @@
       <div>
         <span class="kicker" style="color:var(--gold-soft)">Private &amp; group events</span>
         <h2>Your Christmas party, done differently</h2>
-        <p>Candle making or a crystal bracelet workshop for your team, friends or family, at our Mui Wo atelier or at your venue. Everyone leaves with something they made.</p>
+        <p>Host an unforgettable, mindful gathering tailored to your special occasion. We can bring our immersive workshops directly to your home or a private venue of your choice, as well as host you in our seaside sanctuary.</p>
         <ul class="mt-2">
           <li>🎄 Christmas &amp; year-end parties</li><li>🧘 Team stress-reset sessions</li><li>🎂 Birthdays &amp; hen parties</li>
-          <li>From <mark class="tbc">6</mark> guests · <mark class="tbc">HK$ per person</mark></li>
+          <li>👥 Groups of 5 or more guests</li><li>✨ Custom pricing, based on your workshop</li>
         </ul>
       </div>
       <a class="btn btn-lg" id="private-btn" target="_blank" rel="noopener">Plan your event →</a>
@@ -67,7 +67,7 @@ document.getElementById("workshop-cards").innerHTML = WORKSHOPS.map(w => {
     <div class="w-body">
       <h3>${w.name}</h3>
       <p>${w.line}</p>
-      <div class="meta">${w.confirmed ? w.duration : tbc(w.duration)} · ${w.price ? money(w.price) + " per person" : tbc("HK$ price")}</div>
+      <div class="meta">${w.confirmed ? w.duration : tbc(w.duration)} · ${w.price ? money(w.price, "main") + " per person" : tbc("HK$ price")}</div>
       <a class="btn btn-primary btn-sm btn-wa" target="_blank" rel="noopener"
         href="${wa(`Hi Yina! I'd like to book the ${w.name} workshop${next ? " (" + next.title + ", " + next.day + " " + next.date.slice(8).replace(/^0/, "") + " " + new Date(next.date).toLocaleString("en-US", { month: "short" }) + ")" : ""}. Number of people: `)}">${WA_ICON} Book a seat</a>
     </div></article>`;
@@ -82,7 +82,7 @@ EVENTS.forEach(e => {
 document.getElementById("event-months").innerHTML = Object.entries(byMonth).map(([m, list]) =>
   `<h3 class="month-head">${m}</h3><div class="event-list">${list.map(eventRow).join("")}</div>`).join("");
 
-document.getElementById("private-btn").href = wa("Hi Yina! I'd like to plan a private workshop. Type of event: \nDate: \nNumber of guests: \nAt your atelier or our venue: ");
+document.getElementById("private-btn").href = wa("Hi Yina! I'd like to plan a private workshop. Type of event: \nDate: \nNumber of guests: \nAt your shop, our home or another venue: ");
 </script>
 </body>
 </html>

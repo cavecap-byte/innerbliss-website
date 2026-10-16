@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Festive Gift Guide 2026 | Crystal Candles, Jewellery, Workshops & Vouchers | Inner Bliss</title>
-<meta name="description" content="Meaningful Christmas gifts from Mui Wo, Hong Kong: crystal candles, zodiac sets, handmade jewellery, workshop seats and gift vouchers. Order on WhatsApp.">
+<title>Festive Gift Guide 2026 | Crystal Candles, Jewelry, Workshops & Vouchers | Inner Bliss</title>
+<meta name="description" content="Meaningful Christmas gifts, handmade with intention in Hong Kong: crystal candles, zodiac sets, handmade jewelry, workshop seats and gift vouchers. Order on WhatsApp.">
 <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
@@ -16,11 +16,11 @@
     <div>
       <nav class="breadcrumbs"><a href="index.html">Home</a> / <span>Festive Gifts</span></nav>
       <h1>The festive gift guide</h1>
-      <p>Gifts with a stone and an intention behind them, made by hand in Mui Wo. Add what you like, then send your order on WhatsApp.</p>
+      <p>Discover a thoughtfully curated collection of festive gifts, each handmade with intention to bring warmth, harmony, and peace into every celebration. From aromatic candles and artisanal teas to handcrafted jewelry and wellness tools, our creations offer a meaningful expression of love and gratitude.</p>
       <div class="deadline-box mt-2">
-        <span>🎁 <strong>Free gift wrapping</strong> <mark class="tbc">on every order this season</mark></span>
-        <span>🇭🇰 Order by <mark class="tbc">Fri 18 Dec</mark> for Christmas delivery in Hong Kong</span>
-        <span>✈️ Overseas: order by <mark class="tbc">Fri 4 Dec</mark></span>
+        <span>🎁 <strong>Free gift wrapping</strong> on every order this season</span>
+        <span>🇭🇰 Order by Fri 18 Dec for Christmas delivery in Hong Kong</span>
+        <span>✈️ Overseas: order by Fri 4 Dec</span>
       </div>
     </div>
     <img id="gifts-img" alt="Crystal candle with dried orange and cloves" width="700" height="525">
@@ -58,7 +58,7 @@
 <section class="section-tight" id="vouchers">
   <div class="wrap">
     <span class="kicker">Let them choose</span><h2 class="gift-h">Gift vouchers</h2>
-    <p class="section-sub">For any session, workshop or the shop. We send a printable voucher on WhatsApp. Amounts: <mark class="tbc">to confirm</mark></p>
+    <p class="section-sub">For any session, workshop or the shop. We send a printable voucher on WhatsApp.</p>
     <div class="voucher-grid" id="voucher-grid"></div>
   </div>
 </section>
@@ -69,8 +69,8 @@
       <div>
         <span class="kicker" style="color:var(--gold-soft)">Corporate &amp; team gifts</span>
         <h2>Gifts for your team or clients</h2>
-        <p>Tumbled intention sets, crystal candles or incense, packed with your own card. Tell us the number and budget, and we'll suggest a mix.</p>
-        <ul class="mt-2"><li>From <mark class="tbc">10</mark> gifts</li><li>Your message on every card</li><li>Delivered in Hong Kong</li></ul>
+        <p>Looking for meaningful gifts for your team or clients? In addition to customized product gift sets and digital vouchers, we also offer group team-building experiences, including our seaside Candle Making Workshops and restorative Sound Baths. Reach out to curate a unique wellness experience or custom gift package for your organization.</p>
+        <ul class="mt-2"><li>From 10 gifts</li><li>Your message on every card</li><li>Delivered in Hong Kong</li></ul>
       </div>
       <a class="btn btn-lg" id="teams-btn" target="_blank" rel="noopener">Ask for a quote →</a>
     </div>
@@ -107,7 +107,7 @@ document.getElementById("voucher-grid").innerHTML = VOUCHERS.map(v => `
     <span class="v-amt">${money(v.price, "hkd")}</span><p>${v.subtitle}</p>
     <button onclick="addToCart(${v.id})">Add to order</button></div>`).join("");
 
-document.getElementById("teams-btn").href = wa("Hi Yina! I'm looking for corporate/team gifts. Number of gifts: \nBudget per gift: \nDelivery date: ");
+document.getElementById("teams-btn").href = wa("Hi Yina! I'm looking for corporate/team gifts or a team-building experience. Gifts, workshop or sound bath: \nNumber of people: \nBudget: \nDate: ");
 </script>
 </body>
 </html>

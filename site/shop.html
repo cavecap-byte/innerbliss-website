@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shop | Crystal Jewellery, Tumbled Stone Sets, Smudging & Candles | Inner Bliss</title>
-<meta name="description" content="Handmade crystal bracelets, necklaces and earrings, tumbled stone sets, smudging kits, crystal candles and incense from Mui Wo, Lantau Island. Order on WhatsApp.">
+<title>Shop | Crystal Jewelry, Tumbled Stone Sets, Smudging & Candles | Inner Bliss</title>
+<meta name="description" content="Handmade crystal bracelets, necklaces and earrings, tumbled stone sets, smudging kits, crystal candles and incense from Mui Wo, Lantau Island: crystal jewellery made by hand in Hong Kong. Order on WhatsApp.">
 <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
@@ -59,7 +59,7 @@ function render() {
 
   // headline + breadcrumbs
   let title = "Shop", desc = "Handmade in Mui Wo. Genuine stones, each chosen with an intention.";
-  if (intent) { title = intent.glyph + " " + intent.name; desc = intent.tag + ". Everything we make for this intention, across jewellery, stones and rituals."; }
+  if (intent) { title = intent.glyph + " " + intent.name; desc = intent.tag + ". Everything we make for this intention, across jewelry, stones and rituals."; }
   else if (cat) {
     title = state.sub && cat.subs ? cat.subs[state.sub] : cat.name;
     const item = SHOP_MENU.flatMap(g => g.items).find(i => i.label === title);   // sub-pages reuse their menu one-liner
@@ -104,7 +104,7 @@ function render() {
   document.getElementById("grid-shop").innerHTML = list.length ? list.map(productCard).join("") : `
     <div class="empty-state">
       ${["tea", "cleansing"].includes(state.cat) && !intent
-        ? `${tbc("Yina to add these products: photos, names and prices.")}<br>They're in the atelier already; until they're online, just ask us.`
+        ? `${tbc("Yina to add these products: photos, names and prices.")}<br>They're in the shop already; until they're online, just ask us.`
         : "Nothing here yet for this combination. Try another intention or category."}
       <br><a class="btn btn-ghost btn-sm" href="${wa("Hi Inner Bliss! I'm looking for: ")}" target="_blank" rel="noopener">Ask on WhatsApp</a>
     </div>`;

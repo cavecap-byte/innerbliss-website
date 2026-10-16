@@ -32,7 +32,7 @@ def for_who(p):
 C = [
  # --- Jewellery · Bracelets
  ("lapis-lazuli-evil-eye-bracelet","jewellery","bracelets",None,"Guardian's Eye Protection Bracelet","Lapis Lazuli · Evil Eye",["protection","intuition"],None,True,"A watchful shield for empaths, to keep your calm in any room.",None),
- ("healing-crystal-zodiac-bracelet","jewellery","bracelets","zodiac","Zodiac Crystal Bracelet","Five stones matched to your sign",["intuition"],None,True,"Crystals chosen for your sign's strengths. A birthday or festive gift that means something.","For anyone who wants their sign's strengths close. Choose the sign and the band colour."),
+ ("healing-crystal-zodiac-bracelet","jewellery","bracelets","zodiac","Zodiac Birthstone Bracelet Collection","5 birthstones for your sign",["intuition"],None,True,"Crystals chosen for your sign's strengths. A birthday or festive gift that means something.","For anyone who wants their sign's strengths close. Choose the sign and the band colour."),
  ("crystal-intentions-bracelet","jewellery","bracelets","diy","Build-Your-Intention Bracelet","Choose your intention & band colour",["new-beginnings","love","abundance"],None,True,"Pick the intention and the band, and we hand-pick the stones and make it for you in Mui Wo.","For anyone who knows what they're calling in and wants a bracelet made for exactly that."),
  ("rutilated-quartz-with-pixiu","jewellery","bracelets","designer","Pixiu Prosperity Bracelet","Bronze Rutilated Quartz · gold-plated sterling Pixiu",["abundance","protection"],"one-of-a-kind",True,"A guardian Pixiu on golden-threaded quartz: the prosperity piece.",None),
  ("red-rutilated-quartz-healing-crystal-bracelet","jewellery","bracelets","designer","Red Rutilated Quartz Bracelet","AAA Red Rabbit Hair Rutilated Quartz",["energy","intuition"],"one-of-a-kind",False,"Rare red-threaded quartz, our most striking designer piece.","For anyone wanting a bold, energising piece with real presence."),
@@ -63,7 +63,7 @@ C = [
  # --- Smudging & Cleansing
  ("smudging-kit-deluxe","cleansing","sets",None,"Deluxe Smudge Kit","White sage · Palo Santo · abalone shell · feather · 4 crystals",["protection","new-beginnings"],None,True,"Everything to clear a home or welcome a new year, beautifully boxed.","For anyone moving house, starting fresh, or wanting to clear heavy energy from a space."),
  ("selenite-natural-healing-thin-tower","cleansing","selenite",None,"Selenite Cleansing Tower","The master cleansing stone",["calm","grounding"],None,False,"Recharges your other crystals overnight. Every collection's first tool.",None),
- ("selenite-natural-healing-hexagon-plate","cleansing","selenite",None,"Selenite Charging Plate","Tree of Life or Chakras design",["calm"],None,True,"Rest your jewellery on it overnight to cleanse and recharge.",None),
+ ("selenite-natural-healing-hexagon-plate","cleansing","selenite",None,"Selenite Charging Plate","Tree of Life or Chakras design",["calm"],None,True,"Rest your jewelry on it overnight to cleanse and recharge.",None),
  ("selenite-natural-healing-spiral-wand","cleansing","selenite",None,"Selenite Spiral Wand","Natural selenite · three sizes",["calm","protection"],None,False,"A cleansing wand for rituals and energy sweeps.",None),
  # --- Candles (not in Yina's menu, flagged on feedback page)
  ("seasonal-and-holiday-healing-crystal-candles","candles",None,None,"Holiday Crystal Candle","Limited edition · 5 festive scents",["calm","love"],"festive",True,"Winter spice and holiday warmth, hand-poured with a crystal inside. This season only.","For anyone who wants the season's cosiness in a candle, and a crystal to keep when it's burned."),
@@ -74,14 +74,17 @@ C = [
  ("hong-kong-artisan-incense-sticks","incense",None,None,"Hong Kong Artisan Incense","8 sticks · 40-minute burn · 13 scents",["grounding","calm"],None,True,"Hand-rolled in Hong Kong. Clears a room and settles the mind.","For anyone wanting a simple daily ritual. Also a lovely stocking filler."),
 ]
 
+FIX = {"Sagitarrius": "Sagittarius"}   # typos in the store's option values
+def value(x): return FIX.get(x.title() if x.isupper() else x, x.title() if x.isupper() else x)
+
 def variants_of(p):
     names = [o["name"] for o in p["options"]]
     if names == ["Title"]: return [], []
-    opts = [{"name": o["name"].title() if o["name"].isupper() else o["name"], "values": [v.title() if v.isupper() else v for v in o["values"]]} for o in p["options"]]
+    opts = [{"name": o["name"].title() if o["name"].isupper() else o["name"], "values": [value(v) for v in o["values"]]} for o in p["options"]]
     vs = []
     for v in p["variants"]:
         vals = [x for x in (v["option1"], v["option2"], v["option3"]) if x is not None]
-        vals = [x.title() if x.isupper() else x for x in vals]
+        vals = [value(x) for x in vals]
         vs.append({"o": vals, "p": float(v["price"]), "a": v["available"]})
     return opts, vs
 
@@ -95,6 +98,15 @@ for i, (pre, cat, sub, style, name, subtitle, intents, badge, gift, blurb, fw) i
             "intentions": intents, "badge": badge, "gift": gift, "blurb": blurb, "forWho": fw or for_who(p),
             "options": opts, "variants": vs}
     out.append(item)
+
+# Zodiac bracelet (Yina's feedback file, 15 Oct 2026): all 12 sign photos (the [:6] above dropped Libra to Pisces),
+# the chosen sign shows its photo, and the tall printed cards are cropped from the top so the sign name stays visible
+zb = next(x for x in out if x["handle"] == "healing-crystal-zodiac-bracelet")
+zb["images"] = [clean(im["src"]) for im in by[zb["handle"]]["images"]]
+zb["optionImages"] = {FIX.get(u.split("/")[-1].split("_")[0], u.split("/")[-1].split("_")[0]): k for k, u in enumerate(zb["images"])}
+assert list(zb["optionImages"]) == zb["options"][0]["values"], zb["optionImages"]
+zb["goodFor"] = "Balancing your life and setting intentions"
+zb["photoFit"] = "top"
 
 # Zodiac tumbled sets → one product, sign option switches the photo + stones
 signs = ["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn","aquarius","pisces"]
@@ -110,6 +122,8 @@ out.append({"id": len(out) + 1, "handle": "tumbled-crystal-stone-zodiac-set", "n
             "options": [{"name": "Sign", "values": [s.title() for s in signs]}],
             "variants": [{"o": [s.title()], "p": 190.0, "a": True} for s in signs],
             "optionImages": {s.title(): k for k, s in enumerate(signs)}, "optionStones": stones})
+# The bracelet cards carry the same five stones per sign as the tumbled sets (checked against all 12 photos, 17 Oct 2026)
+zb["optionStones"] = stones
 
 hdr = """// Product data for the festive-season draft, taken from the live Inner Bliss catalog (products.json, 27 Sep 2026).
 // Prices, options, stock and photos are real. Names are shortened; "forWho" lines come from Yina's own product
@@ -117,7 +131,7 @@ hdr = """// Product data for the festive-season draft, taken from the live Inner
 """
 cats = """
 const CATEGORIES = {
-  jewellery: { name: "Jewellery", desc: "Hand-knotted bracelets, necklaces and earrings with genuine stones, made in Mui Wo.",
+  jewellery: { name: "Jewelry", desc: "Hand-knotted bracelets, necklaces and earrings with genuine stones, made in Mui Wo.",
     subs: { bracelets: "Bracelets", necklaces: "Necklaces", earrings: "Earrings" } },
   tumbled: { name: "Tumbled Stone Sets", desc: "Small pouches of polished stones, chosen for one intention or your zodiac sign.",
     subs: { intention: "Intention sets", zodiac: "Zodiac sets" } },
@@ -140,7 +154,7 @@ const INTENTIONS = {
   "new-beginnings": { name: "New Beginnings", glyph: "🌅", tag: "Start the chapter" },
 };
 
-// Gift vouchers: redeemable for sessions, workshops or the shop (amounts to confirm with Yina)
+// Gift vouchers: redeemable for sessions, workshops or the shop (amounts confirmed by Yina, 15 Oct 2026)
 const VOUCHERS = [300, 500, 1000].map((v, i) => ({ id: 900 + i, name: `Gift Voucher HK$${v}`, subtitle: "Sessions, workshops or the shop",
   cat: "voucher", price: v, priceMax: v, images: [], intentions: [], options: [], variants: [] }));
 """

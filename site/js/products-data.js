@@ -349,8 +349,8 @@ const PRODUCTS = [
  {
   "id": 2,
   "handle": "healing-crystal-zodiac-bracelet",
-  "name": "Zodiac Crystal Bracelet",
-  "subtitle": "Five stones matched to your sign",
+  "name": "Zodiac Birthstone Bracelet Collection",
+  "subtitle": "5 birthstones for your sign",
   "cat": "jewellery",
   "sub": "bracelets",
   "style": "zodiac",
@@ -362,7 +362,13 @@ const PRODUCTS = [
    "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Gemini_ZodiacAdjustableHealingCrystalBracelet_InnerBlissDesigns.jpg?v=1740992049",
    "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Cancer_ZodiacAdjustableHealingCrystalBracelet_InnerBlissDesigns.jpg?v=1740992049",
    "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Leo_ZodiacAdjustableHealingCrystalBracelet_InnerBlissDesigns.jpg?v=1740992049",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Virgo_ZodiacAdjustableHealingCrystalBracelet_InnerBlissDesigns.jpg?v=1740992049"
+   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Virgo_ZodiacAdjustableHealingCrystalBracelet_InnerBlissDesigns.jpg?v=1740992049",
+   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Libra_ZodiacAdjustableHealingCrystalBracelet_InnerBlissDesigns.jpg?v=1740992049",
+   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Scorpio_ZodiacAdjustableHealingCrystalBracelet_InnerBlissDesigns.jpg?v=1740992049",
+   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Sagitarrius_ZodiacAdjustableHealingCrystalBracelet_InnerBlissDesigns.jpg?v=1740992049",
+   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Capricorn_ZodiacAdjustableHealingCrystalBracelet_InnerBlissDesigns.jpg?v=1753516181",
+   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Aquarius_ZodiacAdjustableHealingCrystalBracelet_InnerBlissDesigns.jpg?v=1753516181",
+   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Pisces_ZodiacAdjustableHealingCrystalBracelet_InnerBlissDesigns.jpg?v=1740992049"
   ],
   "intentions": [
    "intuition"
@@ -383,7 +389,7 @@ const PRODUCTS = [
      "Virgo",
      "Libra",
      "Scorpio",
-     "Sagitarrius",
+     "Sagittarius",
      "Capricorn",
      "Aquarius",
      "Pisces"
@@ -593,7 +599,7 @@ const PRODUCTS = [
    },
    {
     "o": [
-     "Sagitarrius",
+     "Sagittarius",
      "Gold"
     ],
     "p": 250.0,
@@ -601,7 +607,7 @@ const PRODUCTS = [
    },
    {
     "o": [
-     "Sagitarrius",
+     "Sagittarius",
      "Rose Gold"
     ],
     "p": 250.0,
@@ -609,7 +615,7 @@ const PRODUCTS = [
    },
    {
     "o": [
-     "Sagitarrius",
+     "Sagittarius",
      "Silver"
     ],
     "p": 250.0,
@@ -687,7 +693,37 @@ const PRODUCTS = [
     "p": 250.0,
     "a": true
    }
-  ]
+  ],
+  "optionImages": {
+   "Aries": 0,
+   "Taurus": 1,
+   "Gemini": 2,
+   "Cancer": 3,
+   "Leo": 4,
+   "Virgo": 5,
+   "Libra": 6,
+   "Scorpio": 7,
+   "Sagittarius": 8,
+   "Capricorn": 9,
+   "Aquarius": 10,
+   "Pisces": 11
+  },
+  "goodFor": "Balancing your life and setting intentions",
+  "photoFit": "top",
+  "optionStones": {
+   "Aries": "Citrine · Clear Quartz · Jade · Kyanite · Red Jasper",
+   "Taurus": "Chrysocolla · Iolite · Rhodonite · Rose Quartz · Rutilated Quartz",
+   "Gemini": "Amber · Apatite · Botswana Agate · Peach Moonstone · Selenite",
+   "Cancer": "Agatized Coral · Blue Calcite · Moonstone · Ocean Jasper · Strawberry Quartz",
+   "Leo": "Carnelian · Landscape Jasper · Mookaite Jasper · Pyrite · Sunstone",
+   "Virgo": "Amazonite · Flower Agate · Moss Agate · Petrified Wood · Snowflake Obsidian",
+   "Libra": "Chrysoprase · Green Aventurine · Lepidolite · Prehnite · Tourmalinated Quartz",
+   "Scorpio": "Golden Healer Quartz · Howlite · Kambaba Jasper · Smoky Quartz · Unakite",
+   "Sagittarius": "Charoite · Lapis Lazuli · Turquoise · Obsidian · Sodalite",
+   "Capricorn": "Black Tourmaline · Fluorite · Garnet · Malachite · Tiger's Eye",
+   "Aquarius": "Amethyst · Angelite · Fire Quartz (Red Hematoid) · Hematite · Dragon's Blood",
+   "Pisces": "Aquamarine · Bloodstone · Blue Lace Agate · Crazy Lace Agate · Labradorite"
+  }
  },
  {
   "id": 3,
@@ -3142,7 +3178,7 @@ const PRODUCTS = [
   ],
   "badge": null,
   "gift": true,
-  "blurb": "Rest your jewellery on it overnight to cleanse and recharge.",
+  "blurb": "Rest your jewelry on it overnight to cleanse and recharge.",
   "forWho": "This healing energy plate is for anyone looking to bring cleansing into their lives.",
   "options": [
    {
@@ -3834,7 +3870,7 @@ const PRODUCTS = [
 ];
 
 const CATEGORIES = {
-  jewellery: { name: "Jewellery", desc: "Hand-knotted bracelets, necklaces and earrings with genuine stones, made in Mui Wo.",
+  jewellery: { name: "Jewelry", desc: "Hand-knotted bracelets, necklaces and earrings with genuine stones, made in Mui Wo.",
     subs: { bracelets: "Bracelets", necklaces: "Necklaces", earrings: "Earrings" } },
   tumbled: { name: "Tumbled Stone Sets", desc: "Small pouches of polished stones, chosen for one intention or your zodiac sign.",
     subs: { intention: "Intention sets", zodiac: "Zodiac sets" } },
@@ -3857,6 +3893,6 @@ const INTENTIONS = {
   "new-beginnings": { name: "New Beginnings", glyph: "🌅", tag: "Start the chapter" },
 };
 
-// Gift vouchers: redeemable for sessions, workshops or the shop (amounts to confirm with Yina)
+// Gift vouchers: redeemable for sessions, workshops or the shop (amounts confirmed by Yina, 15 Oct 2026)
 const VOUCHERS = [300, 500, 1000].map((v, i) => ({ id: 900 + i, name: `Gift Voucher HK$${v}`, subtitle: "Sessions, workshops or the shop",
   cat: "voucher", price: v, priceMax: v, images: [], intentions: [], options: [], variants: [] }));

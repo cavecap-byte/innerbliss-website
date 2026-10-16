@@ -33,7 +33,7 @@
       <div class="pdp-trust">
         <span>✋ Made or chosen by hand in Mui Wo</span>
         <span>💎 Genuine stones</span>
-        <span>🎁 <mark class="tbc">Free gift wrap this season</mark></span>
+        <span>🎁 Free gift wrap this season</span>
       </div>
 
       <div class="accordion" id="p-acc"></div>
@@ -75,22 +75,42 @@ document.getElementById("s-name").textContent = P.name;
 document.getElementById("p-ask").innerHTML = `${WA_ICON} Questions? Ask Yina about this piece`;
 document.getElementById("p-ask").href = wa(`Hi Yina! I have a question about the ${P.name}: `);
 
-// gallery
+// gallery: thumbnails, plus arrows and swipe to flip through the photos (Yina, 15 Oct 2026)
 const main = document.getElementById("g-main");
-if (photoFit(P)) { main.classList.add("whole"); main.parentElement.classList.add("whole"); }
+const FIT = photoFit(P);
+if (FIT) { main.classList.add(FIT); main.parentElement.classList.add(FIT); }
+let cur = 0;
 function showImg(i) {
-  main.src = img(P.images[i], 900);
+  cur = (i + P.images.length) % P.images.length;   // the arrows wrap around
+  main.src = img(P.images[cur], 900);
   main.alt = P.name;
-  document.querySelectorAll(".gallery-thumbs img").forEach((t, k) => t.classList.toggle("active", k === i));
+  const thumbs = document.querySelectorAll(".gallery-thumbs img");
+  thumbs.forEach((t, k) => t.classList.toggle("active", k === cur));
+  // keep the active thumbnail in view (scrolls only the strip, never the page)
+  const t = thumbs[cur], strip = document.getElementById("g-thumbs");
+  if (t) strip.scrollTo({ left: strip.scrollLeft + t.getBoundingClientRect().left - strip.getBoundingClientRect().left - (strip.clientWidth - t.offsetWidth) / 2, behavior: "smooth" });
 }
-document.getElementById("g-thumbs").innerHTML = P.images.length > 1 ? P.images.map((u, i) =>
-  `<img class="${photoFit(P)}" src="${img(u, 160)}" alt="View ${i + 1}" loading="lazy" onclick="showImg(${i})">`).join("") : "";
+if (P.images.length > 1) {
+  document.getElementById("g-thumbs").innerHTML = P.images.map((u, i) =>
+    `<img class="${FIT}" src="${img(u, 160)}" alt="View ${i + 1}" loading="lazy" onclick="showImg(${i})">`).join("");
+  main.insertAdjacentHTML("afterend", `<button class="g-nav g-prev" aria-label="Previous photo" onclick="showImg(cur - 1)">‹</button>
+    <button class="g-nav g-next" aria-label="Next photo" onclick="showImg(cur + 1)">›</button>`);
+  let x0 = null, y0 = 0;
+  main.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  main.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) showImg(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+}
 showImg(0);
 
 // at a glance
 function glance() {
   const signStones = P.optionStones && chosen[0] ? P.optionStones[chosen[0]] : null;
-  const goodFor = P.intentions.map(k => `<a href="shop.html?intent=${k}">${INTENTIONS[k].glyph} ${INTENTIONS[k].name}</a>`).join("");
+  const goodFor = (P.goodFor ? `<span class="gf-text">${P.goodFor}</span>` : "") +
+    P.intentions.map(k => `<a href="shop.html?intent=${k}">${INTENTIONS[k].glyph} ${INTENTIONS[k].name}</a>`).join("");
   document.getElementById("p-glance").innerHTML =
     (goodFor ? `<div><dt>Good for</dt><dd>${goodFor}</dd></div>` : "") +
     `<div><dt>${P.cat === "jewellery" || P.cat === "tumbled" ? "Stones" : "What's in it"}</dt><dd>${signStones ? chosen[0] + ": " + signStones : P.subtitle}</dd></div>` +
@@ -154,7 +174,7 @@ document.getElementById("p-acc").innerHTML = `
   <details><summary>The story</summary><div class="acc-body"><p>${P.blurb}</p><p>Yina and Josh, certified in crystal healing, Reiki and kinesiology, make or choose every piece themselves in their Mui Wo atelier, and cleanse it before it leaves.</p></div></details>
   <details><summary>Care</summary><div class="acc-body">${CARE[P.cat] || ""}</div></details>
   <details><summary>Delivery &amp; payment</summary><div class="acc-body">
-    <p><strong>Pick up</strong> in Mui Wo: free. <strong>Hong Kong delivery</strong>: free over ${tbc(fmtHKD(SHOP.freeDeliveryHK))}. <strong>Overseas</strong>: we quote shipping on WhatsApp.</p>
+    <p><strong>Pick up</strong> in Mui Wo: free. <strong>Hong Kong</strong>: free shipping. <strong>Overseas</strong>: we quote shipping on WhatsApp.</p>
     <p>Send your order on WhatsApp, we confirm stock, then you pay by FPS, PayMe or Alipay.</p></div></details>`;
 
 // related: same intention, other products
