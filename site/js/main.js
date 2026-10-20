@@ -33,7 +33,11 @@ function setCurrency(c) {
   applyMoney();
   updateCartUI();
 }
-const img = (u, w) => u + (u.includes("?") ? "&" : "?") + "width=" + w + "&quality=70";
+// Shopify CDN photos are resized by URL; self-hosted ones ("images/...", made by tools/photos.py) come in four widths
+const LOCAL_W = [160, 360, 600, 900];
+const img = (u, w) => /^https?:/.test(u)
+  ? u + (u.includes("?") ? "&" : "?") + "width=" + w + "&quality=70"
+  : `${u}-${LOCAL_W.find((x) => x >= w) || 900}.webp`;
 const wa = (text) => `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(text)}`;
 const tbc = (s) => `<mark class="tbc">${s}</mark>`;
 const WA_ICON = `<svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>`;
@@ -305,8 +309,9 @@ function productCard(p) {
   const badge = p.badge ? `<span class="card-badge badge-${p.badge}">${BADGES[p.badge]}</span>` : "";
   const href = `product.html?id=${p.id}`;
   const u = p.images[0];
-  const action = p.options.length
-    ? `<a class="card-add" href="${href}">Choose options</a>`
+  // no price yet (new pieces from Yina's photos): the product page asks on WhatsApp instead
+  const action = p.price == null ? `<a class="card-add" href="${href}">See the piece</a>`
+    : p.options.length ? `<a class="card-add" href="${href}">Choose options</a>`
     : `<button class="card-add" onclick="addToCart(${p.id})">Add to order</button>`;
   return `<div class="card">
     ${badge}
@@ -314,8 +319,8 @@ function productCard(p) {
       sizes="(min-width: 720px) 280px, 50vw" alt="${p.name}" loading="lazy" width="600" height="600"></a>
     <div class="card-body">
       <a class="card-name" href="${href}">${p.name}</a>
-      <div class="card-sub">${p.subtitle}</div>
-      <div class="card-price">${p.priceMax > p.price ? "from " : ""}${money(p.price, "main")}</div>
+      <div class="card-sub">${p.draft ? tbc(p.subtitle) : p.subtitle}</div>
+      <div class="card-price">${p.price == null ? tbc("Price to come") : (p.priceMax > p.price ? "from " : "") + money(p.price, "main")}</div>
     </div>
     ${action}
   </div>`;

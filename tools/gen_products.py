@@ -125,9 +125,224 @@ out.append({"id": len(out) + 1, "handle": "tumbled-crystal-stone-zodiac-set", "n
 # The bracelet cards carry the same five stones per sign as the tumbled sets (checked against all 12 photos, 17 Oct 2026)
 zb["optionStones"] = stones
 
+# Intention bracelet: all 8 intention cards (the [:6] above dropped Sleep and Study, which Yina re-sent on 16 Oct 2026),
+# the chosen intention shows its card, and the tall cards are cropped from the top like the zodiac ones
+ib = next(x for x in out if x["handle"] == "crystal-intentions-bracelet")
+ib["images"] = [clean(im["src"]) for im in by[ib["handle"]]["images"]]
+ib["optionImages"] = {v: k for k, v in enumerate(ib["options"][0]["values"])}
+assert len(ib["images"]) == len(ib["optionImages"]) == 8
+ib["photoFit"] = "top"
+
+# ---------------------------------------------------------------------------------------------------------------
+# Round 5 (Yina's photos, 16 Oct 2026). New ids continue after 37, so links, carts and fixed ids on pages keep working.
+# Photos are self-hosted: "images/p/<name>" is resized by tools/photos.py into images/p/<name>-<width>.webp.
+LOCAL = os.path.join(ROOT, "site", "images", "p")
+def photos(*names):
+    for n in names: assert os.path.exists(os.path.join(LOCAL, n + "-900.webp")), "run tools/photos.py: missing " + n
+    return ["images/p/" + n for n in names]
+def add(item):
+    item["id"] = len(out) + 1
+    out.append(item)
+
+# 1 · Products from the old store (price, options and Yina's own "For Who" from products.json), with her new photos.
+# The second photo of each tumbled set shows the stones themselves; the printed card stays first.
+for pre, extra in [("love-relationships-tumbled", "love"), ("anxiety-depression-tumbled", "calm"), ("sleep-enhancement-tumbled", "sleep"),
+                   ("copy-of-anger-management-tumbled", "luck"), ("psychic-protection-tumbled", "protection"), ("new-beginnings-tumbled", "new-beginnings"),
+                   ("study-concentration-tumbled", "study"), ("for-my-child-tumbled", "child"), ("chakra-tumbled-stone-crystal-w-grounding", "chakras")]:
+    next(x for x in out if x["handle"] == find(pre)["handle"])["images"] += photos(extra + "-set-2")
+
+C2 = [
+ ("anger-management-tumbled","tumbled","intention",None,"Anger & Self-Control Set","Amethyst · Blue Lace Agate · Kambaba Jasper · Moonstone · Petrified Wood · Sodalite",["calm"],None,True,"Six calming stones for keeping a cool head when emotions run high.","For anyone who wants to stay calm and in control when emotions run high.", "anger-set"),
+ ("daily-tumbled","tumbled","intention",None,"Brighten Your Everyday Set","Carnelian · Malachite · Tiger's Eye · Amethyst · Black Tourmaline · Moss Agate",["energy","protection"],None,True,"Six cheerful stones for confidence, calm and a little luck, every day.",None, "brighten-set"),
+ ("creativity-tumbled","tumbled","intention",None,"Creativity & Inspiration Set","Agatized Coral · Apatite · Carnelian · Clear Quartz · Kambaba Jasper · Lapis Lazuli",["energy"],None,True,"For artists, writers and dreamers: six stones to get the ideas flowing.",None, "creativity-set"),
+ ("overcoming-fears-phobias-tumbled","tumbled","intention",None,"Overcoming Fears Set","Bloodstone · Dragon's Blood · Golden Healer Quartz · Lapis Lazuli · Rose Quartz · Rutilated Quartz",["protection","energy"],None,True,"Six stones for courage, to face what feels too big.","For anyone who feels held back by fear and wants the courage to move forward.", "fears-set"),
+ ("spiritual-guidance-connection-tumbled","tumbled","intention",None,"Spiritual Guidance Set","Angelite · Golden Healer Quartz · Iolite · Kyanite · Rutilated Quartz · Super Seven · Turquoise",["intuition"],None,True,"Seven stones to deepen meditation, prayer and your spiritual path.",None, "spiritual-set"),
+ ("gua-sha-facial-lifting-massage-tool","guasha",None,None,"Crystal Gua Sha","Amethyst, Clear Quartz or Rose Quartz",["calm","love"],None,True,"A smooth, cool crystal for a slow facial massage, morning or evening.","For anyone who wants a few calm minutes of self-care in their day.", "gua-sha"),
+]
+for pre, cat, sub, style, name, subtitle, intents, badge, gift, blurb, fw, ph in C2:
+    p = find(pre)
+    opts, vs = variants_of(p)
+    prices = [float(v["price"]) for v in p["variants"]]
+    n = 3 if ph == "gua-sha" else 2
+    add({"handle": p["handle"], "name": name, "subtitle": subtitle, "cat": cat, "sub": sub, "style": style,
+         "price": min(prices), "priceMax": max(prices), "images": photos(*[f"{ph}-{k}" for k in range(1, n + 1)]),
+         "intentions": intents, "badge": badge, "gift": gift, "blurb": blurb, "forWho": fw or for_who(p), "options": opts, "variants": vs})
+gs = out[-1]
+gs["draft"] = True   # my texts; the photo shows seven stones, the old listing three (asked on feedback.html)
+gs["goodFor"] = "A slow self-care ritual"
+gs["story"] = "Gua sha is a traditional Chinese massage technique. With a cool crystal and a little face oil, a few minutes of skincare become a calming ritual."
+
+# 2 · New listings built from the file names. Every text is my draft for Yina to check (draft: shown in yellow),
+# and there is no price until she sends one (price None: "Price to come", and the button asks on WhatsApp).
+WRIST = {"name": "Wrist Size", "values": ["14cm", "15cm", "16cm", "17cm", "18cm"]}          # her standard sizes
+WRIST_MEN = {"name": "Wrist Size", "values": ["16cm", "17cm", "18cm", "19cm", "20cm"]}      # my guess, asked on feedback.html
+BEADS = {"name": "Bead Size", "values": ["6mm", "8mm"]}
+CARE = {
+ "amber": "Amber is soft and light: keep it away from perfume, hot water and hard knocks. Cleanse it with sage or Palo Santo smoke, or on selenite.",
+ "dry": "Keep it dry: water and salt dull this stone. Take it off for showers and swimming, and cleanse it with sage or Palo Santo smoke, or on selenite.",
+ "soft": "A softer stone: take it off for workouts, showers and swimming, and keep it away from perfume. Cleanse it with smoke or on selenite.",
+ "wood": "Wood soaks up water and oils, so keep it dry and away from perfume, and the scent lasts longer. Cleanse it with smoke or on selenite.",
+ "sage": "Light the tip, let the flame go out and let the smoke drift through the room. Rest it in a fireproof dish, keep a window open and never leave it burning.",
+}
+def new(slug, cat, sub, style, name, subtitle, intents, good, blurb, fw, story, ph, options=(), care=None, **extra):
+    opts = [dict(o) for o in options]
+    combos = [[]]
+    for o in opts: combos = [c + [v] for c in combos for v in o["values"]]
+    item = {"handle": slug, "name": name, "subtitle": subtitle, "cat": cat, "sub": sub, "style": style, "price": None, "priceMax": None,
+            "images": photos(*ph), "intentions": intents, "badge": None, "gift": True, "blurb": blurb, "forWho": fw,
+            "options": opts, "variants": [{"o": c, "p": None, "a": True} for c in combos] if opts else [],
+            "goodFor": good, "story": story, "draft": True}
+    if care: item["care"] = CARE[care]
+    item.update(extra)
+    add(item)
+def bracelet(slug, name, subtitle, intents, good, blurb, fw, story, n, care=None, men=False):
+    new(slug, "jewellery", "bracelets", "designer", name, subtitle, intents, good, blurb, fw, story,
+        [f"{slug}-{k}" for k in range(1, n + 1)], [WRIST_MEN] if men else [WRIST, BEADS], care)
+
+bracelet("amber-bracelet", "Amber Sunlight Bracelet", "Amber", ["energy", "protection"], "Warmth, optimism and a gentle shield",
+  "Honey-coloured amber, warm on the skin, like a little sunlight you can wear.",
+  "For anyone who wants to feel lighter and more positive, and for anyone who loves warm, natural colours.",
+  "Amber is tree resin, hardened over millions of years. It has long been worn as a warm, protective stone, said to lift the mood and bring light to heavy days.", 3, "amber")
+bracelet("clear-quartz-bracelet", "Clear Quartz Clarity Bracelet", "Clear Quartz", ["intuition", "energy"], "Clarity, focus and amplifying your intentions",
+  "Crystal-clear quartz for a clear head, and the stone that amplifies every intention you set.",
+  "For anyone starting a new practice or facing a big decision. A good first crystal, too.",
+  "Clear quartz is known as the master healer. It is said to amplify energy and intention, which is why it sits beside so many other stones in our designs.", 3)
+bracelet("dark-jade-bracelet", "Dark Jade Harmony Bracelet", "Dark green Jade · gold-tone tube bead", ["abundance", "grounding"], "Balance, good fortune and a calm heart",
+  "Deep green jade with a touch of gold, quiet and steady, for every day.",
+  "For anyone wanting more balance and steadiness, and a meaningful gift for a new job or a new home.",
+  "In Chinese tradition jade is the stone of harmony and good fortune, passed down through families and worn for protection. Its deep green is said to calm the heart.", 2)
+bracelet("fluorite-bracelet", "Rainbow Fluorite Focus Bracelet", "Rainbow Fluorite", ["energy", "calm"], "Focus, order and a clear mind",
+  "Bands of purple and green in one stone, for the days your thoughts need tidying.",
+  "For students and busy minds who want to stay focused and organised.",
+  "Fluorite is known as the stone of positivity. Its purple and green bands are said to clear mental clutter and help you focus.", 3, "soft")
+bracelet("jade-bracelet", "Jade Infinity Bracelet", "Jade · gold-tone infinity link", ["abundance", "love"], "Lasting love, luck and harmony",
+  "Soft green jade around our infinity symbol: a small promise you can wear.",
+  "For anyone celebrating a bond that lasts. A lovely gift for a partner, a friend or a mother.",
+  "The infinity link echoes our logo and stands for a bond without end. It is carried by jade, the stone of harmony and good fortune in Chinese tradition.", 2)
+bracelet("jade-lapis-bracelet", "Jade & Lapis Bracelet", "Jade · Lapis Lazuli · silver-tone spacers", ["abundance", "intuition"], "Harmony, wisdom and speaking your truth",
+  "Fresh green jade with a single deep-blue lapis bead at its heart.",
+  "For anyone looking for calm and confidence in equal measure.",
+  "Jade brings harmony and good fortune, and lapis lazuli, the stone of truth and wisdom, helps you say what you mean. Together they pair a calm heart with a clear voice.", 2)
+bracelet("kyanite-bracelet", "Kyanite Calm Bracelet", "Kyanite · silver-tone Buddha bead", ["calm", "intuition"], "Calm, meditation and clear communication",
+  "Deep blue kyanite with a small Buddha bead, a reminder to pause and breathe.",
+  "For anyone who meditates, or wants a quiet anchor through a busy day.",
+  "Kyanite is said to calm the mind and open communication, and it is one of the few stones believed never to hold on to negative energy.", 1)
+bracelet("labradorite-bracelet", "Labradorite Shield Bracelet", "Labradorite · silver-tone spacers", ["protection", "intuition"], "Protection, intuition and change",
+  "Grey labradorite that flashes blue in the light, to guard your energy.",
+  "For empaths and anyone going through change who wants to feel protected.",
+  "Labradorite is known as the shielding stone. Its flashes of blue and gold are said to protect your energy and strengthen your intuition.", 3)
+bracelet("lapis-bracelet", "Lapis Truth Bracelet", "Lapis Lazuli", ["intuition"], "Truth, wisdom and self-expression",
+  "Deep-sky lapis lazuli, flecked with gold, for speaking your truth.",
+  "For anyone finding their inner voice and learning to speak up for themselves.",
+  "Lapis lazuli has been treasured for thousands of years as the stone of truth and wisdom. It is said to support honest communication and self-awareness.", 3, "soft")
+bracelet("malachite-bracelet", "Malachite Heart Bracelet", "Malachite · heart charm", ["protection", "new-beginnings"], "Protection, change and growth",
+  "Swirling green malachite with a small heart charm, for courage when life changes.",
+  "For travellers and anyone stepping into a new chapter.",
+  "Malachite is known as the traveller's protection stone and the stone of transformation. Its bands are said to absorb negative energy and carry you through change.", 4, "dry")
+bracelet("malachite-pyrite-bracelet", "Malachite & Pyrite Abundance Bracelet", "Malachite · Pyrite", ["abundance", "protection"], "Abundance, confidence and protection",
+  "Green malachite and golden pyrite, a bold pairing for growth and good fortune.",
+  "For founders and anyone building something new who wants confidence and a little luck.",
+  "Pyrite, also called fool's gold, is a classic stone of abundance and willpower. Paired with malachite, the stone of transformation, it is said to protect and attract.", 3, "dry")
+bracelet("rabbit-hair-quartz-bracelet", "Rabbit Hair Quartz Bracelet", "Rabbit Hair Rutilated Quartz", ["energy", "abundance"], "Energy, clarity and manifesting",
+  "Fine golden threads inside clear quartz, delicate and full of light.",
+  "For anyone who wants a quiet boost of energy, and a piece that looks different in every light.",
+  "Rabbit hair quartz is clear quartz with very fine threads of rutile inside. It is said to amplify energy and intention, and to help turn ideas into action.", 2)
+bracelet("red-jasper-amethyst-bracelet", "Red Jasper & Amethyst Bracelet", "Red Jasper · Amethyst", ["grounding", "calm"], "Grounding, steady energy and calm",
+  "Earthy red jasper and soft purple amethyst: strength and calm on one wrist.",
+  "For anyone juggling a lot who wants to stay grounded without losing their calm.",
+  "Red jasper, the stone of endurance, is said to ground and steady you. Amethyst brings calm and helps quiet a busy mind.", 1)
+bracelet("rose-quartz-bracelet", "Rose Quartz Gentle Heart Bracelet", "Rose Quartz", ["love"], "Self-love, kindness and connection",
+  "Soft pink rose quartz, the stone of the heart, for kindness inside and out.",
+  "For anyone learning to be gentler with themselves, and a sweet gift for someone you love.",
+  "Rose quartz is the stone of unconditional love. It is said to open the heart to compassion, for others and for yourself.", 1)
+bracelet("rainbow-rutilated-bracelet", "Rainbow Rutilated Quartz Bracelet", "Rutilated Quartz in gold, red and smoky tones · mother of pearl", ["energy", "abundance"], "Energy, intention and abundance",
+  "Every bead holds different threads of colour, set off with mother of pearl and a gold-tone filigree bead.",
+  "For anyone who loves a statement piece with meaning, and for bold new plans.",
+  "Rutilated quartz is known as the divinity stone: clear quartz with fine needles of rutile inside, said to amplify energy and help intentions take shape.", 2)
+bracelet("rutilated-hamsa-bracelet", "Rutilated Quartz Hamsa Bracelet", "Rutilated Quartz · gold-tone hamsa with evil eye", ["protection", "abundance"], "Protection, luck and positive energy",
+  "Light-filled rutilated quartz with a sparkling hamsa hand to watch over you.",
+  "For anyone wanting a protective piece that still feels light and elegant.",
+  "The hamsa hand with its evil eye is a sign of protection in many cultures. Here it rests on rutilated quartz, said to amplify positive energy.", 2)
+bracelet("sandalwood-bracelet", "Sandalwood Calm Bracelet", "Sandalwood beads", ["calm", "grounding"], "Calm, meditation and grounding",
+  "Warm sandalwood beads with a soft natural scent, made for slow breaths.",
+  "For anyone who meditates, or wants a calming ritual they can take everywhere.",
+  "Sandalwood has been used in meditation and prayer for centuries. Its gentle scent is said to calm the mind and ground your energy.", 3, "wood")
+bracelet("super-seven-bracelet", "Super Seven Awakening Bracelet", "Super Seven · silver-tone woven tube", ["intuition"], "Spiritual growth and intuition",
+  "Purple, clear and red tones in one stone, with a woven silver-tone tube.",
+  "For anyone deepening a spiritual practice, meditation or energy work.",
+  "Super seven holds seven minerals in one stone, among them amethyst, clear quartz and rutile. It is known as the stone of spiritual awakening.", 2)
+bracelet("tourmaline-carnelian-bracelet", "Tourmaline & Carnelian Bracelet", "Black Tourmaline · Carnelian", ["protection", "energy"], "Protection, courage and motivation",
+  "Black tourmaline to shield, carnelian to spark: protection with a little fire.",
+  "For anyone stepping out of their comfort zone who wants to feel safe and brave.",
+  "Black tourmaline is one of the best-known protection stones. Carnelian, the stone of creativity, is said to bring courage and motivation.", 2)
+bracelet("turquoise-bracelet", "Turquoise Sky Bracelet", "Turquoise · silver-tone spacers", ["protection", "calm"], "Protection, calm and communication",
+  "Sky-blue turquoise, one of the oldest protective stones, light enough for every day.",
+  "For travellers and anyone who wants a calm, protective piece.",
+  "Turquoise has been worn as a protective amulet for thousands of years, especially by travellers. It is said to calm the mind and support honest communication.", 2, "soft")
+# men's pieces (file names "-man-")
+bracelet("mens-black-tourmaline-bracelet", "Men's Black Tourmaline Shield Bracelet", "Black Tourmaline · raw tourmaline centre stone", ["protection", "grounding"], "Protection, grounding and boundaries",
+  "Polished black tourmaline around a raw tourmaline crystal. Strong, simple, protective.",
+  "For men who want a grounded, protective piece. A meaningful gift for him.",
+  "Black tourmaline is the protection stone. It is said to absorb negative energy and help you keep healthy boundaries, at work and at home.", 2, men=True)
+bracelet("mens-kyanite-bracelet", "Men's Kyanite Om Bracelet", "Kyanite · silver-tone Om bead", ["calm", "intuition"], "Calm, focus and clear communication",
+  "Deep blue kyanite with an Om bead, for steady calm in a busy life.",
+  "For men who meditate or want a quiet reminder to slow down. A thoughtful gift for him.",
+  "Kyanite is said to calm the mind and support clear communication. Om is the sound chanted at the start and end of meditation.", 2, men=True)
+bracelet("mens-obsidian-bracelet", "Men's Obsidian Bracelet", "Obsidian · grey stone · silver-tone tube bead", ["protection", "grounding"], "Protection, grounding and self-reflection",
+  "Glossy black obsidian with soft grey stones and a silver-tone tube bead.",
+  "For men who want a protective, grounding piece that goes with everything.",
+  "Obsidian is volcanic glass, known as the mirror stone. It is said to shield against negativity and help you see yourself honestly.", 2, men=True)
+bracelet("mens-smoky-quartz-bracelet", "Men's Smoky Quartz Grounding Bracelet", "Smoky Quartz · gold-tone cube spacers", ["grounding", "protection"], "Grounding, calm and letting go of stress",
+  "Smoky quartz with gold-tone cubes, warm and understated.",
+  "For men who carry a lot and want to stay grounded. A good everyday gift for him.",
+  "Smoky quartz is known as the grounding stone. It is said to help release stress and bring you back to the present.", 2, men=True)
+# DIY: moonstone and rhodochrosite pieces with different charms (file names "-diy-"); one listing until Yina says otherwise
+new("diy-bracelet", "jewellery", "bracelets", "diy", "Design-Your-Own Bracelet", "Moonstone or Rhodochrosite · your choice of charm", ["love", "intuition"],
+    "Intuition, self-love and new beginnings",
+    "Choose moonstone or rhodochrosite, then a charm, and we make the bracelet for you in Mui Wo.",
+    "For anyone who wants a piece that is truly theirs, and for a personal gift.",
+    "Moonstone, the stone of new beginnings, is said to support intuition and emotional balance. Rhodochrosite, the stone of well-being, is said to open the heart to self-love. The photos show some of the charms you can choose from.",
+    [f"diy-bracelet-{k}" for k in range(1, 8)], [{"name": "Stone", "values": ["Moonstone", "Rhodochrosite"]}, WRIST, BEADS],
+    optionImages={"Moonstone": 0, "Rhodochrosite": 1})
+# necklaces
+new("flower-of-life-necklace", "jewellery", "necklaces", None, "Flower of Life Necklace", "Sacred geometry pendant", ["grounding", "intuition"], "Connection, harmony and balance",
+    "The Flower of Life, one of the oldest sacred symbols, as a delicate pendant.",
+    "For anyone drawn to sacred geometry, and a meaningful gift for someone starting a spiritual path.",
+    "The Flower of Life is made of overlapping circles that form one perfect pattern. Found in temples around the world, it stands for the connection of all life.", ["flower-of-life-necklace-1"])
+new("sri-yantra-necklace", "jewellery", "necklaces", None, "Sri Yantra Necklace", "Sacred geometry pendant", ["abundance", "intuition"], "Manifesting, focus and abundance",
+    "The Sri Yantra, a sacred symbol for manifesting, as a pendant to wear every day.",
+    "For anyone setting big intentions who wants a daily reminder of them.",
+    "The Sri Yantra is formed by nine interlocking triangles around a central point. In Hindu tradition it is used in meditation and is said to attract abundance.", ["sri-yantra-necklace-1"])
+new("malachite-necklace", "jewellery", "necklaces", None, "Malachite Pendant Necklace", "Malachite pendant", ["protection", "new-beginnings"], "Protection, transformation and growth",
+    "A bold slice of banded malachite, each pendant with its own pattern.",
+    "For anyone in a season of change, and for travellers.",
+    "Malachite is known as the traveller's protection stone and the stone of transformation. No two pendants have the same bands.", ["malachite-necklace-1"], care="dry")
+# smudging, tea, candles
+new("white-sage", "cleansing", "sage", None, "White Sage Smudge Bundle", "Hand-tied white sage", ["protection", "new-beginnings"], "Clearing a space and fresh starts",
+    "A hand-tied bundle of white sage to clear your home, your crystals and your mind.",
+    "For anyone moving house, starting fresh, or clearing heavy energy after a hard week.",
+    "Burning white sage, or smudging, is a cleansing ritual with deep roots in the Indigenous traditions of North America. Light the tip, set an intention and let the smoke move through the room.", ["white-sage-1"], care="sage")
+new("palo-santo", "cleansing", "palo-santo", None, "Palo Santo Sticks", "Palo Santo wood", ["calm", "protection"], "Calm, cleansing and a sweet, woody scent",
+    "Holy wood with a sweet, woody scent, to clear a room and settle the mind.",
+    "For anyone who wants a gentle daily cleansing ritual, and for recharging crystals.",
+    "Palo Santo, Spanish for holy wood, comes from a tree in South America. It is traditionally burned to cleanse a space and invite calm.", ["palo-santo-1"], care="sage")
+new("ritual-tea", "tea", None, None, "Ritual Tea", "Four handmade organic blends", ["calm", "energy"], "A quiet tea ritual, morning or evening",
+    "Handmade organic blends in four moods: Energy & Focus, Fast Asleep, Keep Calm, and Skin & Beauty.",
+    "For anyone who wants a small daily ritual, and a lovely stocking filler.",
+    "Each pouch holds a loose blend of herbs, flowers and fruit, enough for five or more cups. Brew a cup, hold it in both hands and give yourself a few quiet minutes.",
+    ["tea-1", "tea-2", "tea-3"], [{"name": "Blend", "values": ["Energy & Focus", "Fast Asleep", "Keep Calm", "Skin & Beauty"]}],
+    optionImages={"Skin & Beauty": 1})
+new("traveler-candles", "candles", None, None, "Traveler Crystal Candles", "Travel-size tins, crystals on top", ["calm", "love"], "Calm evenings at home or away",
+    "Our crystal candles in travel-size tins, each topped with its own crystals.",
+    "For travellers, small spaces and stocking fillers, or to try a few scents before choosing a big one.",
+    "Each tin is hand-poured in Mui Wo and topped with crystals to keep once the candle has burned down.",
+    ["traveler-candles-1", "traveler-candles-2", "traveler-candles-3"], photoFit="whole")
+
 hdr = """// Product data for the festive-season draft, taken from the live Inner Bliss catalog (products.json, 27 Sep 2026).
 // Prices, options, stock and photos are real. Names are shortened; "forWho" lines come from Yina's own product
 // descriptions where they exist. Grouping follows Yina's menu map (Sept 2026). Regenerate: tools/gen_products.py.
+// From id 38: listings built from Yina's photos (16 Oct 2026), self-hosted under images/p/. "draft": my texts, shown
+// in yellow; "price": null means no price yet ("Price to come", the button asks on WhatsApp).
 """
 cats = """
 const CATEGORIES = {
@@ -140,6 +355,7 @@ const CATEGORIES = {
   candles: { name: "Candles", desc: "Hand-poured crystal candles. Every one has a stone inside to keep." },
   incense: { name: "Incense", desc: "Hong Kong artisan incense for your daily ritual." },
   tea: { name: "Tea", desc: "Our ritual teas." },
+  guasha: { name: "Gua Sha", desc: "Crystal gua sha tools for a slow facial massage ritual." },
 };
 const BRACELET_STYLES = { zodiac: "Zodiac", designer: "Designer", diy: "DIY" };
 
@@ -163,3 +379,4 @@ assert "\u2014" not in text, "em dash in output: house style forbids them"
 open(OUT, "w").write(text)
 print(len(out), "products written")
 for p in out: print(p["id"], p["cat"], p["sub"], p["style"], p["name"], p["price"], len(p["images"]), "img", len(p["variants"]), "var |", p["forWho"][:90])
+assert [p["id"] for p in out] == list(range(1, len(out) + 1)) and out[36]["handle"] == "tumbled-crystal-stone-zodiac-set", "ids 1 to 37 must not move"

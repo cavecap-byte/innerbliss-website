@@ -50,7 +50,7 @@
 
 <section class="section-tight">
   <div class="wrap split rev">
-    <img id="about-img" alt="Workshop guests making crystal candles at the Inner Bliss atelier" loading="lazy" width="900" height="675">
+    <img id="about-img" class="portrait" alt="Yina and Josh with their children on the beach" loading="lazy" width="683" height="1024" style="object-position: 50% 70%">
     <div>
       <span class="kicker">What we do</span>
       <h2>Sessions, workshops and things made by hand</h2>
@@ -102,23 +102,23 @@
 <script>
 renderChrome("about");
 document.getElementById("story-img").src = img(IMG.sunset, 900);
-document.getElementById("about-img").src = img(IMG.workshopPeople, 900);
+document.getElementById("about-img").src = img(IMG.family, 900);
 document.getElementById("follow-btn").href = SHOP.instagram;
 
 // Who we are: bios from the old "Our Story" page; sessions linked from SERVICES
 const PEOPLE = [
-  { name: "Yina", initial: "Y", role: "Co-founder · Reiki &amp; Akashic Records",
+  { name: "Yina", photo: IMG.yina, pos: "50% 0%", role: "Co-founder · Reiki &amp; Akashic Records",
     bio: "Yina's own healing journey is where Inner Bliss began. She is trained in Akashic Records Reading and Reiki Healing, helping others access their soul's wisdom." },
-  { name: "Josh", initial: "J", role: "Co-founder · Crystal Healing &amp; Kinesiology",
+  { name: "Josh", photo: IMG.josh, pos: "50% 25%", role: "Co-founder · Crystal Healing &amp; Kinesiology",
     bio: "Josh is a certified Healing Facilitator in Crystal Healing and Neuro-Energetic Kinesiology, integrating energy work with emotional awareness." },
 ];
 document.getElementById("people").innerHTML = PEOPLE.map(p => {
   const sessions = SERVICES.filter(s => s.with && s.with.includes(p.name));
   return `<article class="service-card">
-    <div class="sc-head"><span class="glyph">${p.initial}</span>
-      <div><h3>${p.name}</h3><span class="with">${p.role}</span></div></div>
+    <img class="person-photo" src="${img(p.photo, 600)}" srcset="${img(p.photo, 360)} 360w, ${img(p.photo, 600)} 600w" sizes="(min-width: 820px) 460px, calc(100vw - 84px)"
+      alt="${p.name}" loading="lazy" width="600" height="450" style="object-position:${p.pos}">
+    <div class="sc-head"><div><h3>${p.name}</h3><span class="with">${p.role}</span></div></div>
     <p>${p.bio}</p>
-    <div class="meta">${tbc("Photo of " + p.name + " to come")}</div>
     <div class="pill-links">${sessions.map(s => `<a href="services.html#${s.slug}">${s.glyph} ${s.name}</a>`).join("")}</div>
   </article>`;
 }).join("");

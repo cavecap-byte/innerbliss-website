@@ -1,6 +1,8 @@
 // Product data for the festive-season draft, taken from the live Inner Bliss catalog (products.json, 27 Sep 2026).
 // Prices, options, stock and photos are real. Names are shortened; "forWho" lines come from Yina's own product
 // descriptions where they exist. Grouping follows Yina's menu map (Sept 2026). Regenerate: tools/gen_products.py.
+// From id 38: listings built from Yina's photos (16 Oct 2026), self-hosted under images/p/. "draft": my texts, shown
+// in yellow; "price": null means no price yet ("Price to come", the button asks on WhatsApp).
 const PRODUCTS = [
  {
   "id": 1,
@@ -741,7 +743,9 @@ const PRODUCTS = [
    "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Fears_Phobias_Intentions_Adjustable_Healing_Crystal_Bracelet_Inner_Bliss_Designs.jpg?v=1740994750",
    "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Love_Relationships_Intentions_Adjustable_Healing_Crystal_Bracelet_Inner_Bliss_Designs.jpg?v=1740994768",
    "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Psychic_Protection_Intentions_Adjustable_Healing_Crystal_Bracelet_Inner_Bliss_Designs.jpg?v=1740994794",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Self-Patience_Forgiveness_Intentions_Adjustable_Healing_Crystal_Bracelet_Inner_Bliss_Designs.jpg?v=1740994811"
+   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Self-Patience_Forgiveness_Intentions_Adjustable_Healing_Crystal_Bracelet_Inner_Bliss_Designs.jpg?v=1740994811",
+   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Sleep_Enhancement_Intentions_Adjustable_Healing_Crystal_Bracelet_Inner_Bliss_Designs.jpg?v=1740994825",
+   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Study_Concentration_Intentions_Adjustable_Healing_Crystal_Bracelet_Inner_Bliss_Designs.jpg?v=1740994841"
   ],
   "intentions": [
    "new-beginnings",
@@ -968,7 +972,18 @@ const PRODUCTS = [
     "p": 250.0,
     "a": true
    }
-  ]
+  ],
+  "optionImages": {
+   "Seven Chakras": 0,
+   "Creativity & Self Expression": 1,
+   "Overcoming Fears & Phobias": 2,
+   "Love & Relationships": 3,
+   "Psychic Protection": 4,
+   "Self-Patience & Forgiveness": 5,
+   "Sleep Enhancement": 6,
+   "Study & Concentration": 7
+  },
+  "photoFit": "top"
  },
  {
   "id": 4,
@@ -2852,7 +2867,8 @@ const PRODUCTS = [
   "price": 190.0,
   "priceMax": 190.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/LOVE_RELATIONSHIPS-INTENTIONSTUMBLEDSTONESET.png?v=1725512591"
+   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/LOVE_RELATIONSHIPS-INTENTIONSTUMBLEDSTONESET.png?v=1725512591",
+   "images/p/love-set-2"
   ],
   "intentions": [
    "love"
@@ -2875,7 +2891,8 @@ const PRODUCTS = [
   "price": 225.0,
   "priceMax": 225.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/ANTI-ANXIETY_DEPRESSION-INTENTIONSTUMBLEDSTONESET.png?v=1725512585"
+   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/ANTI-ANXIETY_DEPRESSION-INTENTIONSTUMBLEDSTONESET.png?v=1725512585",
+   "images/p/calm-set-2"
   ],
   "intentions": [
    "calm"
@@ -2898,7 +2915,8 @@ const PRODUCTS = [
   "price": 190.0,
   "priceMax": 190.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/SLEEPENHANCEMENT-INTENTIONSTUMBLEDSTONESET.jpg?v=1725512587"
+   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/SLEEPENHANCEMENT-INTENTIONSTUMBLEDSTONESET.jpg?v=1725512587",
+   "images/p/sleep-set-2"
   ],
   "intentions": [
    "calm"
@@ -2921,7 +2939,8 @@ const PRODUCTS = [
   "price": 250.0,
   "priceMax": 250.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/GOODLUCK-INTENTIONSTUMBLEDSTONESET.png?v=1725512445"
+   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/GOODLUCK-INTENTIONSTUMBLEDSTONESET.png?v=1725512445",
+   "images/p/luck-set-2"
   ],
   "intentions": [
    "abundance"
@@ -2944,7 +2963,8 @@ const PRODUCTS = [
   "price": 225.0,
   "priceMax": 225.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/PSYCHICPROTECTION-INTENTIONSTUMBLEDSTONESET.png?v=1725512419"
+   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/PSYCHICPROTECTION-INTENTIONSTUMBLEDSTONESET.png?v=1725512419",
+   "images/p/protection-set-2"
   ],
   "intentions": [
    "protection"
@@ -2967,7 +2987,8 @@ const PRODUCTS = [
   "price": 225.0,
   "priceMax": 225.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/NEWBEGINNINGS-INTENTIONSTUMBLEDSTONESET.png?v=1725512423"
+   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/NEWBEGINNINGS-INTENTIONSTUMBLEDSTONESET.png?v=1725512423",
+   "images/p/new-beginnings-set-2"
   ],
   "intentions": [
    "new-beginnings"
@@ -3013,7 +3034,8 @@ const PRODUCTS = [
   "price": 190.0,
   "priceMax": 190.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/STUDY-INTENTIONSTUMBLEDSTONESET.png?v=1725512440"
+   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/STUDY-INTENTIONSTUMBLEDSTONESET.png?v=1725512440",
+   "images/p/study-set-2"
   ],
   "intentions": [
    "energy",
@@ -3037,7 +3059,8 @@ const PRODUCTS = [
   "price": 225.0,
   "priceMax": 225.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/FORMYCHILD-INTENTIONSTUMBLEDSTONESET.png?v=1725512358"
+   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/FORMYCHILD-INTENTIONSTUMBLEDSTONESET.png?v=1725512358",
+   "images/p/child-set-2"
   ],
   "intentions": [
    "protection",
@@ -3061,7 +3084,8 @@ const PRODUCTS = [
   "price": 220.0,
   "priceMax": 220.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/SEVENCHAKRAS_GROUNDING-INTENTIONSTUMBLEDSTONESET.png?v=1725512595"
+   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/SEVENCHAKRAS_GROUNDING-INTENTIONSTUMBLEDSTONESET.png?v=1725512595",
+   "images/p/chakras-set-2"
   ],
   "intentions": [
    "grounding"
@@ -3866,6 +3890,3520 @@ const PRODUCTS = [
    "Aquarius": "Amethyst · Angelite · Fire Quartz (Red Hematoid) · Hematite · Dragon's Blood",
    "Pisces": "Aquamarine · Bloodstone · Blue Lace Agate · Crazy Lace Agate · Labradorite"
   }
+ },
+ {
+  "handle": "anger-management-tumbled-crystal-stone-intention-set-amethyst-blue-lace-agate-kambaba-jasper-moonstone-sodalite",
+  "name": "Anger & Self-Control Set",
+  "subtitle": "Amethyst · Blue Lace Agate · Kambaba Jasper · Moonstone · Petrified Wood · Sodalite",
+  "cat": "tumbled",
+  "sub": "intention",
+  "style": null,
+  "price": 225.0,
+  "priceMax": 225.0,
+  "images": [
+   "images/p/anger-set-1",
+   "images/p/anger-set-2"
+  ],
+  "intentions": [
+   "calm"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Six calming stones for keeping a cool head when emotions run high.",
+  "forWho": "For anyone who wants to stay calm and in control when emotions run high.",
+  "options": [],
+  "variants": [],
+  "id": 38
+ },
+ {
+  "handle": "daily-tumbled-crystal-stone-intention-set-carnelian-malachite-tigers-eye-amethyst-black-tourmaline-moss-agate",
+  "name": "Brighten Your Everyday Set",
+  "subtitle": "Carnelian · Malachite · Tiger's Eye · Amethyst · Black Tourmaline · Moss Agate",
+  "cat": "tumbled",
+  "sub": "intention",
+  "style": null,
+  "price": 225.0,
+  "priceMax": 225.0,
+  "images": [
+   "images/p/brighten-set-1",
+   "images/p/brighten-set-2"
+  ],
+  "intentions": [
+   "energy",
+   "protection"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Six cheerful stones for confidence, calm and a little luck, every day.",
+  "forWho": "Ideal for anyone looking to add calmness, clarity, and positivity into their everyday lives.",
+  "options": [],
+  "variants": [],
+  "id": 39
+ },
+ {
+  "handle": "creativity-tumbled-crystal-stone-intention-set-apatite-carnelian-clear-quartz-kambaba-jasper-lapis-lazuli",
+  "name": "Creativity & Inspiration Set",
+  "subtitle": "Agatized Coral · Apatite · Carnelian · Clear Quartz · Kambaba Jasper · Lapis Lazuli",
+  "cat": "tumbled",
+  "sub": "intention",
+  "style": null,
+  "price": 225.0,
+  "priceMax": 225.0,
+  "images": [
+   "images/p/creativity-set-1",
+   "images/p/creativity-set-2"
+  ],
+  "intentions": [
+   "energy"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "For artists, writers and dreamers: six stones to get the ideas flowing.",
+  "forWho": "Perfect for artists, writers, and musicians seeking to overcome writer's block and enhance their artistic inspiration.",
+  "options": [],
+  "variants": [],
+  "id": 40
+ },
+ {
+  "handle": "overcoming-fears-phobias-tumbled-crystal-stone-intention-set-bloodstone-dragons-blood-lapis-lazuli-rose-quartz-rutilated-quartz",
+  "name": "Overcoming Fears Set",
+  "subtitle": "Bloodstone · Dragon's Blood · Golden Healer Quartz · Lapis Lazuli · Rose Quartz · Rutilated Quartz",
+  "cat": "tumbled",
+  "sub": "intention",
+  "style": null,
+  "price": 225.0,
+  "priceMax": 225.0,
+  "images": [
+   "images/p/fears-set-1",
+   "images/p/fears-set-2"
+  ],
+  "intentions": [
+   "protection",
+   "energy"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Six stones for courage, to face what feels too big.",
+  "forWho": "For anyone who feels held back by fear and wants the courage to move forward.",
+  "options": [],
+  "variants": [],
+  "id": 41
+ },
+ {
+  "handle": "spiritual-guidance-connection-tumbled-crystal-stone-intention-set-angelite-golden-healer-iolite-kyanite-rutilated-quartz-super-seven-turquoise",
+  "name": "Spiritual Guidance Set",
+  "subtitle": "Angelite · Golden Healer Quartz · Iolite · Kyanite · Rutilated Quartz · Super Seven · Turquoise",
+  "cat": "tumbled",
+  "sub": "intention",
+  "style": null,
+  "price": 300.0,
+  "priceMax": 300.0,
+  "images": [
+   "images/p/spiritual-set-1",
+   "images/p/spiritual-set-2"
+  ],
+  "intentions": [
+   "intuition"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Seven stones to deepen meditation, prayer and your spiritual path.",
+  "forWho": "Ideal for anyone with blocked Crown or Third Eye chakras, those looking to grow in their faith or spirituality, or enhance their yoga and meditation sessions.",
+  "options": [],
+  "variants": [],
+  "id": 42
+ },
+ {
+  "handle": "gua-sha-facial-lifting-massage-tool",
+  "name": "Crystal Gua Sha",
+  "subtitle": "Amethyst, Clear Quartz or Rose Quartz",
+  "cat": "guasha",
+  "sub": null,
+  "style": null,
+  "price": 150.0,
+  "priceMax": 150.0,
+  "images": [
+   "images/p/gua-sha-1",
+   "images/p/gua-sha-2",
+   "images/p/gua-sha-3"
+  ],
+  "intentions": [
+   "calm",
+   "love"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "A smooth, cool crystal for a slow facial massage, morning or evening.",
+  "forWho": "For anyone who wants a few calm minutes of self-care in their day.",
+  "options": [
+   {
+    "name": "Stone",
+    "values": [
+     "Amethyst",
+     "Clear Quartz",
+     "Rose Quartz"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "o": [
+     "Amethyst"
+    ],
+    "p": 150.0,
+    "a": true
+   },
+   {
+    "o": [
+     "Clear Quartz"
+    ],
+    "p": 150.0,
+    "a": true
+   },
+   {
+    "o": [
+     "Rose Quartz"
+    ],
+    "p": 150.0,
+    "a": true
+   }
+  ],
+  "id": 43,
+  "draft": true,
+  "goodFor": "A slow self-care ritual",
+  "story": "Gua sha is a traditional Chinese massage technique. With a cool crystal and a little face oil, a few minutes of skincare become a calming ritual."
+ },
+ {
+  "handle": "amber-bracelet",
+  "name": "Amber Sunlight Bracelet",
+  "subtitle": "Amber",
+  "cat": "jewellery",
+  "sub": "bracelets",
+  "style": "designer",
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/amber-bracelet-1",
+   "images/p/amber-bracelet-2",
+   "images/p/amber-bracelet-3"
+  ],
+  "intentions": [
+   "energy",
+   "protection"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Honey-coloured amber, warm on the skin, like a little sunlight you can wear.",
+  "forWho": "For anyone who wants to feel lighter and more positive, and for anyone who loves warm, natural colours.",
+  "options": [
+   {
+    "name": "Wrist Size",
+    "values": [
+     "14cm",
+     "15cm",
+     "16cm",
+     "17cm",
+     "18cm"
+    ]
+   },
+   {
+    "name": "Bead Size",
+    "values": [
+     "6mm",
+     "8mm"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "o": [
+     "14cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "14cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   }
+  ],
+  "goodFor": "Warmth, optimism and a gentle shield",
+  "story": "Amber is tree resin, hardened over millions of years. It has long been worn as a warm, protective stone, said to lift the mood and bring light to heavy days.",
+  "draft": true,
+  "care": "Amber is soft and light: keep it away from perfume, hot water and hard knocks. Cleanse it with sage or Palo Santo smoke, or on selenite.",
+  "id": 44
+ },
+ {
+  "handle": "clear-quartz-bracelet",
+  "name": "Clear Quartz Clarity Bracelet",
+  "subtitle": "Clear Quartz",
+  "cat": "jewellery",
+  "sub": "bracelets",
+  "style": "designer",
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/clear-quartz-bracelet-1",
+   "images/p/clear-quartz-bracelet-2",
+   "images/p/clear-quartz-bracelet-3"
+  ],
+  "intentions": [
+   "intuition",
+   "energy"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Crystal-clear quartz for a clear head, and the stone that amplifies every intention you set.",
+  "forWho": "For anyone starting a new practice or facing a big decision. A good first crystal, too.",
+  "options": [
+   {
+    "name": "Wrist Size",
+    "values": [
+     "14cm",
+     "15cm",
+     "16cm",
+     "17cm",
+     "18cm"
+    ]
+   },
+   {
+    "name": "Bead Size",
+    "values": [
+     "6mm",
+     "8mm"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "o": [
+     "14cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "14cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   }
+  ],
+  "goodFor": "Clarity, focus and amplifying your intentions",
+  "story": "Clear quartz is known as the master healer. It is said to amplify energy and intention, which is why it sits beside so many other stones in our designs.",
+  "draft": true,
+  "id": 45
+ },
+ {
+  "handle": "dark-jade-bracelet",
+  "name": "Dark Jade Harmony Bracelet",
+  "subtitle": "Dark green Jade · gold-tone tube bead",
+  "cat": "jewellery",
+  "sub": "bracelets",
+  "style": "designer",
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/dark-jade-bracelet-1",
+   "images/p/dark-jade-bracelet-2"
+  ],
+  "intentions": [
+   "abundance",
+   "grounding"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Deep green jade with a touch of gold, quiet and steady, for every day.",
+  "forWho": "For anyone wanting more balance and steadiness, and a meaningful gift for a new job or a new home.",
+  "options": [
+   {
+    "name": "Wrist Size",
+    "values": [
+     "14cm",
+     "15cm",
+     "16cm",
+     "17cm",
+     "18cm"
+    ]
+   },
+   {
+    "name": "Bead Size",
+    "values": [
+     "6mm",
+     "8mm"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "o": [
+     "14cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "14cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   }
+  ],
+  "goodFor": "Balance, good fortune and a calm heart",
+  "story": "In Chinese tradition jade is the stone of harmony and good fortune, passed down through families and worn for protection. Its deep green is said to calm the heart.",
+  "draft": true,
+  "id": 46
+ },
+ {
+  "handle": "fluorite-bracelet",
+  "name": "Rainbow Fluorite Focus Bracelet",
+  "subtitle": "Rainbow Fluorite",
+  "cat": "jewellery",
+  "sub": "bracelets",
+  "style": "designer",
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/fluorite-bracelet-1",
+   "images/p/fluorite-bracelet-2",
+   "images/p/fluorite-bracelet-3"
+  ],
+  "intentions": [
+   "energy",
+   "calm"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Bands of purple and green in one stone, for the days your thoughts need tidying.",
+  "forWho": "For students and busy minds who want to stay focused and organised.",
+  "options": [
+   {
+    "name": "Wrist Size",
+    "values": [
+     "14cm",
+     "15cm",
+     "16cm",
+     "17cm",
+     "18cm"
+    ]
+   },
+   {
+    "name": "Bead Size",
+    "values": [
+     "6mm",
+     "8mm"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "o": [
+     "14cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "14cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   }
+  ],
+  "goodFor": "Focus, order and a clear mind",
+  "story": "Fluorite is known as the stone of positivity. Its purple and green bands are said to clear mental clutter and help you focus.",
+  "draft": true,
+  "care": "A softer stone: take it off for workouts, showers and swimming, and keep it away from perfume. Cleanse it with smoke or on selenite.",
+  "id": 47
+ },
+ {
+  "handle": "jade-bracelet",
+  "name": "Jade Infinity Bracelet",
+  "subtitle": "Jade · gold-tone infinity link",
+  "cat": "jewellery",
+  "sub": "bracelets",
+  "style": "designer",
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/jade-bracelet-1",
+   "images/p/jade-bracelet-2"
+  ],
+  "intentions": [
+   "abundance",
+   "love"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Soft green jade around our infinity symbol: a small promise you can wear.",
+  "forWho": "For anyone celebrating a bond that lasts. A lovely gift for a partner, a friend or a mother.",
+  "options": [
+   {
+    "name": "Wrist Size",
+    "values": [
+     "14cm",
+     "15cm",
+     "16cm",
+     "17cm",
+     "18cm"
+    ]
+   },
+   {
+    "name": "Bead Size",
+    "values": [
+     "6mm",
+     "8mm"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "o": [
+     "14cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "14cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   }
+  ],
+  "goodFor": "Lasting love, luck and harmony",
+  "story": "The infinity link echoes our logo and stands for a bond without end. It is carried by jade, the stone of harmony and good fortune in Chinese tradition.",
+  "draft": true,
+  "id": 48
+ },
+ {
+  "handle": "jade-lapis-bracelet",
+  "name": "Jade & Lapis Bracelet",
+  "subtitle": "Jade · Lapis Lazuli · silver-tone spacers",
+  "cat": "jewellery",
+  "sub": "bracelets",
+  "style": "designer",
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/jade-lapis-bracelet-1",
+   "images/p/jade-lapis-bracelet-2"
+  ],
+  "intentions": [
+   "abundance",
+   "intuition"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Fresh green jade with a single deep-blue lapis bead at its heart.",
+  "forWho": "For anyone looking for calm and confidence in equal measure.",
+  "options": [
+   {
+    "name": "Wrist Size",
+    "values": [
+     "14cm",
+     "15cm",
+     "16cm",
+     "17cm",
+     "18cm"
+    ]
+   },
+   {
+    "name": "Bead Size",
+    "values": [
+     "6mm",
+     "8mm"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "o": [
+     "14cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "14cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   }
+  ],
+  "goodFor": "Harmony, wisdom and speaking your truth",
+  "story": "Jade brings harmony and good fortune, and lapis lazuli, the stone of truth and wisdom, helps you say what you mean. Together they pair a calm heart with a clear voice.",
+  "draft": true,
+  "id": 49
+ },
+ {
+  "handle": "kyanite-bracelet",
+  "name": "Kyanite Calm Bracelet",
+  "subtitle": "Kyanite · silver-tone Buddha bead",
+  "cat": "jewellery",
+  "sub": "bracelets",
+  "style": "designer",
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/kyanite-bracelet-1"
+  ],
+  "intentions": [
+   "calm",
+   "intuition"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Deep blue kyanite with a small Buddha bead, a reminder to pause and breathe.",
+  "forWho": "For anyone who meditates, or wants a quiet anchor through a busy day.",
+  "options": [
+   {
+    "name": "Wrist Size",
+    "values": [
+     "14cm",
+     "15cm",
+     "16cm",
+     "17cm",
+     "18cm"
+    ]
+   },
+   {
+    "name": "Bead Size",
+    "values": [
+     "6mm",
+     "8mm"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "o": [
+     "14cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "14cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   }
+  ],
+  "goodFor": "Calm, meditation and clear communication",
+  "story": "Kyanite is said to calm the mind and open communication, and it is one of the few stones believed never to hold on to negative energy.",
+  "draft": true,
+  "id": 50
+ },
+ {
+  "handle": "labradorite-bracelet",
+  "name": "Labradorite Shield Bracelet",
+  "subtitle": "Labradorite · silver-tone spacers",
+  "cat": "jewellery",
+  "sub": "bracelets",
+  "style": "designer",
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/labradorite-bracelet-1",
+   "images/p/labradorite-bracelet-2",
+   "images/p/labradorite-bracelet-3"
+  ],
+  "intentions": [
+   "protection",
+   "intuition"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Grey labradorite that flashes blue in the light, to guard your energy.",
+  "forWho": "For empaths and anyone going through change who wants to feel protected.",
+  "options": [
+   {
+    "name": "Wrist Size",
+    "values": [
+     "14cm",
+     "15cm",
+     "16cm",
+     "17cm",
+     "18cm"
+    ]
+   },
+   {
+    "name": "Bead Size",
+    "values": [
+     "6mm",
+     "8mm"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "o": [
+     "14cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "14cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   }
+  ],
+  "goodFor": "Protection, intuition and change",
+  "story": "Labradorite is known as the shielding stone. Its flashes of blue and gold are said to protect your energy and strengthen your intuition.",
+  "draft": true,
+  "id": 51
+ },
+ {
+  "handle": "lapis-bracelet",
+  "name": "Lapis Truth Bracelet",
+  "subtitle": "Lapis Lazuli",
+  "cat": "jewellery",
+  "sub": "bracelets",
+  "style": "designer",
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/lapis-bracelet-1",
+   "images/p/lapis-bracelet-2",
+   "images/p/lapis-bracelet-3"
+  ],
+  "intentions": [
+   "intuition"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Deep-sky lapis lazuli, flecked with gold, for speaking your truth.",
+  "forWho": "For anyone finding their inner voice and learning to speak up for themselves.",
+  "options": [
+   {
+    "name": "Wrist Size",
+    "values": [
+     "14cm",
+     "15cm",
+     "16cm",
+     "17cm",
+     "18cm"
+    ]
+   },
+   {
+    "name": "Bead Size",
+    "values": [
+     "6mm",
+     "8mm"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "o": [
+     "14cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "14cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   }
+  ],
+  "goodFor": "Truth, wisdom and self-expression",
+  "story": "Lapis lazuli has been treasured for thousands of years as the stone of truth and wisdom. It is said to support honest communication and self-awareness.",
+  "draft": true,
+  "care": "A softer stone: take it off for workouts, showers and swimming, and keep it away from perfume. Cleanse it with smoke or on selenite.",
+  "id": 52
+ },
+ {
+  "handle": "malachite-bracelet",
+  "name": "Malachite Heart Bracelet",
+  "subtitle": "Malachite · heart charm",
+  "cat": "jewellery",
+  "sub": "bracelets",
+  "style": "designer",
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/malachite-bracelet-1",
+   "images/p/malachite-bracelet-2",
+   "images/p/malachite-bracelet-3",
+   "images/p/malachite-bracelet-4"
+  ],
+  "intentions": [
+   "protection",
+   "new-beginnings"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Swirling green malachite with a small heart charm, for courage when life changes.",
+  "forWho": "For travellers and anyone stepping into a new chapter.",
+  "options": [
+   {
+    "name": "Wrist Size",
+    "values": [
+     "14cm",
+     "15cm",
+     "16cm",
+     "17cm",
+     "18cm"
+    ]
+   },
+   {
+    "name": "Bead Size",
+    "values": [
+     "6mm",
+     "8mm"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "o": [
+     "14cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "14cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   }
+  ],
+  "goodFor": "Protection, change and growth",
+  "story": "Malachite is known as the traveller's protection stone and the stone of transformation. Its bands are said to absorb negative energy and carry you through change.",
+  "draft": true,
+  "care": "Keep it dry: water and salt dull this stone. Take it off for showers and swimming, and cleanse it with sage or Palo Santo smoke, or on selenite.",
+  "id": 53
+ },
+ {
+  "handle": "malachite-pyrite-bracelet",
+  "name": "Malachite & Pyrite Abundance Bracelet",
+  "subtitle": "Malachite · Pyrite",
+  "cat": "jewellery",
+  "sub": "bracelets",
+  "style": "designer",
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/malachite-pyrite-bracelet-1",
+   "images/p/malachite-pyrite-bracelet-2",
+   "images/p/malachite-pyrite-bracelet-3"
+  ],
+  "intentions": [
+   "abundance",
+   "protection"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Green malachite and golden pyrite, a bold pairing for growth and good fortune.",
+  "forWho": "For founders and anyone building something new who wants confidence and a little luck.",
+  "options": [
+   {
+    "name": "Wrist Size",
+    "values": [
+     "14cm",
+     "15cm",
+     "16cm",
+     "17cm",
+     "18cm"
+    ]
+   },
+   {
+    "name": "Bead Size",
+    "values": [
+     "6mm",
+     "8mm"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "o": [
+     "14cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "14cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   }
+  ],
+  "goodFor": "Abundance, confidence and protection",
+  "story": "Pyrite, also called fool's gold, is a classic stone of abundance and willpower. Paired with malachite, the stone of transformation, it is said to protect and attract.",
+  "draft": true,
+  "care": "Keep it dry: water and salt dull this stone. Take it off for showers and swimming, and cleanse it with sage or Palo Santo smoke, or on selenite.",
+  "id": 54
+ },
+ {
+  "handle": "rabbit-hair-quartz-bracelet",
+  "name": "Rabbit Hair Quartz Bracelet",
+  "subtitle": "Rabbit Hair Rutilated Quartz",
+  "cat": "jewellery",
+  "sub": "bracelets",
+  "style": "designer",
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/rabbit-hair-quartz-bracelet-1",
+   "images/p/rabbit-hair-quartz-bracelet-2"
+  ],
+  "intentions": [
+   "energy",
+   "abundance"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Fine golden threads inside clear quartz, delicate and full of light.",
+  "forWho": "For anyone who wants a quiet boost of energy, and a piece that looks different in every light.",
+  "options": [
+   {
+    "name": "Wrist Size",
+    "values": [
+     "14cm",
+     "15cm",
+     "16cm",
+     "17cm",
+     "18cm"
+    ]
+   },
+   {
+    "name": "Bead Size",
+    "values": [
+     "6mm",
+     "8mm"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "o": [
+     "14cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "14cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   }
+  ],
+  "goodFor": "Energy, clarity and manifesting",
+  "story": "Rabbit hair quartz is clear quartz with very fine threads of rutile inside. It is said to amplify energy and intention, and to help turn ideas into action.",
+  "draft": true,
+  "id": 55
+ },
+ {
+  "handle": "red-jasper-amethyst-bracelet",
+  "name": "Red Jasper & Amethyst Bracelet",
+  "subtitle": "Red Jasper · Amethyst",
+  "cat": "jewellery",
+  "sub": "bracelets",
+  "style": "designer",
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/red-jasper-amethyst-bracelet-1"
+  ],
+  "intentions": [
+   "grounding",
+   "calm"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Earthy red jasper and soft purple amethyst: strength and calm on one wrist.",
+  "forWho": "For anyone juggling a lot who wants to stay grounded without losing their calm.",
+  "options": [
+   {
+    "name": "Wrist Size",
+    "values": [
+     "14cm",
+     "15cm",
+     "16cm",
+     "17cm",
+     "18cm"
+    ]
+   },
+   {
+    "name": "Bead Size",
+    "values": [
+     "6mm",
+     "8mm"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "o": [
+     "14cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "14cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   }
+  ],
+  "goodFor": "Grounding, steady energy and calm",
+  "story": "Red jasper, the stone of endurance, is said to ground and steady you. Amethyst brings calm and helps quiet a busy mind.",
+  "draft": true,
+  "id": 56
+ },
+ {
+  "handle": "rose-quartz-bracelet",
+  "name": "Rose Quartz Gentle Heart Bracelet",
+  "subtitle": "Rose Quartz",
+  "cat": "jewellery",
+  "sub": "bracelets",
+  "style": "designer",
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/rose-quartz-bracelet-1"
+  ],
+  "intentions": [
+   "love"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Soft pink rose quartz, the stone of the heart, for kindness inside and out.",
+  "forWho": "For anyone learning to be gentler with themselves, and a sweet gift for someone you love.",
+  "options": [
+   {
+    "name": "Wrist Size",
+    "values": [
+     "14cm",
+     "15cm",
+     "16cm",
+     "17cm",
+     "18cm"
+    ]
+   },
+   {
+    "name": "Bead Size",
+    "values": [
+     "6mm",
+     "8mm"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "o": [
+     "14cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "14cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   }
+  ],
+  "goodFor": "Self-love, kindness and connection",
+  "story": "Rose quartz is the stone of unconditional love. It is said to open the heart to compassion, for others and for yourself.",
+  "draft": true,
+  "id": 57
+ },
+ {
+  "handle": "rainbow-rutilated-bracelet",
+  "name": "Rainbow Rutilated Quartz Bracelet",
+  "subtitle": "Rutilated Quartz in gold, red and smoky tones · mother of pearl",
+  "cat": "jewellery",
+  "sub": "bracelets",
+  "style": "designer",
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/rainbow-rutilated-bracelet-1",
+   "images/p/rainbow-rutilated-bracelet-2"
+  ],
+  "intentions": [
+   "energy",
+   "abundance"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Every bead holds different threads of colour, set off with mother of pearl and a gold-tone filigree bead.",
+  "forWho": "For anyone who loves a statement piece with meaning, and for bold new plans.",
+  "options": [
+   {
+    "name": "Wrist Size",
+    "values": [
+     "14cm",
+     "15cm",
+     "16cm",
+     "17cm",
+     "18cm"
+    ]
+   },
+   {
+    "name": "Bead Size",
+    "values": [
+     "6mm",
+     "8mm"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "o": [
+     "14cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "14cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   }
+  ],
+  "goodFor": "Energy, intention and abundance",
+  "story": "Rutilated quartz is known as the divinity stone: clear quartz with fine needles of rutile inside, said to amplify energy and help intentions take shape.",
+  "draft": true,
+  "id": 58
+ },
+ {
+  "handle": "rutilated-hamsa-bracelet",
+  "name": "Rutilated Quartz Hamsa Bracelet",
+  "subtitle": "Rutilated Quartz · gold-tone hamsa with evil eye",
+  "cat": "jewellery",
+  "sub": "bracelets",
+  "style": "designer",
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/rutilated-hamsa-bracelet-1",
+   "images/p/rutilated-hamsa-bracelet-2"
+  ],
+  "intentions": [
+   "protection",
+   "abundance"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Light-filled rutilated quartz with a sparkling hamsa hand to watch over you.",
+  "forWho": "For anyone wanting a protective piece that still feels light and elegant.",
+  "options": [
+   {
+    "name": "Wrist Size",
+    "values": [
+     "14cm",
+     "15cm",
+     "16cm",
+     "17cm",
+     "18cm"
+    ]
+   },
+   {
+    "name": "Bead Size",
+    "values": [
+     "6mm",
+     "8mm"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "o": [
+     "14cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "14cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   }
+  ],
+  "goodFor": "Protection, luck and positive energy",
+  "story": "The hamsa hand with its evil eye is a sign of protection in many cultures. Here it rests on rutilated quartz, said to amplify positive energy.",
+  "draft": true,
+  "id": 59
+ },
+ {
+  "handle": "sandalwood-bracelet",
+  "name": "Sandalwood Calm Bracelet",
+  "subtitle": "Sandalwood beads",
+  "cat": "jewellery",
+  "sub": "bracelets",
+  "style": "designer",
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/sandalwood-bracelet-1",
+   "images/p/sandalwood-bracelet-2",
+   "images/p/sandalwood-bracelet-3"
+  ],
+  "intentions": [
+   "calm",
+   "grounding"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Warm sandalwood beads with a soft natural scent, made for slow breaths.",
+  "forWho": "For anyone who meditates, or wants a calming ritual they can take everywhere.",
+  "options": [
+   {
+    "name": "Wrist Size",
+    "values": [
+     "14cm",
+     "15cm",
+     "16cm",
+     "17cm",
+     "18cm"
+    ]
+   },
+   {
+    "name": "Bead Size",
+    "values": [
+     "6mm",
+     "8mm"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "o": [
+     "14cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "14cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   }
+  ],
+  "goodFor": "Calm, meditation and grounding",
+  "story": "Sandalwood has been used in meditation and prayer for centuries. Its gentle scent is said to calm the mind and ground your energy.",
+  "draft": true,
+  "care": "Wood soaks up water and oils, so keep it dry and away from perfume, and the scent lasts longer. Cleanse it with smoke or on selenite.",
+  "id": 60
+ },
+ {
+  "handle": "super-seven-bracelet",
+  "name": "Super Seven Awakening Bracelet",
+  "subtitle": "Super Seven · silver-tone woven tube",
+  "cat": "jewellery",
+  "sub": "bracelets",
+  "style": "designer",
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/super-seven-bracelet-1",
+   "images/p/super-seven-bracelet-2"
+  ],
+  "intentions": [
+   "intuition"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Purple, clear and red tones in one stone, with a woven silver-tone tube.",
+  "forWho": "For anyone deepening a spiritual practice, meditation or energy work.",
+  "options": [
+   {
+    "name": "Wrist Size",
+    "values": [
+     "14cm",
+     "15cm",
+     "16cm",
+     "17cm",
+     "18cm"
+    ]
+   },
+   {
+    "name": "Bead Size",
+    "values": [
+     "6mm",
+     "8mm"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "o": [
+     "14cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "14cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   }
+  ],
+  "goodFor": "Spiritual growth and intuition",
+  "story": "Super seven holds seven minerals in one stone, among them amethyst, clear quartz and rutile. It is known as the stone of spiritual awakening.",
+  "draft": true,
+  "id": 61
+ },
+ {
+  "handle": "tourmaline-carnelian-bracelet",
+  "name": "Tourmaline & Carnelian Bracelet",
+  "subtitle": "Black Tourmaline · Carnelian",
+  "cat": "jewellery",
+  "sub": "bracelets",
+  "style": "designer",
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/tourmaline-carnelian-bracelet-1",
+   "images/p/tourmaline-carnelian-bracelet-2"
+  ],
+  "intentions": [
+   "protection",
+   "energy"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Black tourmaline to shield, carnelian to spark: protection with a little fire.",
+  "forWho": "For anyone stepping out of their comfort zone who wants to feel safe and brave.",
+  "options": [
+   {
+    "name": "Wrist Size",
+    "values": [
+     "14cm",
+     "15cm",
+     "16cm",
+     "17cm",
+     "18cm"
+    ]
+   },
+   {
+    "name": "Bead Size",
+    "values": [
+     "6mm",
+     "8mm"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "o": [
+     "14cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "14cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   }
+  ],
+  "goodFor": "Protection, courage and motivation",
+  "story": "Black tourmaline is one of the best-known protection stones. Carnelian, the stone of creativity, is said to bring courage and motivation.",
+  "draft": true,
+  "id": 62
+ },
+ {
+  "handle": "turquoise-bracelet",
+  "name": "Turquoise Sky Bracelet",
+  "subtitle": "Turquoise · silver-tone spacers",
+  "cat": "jewellery",
+  "sub": "bracelets",
+  "style": "designer",
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/turquoise-bracelet-1",
+   "images/p/turquoise-bracelet-2"
+  ],
+  "intentions": [
+   "protection",
+   "calm"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Sky-blue turquoise, one of the oldest protective stones, light enough for every day.",
+  "forWho": "For travellers and anyone who wants a calm, protective piece.",
+  "options": [
+   {
+    "name": "Wrist Size",
+    "values": [
+     "14cm",
+     "15cm",
+     "16cm",
+     "17cm",
+     "18cm"
+    ]
+   },
+   {
+    "name": "Bead Size",
+    "values": [
+     "6mm",
+     "8mm"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "o": [
+     "14cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "14cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "15cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "16cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   }
+  ],
+  "goodFor": "Protection, calm and communication",
+  "story": "Turquoise has been worn as a protective amulet for thousands of years, especially by travellers. It is said to calm the mind and support honest communication.",
+  "draft": true,
+  "care": "A softer stone: take it off for workouts, showers and swimming, and keep it away from perfume. Cleanse it with smoke or on selenite.",
+  "id": 63
+ },
+ {
+  "handle": "mens-black-tourmaline-bracelet",
+  "name": "Men's Black Tourmaline Shield Bracelet",
+  "subtitle": "Black Tourmaline · raw tourmaline centre stone",
+  "cat": "jewellery",
+  "sub": "bracelets",
+  "style": "designer",
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/mens-black-tourmaline-bracelet-1",
+   "images/p/mens-black-tourmaline-bracelet-2"
+  ],
+  "intentions": [
+   "protection",
+   "grounding"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Polished black tourmaline around a raw tourmaline crystal. Strong, simple, protective.",
+  "forWho": "For men who want a grounded, protective piece. A meaningful gift for him.",
+  "options": [
+   {
+    "name": "Wrist Size",
+    "values": [
+     "16cm",
+     "17cm",
+     "18cm",
+     "19cm",
+     "20cm"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "o": [
+     "16cm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "19cm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "20cm"
+    ],
+    "p": null,
+    "a": true
+   }
+  ],
+  "goodFor": "Protection, grounding and boundaries",
+  "story": "Black tourmaline is the protection stone. It is said to absorb negative energy and help you keep healthy boundaries, at work and at home.",
+  "draft": true,
+  "id": 64
+ },
+ {
+  "handle": "mens-kyanite-bracelet",
+  "name": "Men's Kyanite Om Bracelet",
+  "subtitle": "Kyanite · silver-tone Om bead",
+  "cat": "jewellery",
+  "sub": "bracelets",
+  "style": "designer",
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/mens-kyanite-bracelet-1",
+   "images/p/mens-kyanite-bracelet-2"
+  ],
+  "intentions": [
+   "calm",
+   "intuition"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Deep blue kyanite with an Om bead, for steady calm in a busy life.",
+  "forWho": "For men who meditate or want a quiet reminder to slow down. A thoughtful gift for him.",
+  "options": [
+   {
+    "name": "Wrist Size",
+    "values": [
+     "16cm",
+     "17cm",
+     "18cm",
+     "19cm",
+     "20cm"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "o": [
+     "16cm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "19cm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "20cm"
+    ],
+    "p": null,
+    "a": true
+   }
+  ],
+  "goodFor": "Calm, focus and clear communication",
+  "story": "Kyanite is said to calm the mind and support clear communication. Om is the sound chanted at the start and end of meditation.",
+  "draft": true,
+  "id": 65
+ },
+ {
+  "handle": "mens-obsidian-bracelet",
+  "name": "Men's Obsidian Bracelet",
+  "subtitle": "Obsidian · grey stone · silver-tone tube bead",
+  "cat": "jewellery",
+  "sub": "bracelets",
+  "style": "designer",
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/mens-obsidian-bracelet-1",
+   "images/p/mens-obsidian-bracelet-2"
+  ],
+  "intentions": [
+   "protection",
+   "grounding"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Glossy black obsidian with soft grey stones and a silver-tone tube bead.",
+  "forWho": "For men who want a protective, grounding piece that goes with everything.",
+  "options": [
+   {
+    "name": "Wrist Size",
+    "values": [
+     "16cm",
+     "17cm",
+     "18cm",
+     "19cm",
+     "20cm"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "o": [
+     "16cm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "19cm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "20cm"
+    ],
+    "p": null,
+    "a": true
+   }
+  ],
+  "goodFor": "Protection, grounding and self-reflection",
+  "story": "Obsidian is volcanic glass, known as the mirror stone. It is said to shield against negativity and help you see yourself honestly.",
+  "draft": true,
+  "id": 66
+ },
+ {
+  "handle": "mens-smoky-quartz-bracelet",
+  "name": "Men's Smoky Quartz Grounding Bracelet",
+  "subtitle": "Smoky Quartz · gold-tone cube spacers",
+  "cat": "jewellery",
+  "sub": "bracelets",
+  "style": "designer",
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/mens-smoky-quartz-bracelet-1",
+   "images/p/mens-smoky-quartz-bracelet-2"
+  ],
+  "intentions": [
+   "grounding",
+   "protection"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Smoky quartz with gold-tone cubes, warm and understated.",
+  "forWho": "For men who carry a lot and want to stay grounded. A good everyday gift for him.",
+  "options": [
+   {
+    "name": "Wrist Size",
+    "values": [
+     "16cm",
+     "17cm",
+     "18cm",
+     "19cm",
+     "20cm"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "o": [
+     "16cm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "17cm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "19cm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "20cm"
+    ],
+    "p": null,
+    "a": true
+   }
+  ],
+  "goodFor": "Grounding, calm and letting go of stress",
+  "story": "Smoky quartz is known as the grounding stone. It is said to help release stress and bring you back to the present.",
+  "draft": true,
+  "id": 67
+ },
+ {
+  "handle": "diy-bracelet",
+  "name": "Design-Your-Own Bracelet",
+  "subtitle": "Moonstone or Rhodochrosite · your choice of charm",
+  "cat": "jewellery",
+  "sub": "bracelets",
+  "style": "diy",
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/diy-bracelet-1",
+   "images/p/diy-bracelet-2",
+   "images/p/diy-bracelet-3",
+   "images/p/diy-bracelet-4",
+   "images/p/diy-bracelet-5",
+   "images/p/diy-bracelet-6",
+   "images/p/diy-bracelet-7"
+  ],
+  "intentions": [
+   "love",
+   "intuition"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Choose moonstone or rhodochrosite, then a charm, and we make the bracelet for you in Mui Wo.",
+  "forWho": "For anyone who wants a piece that is truly theirs, and for a personal gift.",
+  "options": [
+   {
+    "name": "Stone",
+    "values": [
+     "Moonstone",
+     "Rhodochrosite"
+    ]
+   },
+   {
+    "name": "Wrist Size",
+    "values": [
+     "14cm",
+     "15cm",
+     "16cm",
+     "17cm",
+     "18cm"
+    ]
+   },
+   {
+    "name": "Bead Size",
+    "values": [
+     "6mm",
+     "8mm"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "o": [
+     "Moonstone",
+     "14cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "Moonstone",
+     "14cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "Moonstone",
+     "15cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "Moonstone",
+     "15cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "Moonstone",
+     "16cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "Moonstone",
+     "16cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "Moonstone",
+     "17cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "Moonstone",
+     "17cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "Moonstone",
+     "18cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "Moonstone",
+     "18cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "Rhodochrosite",
+     "14cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "Rhodochrosite",
+     "14cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "Rhodochrosite",
+     "15cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "Rhodochrosite",
+     "15cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "Rhodochrosite",
+     "16cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "Rhodochrosite",
+     "16cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "Rhodochrosite",
+     "17cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "Rhodochrosite",
+     "17cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "Rhodochrosite",
+     "18cm",
+     "6mm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "Rhodochrosite",
+     "18cm",
+     "8mm"
+    ],
+    "p": null,
+    "a": true
+   }
+  ],
+  "goodFor": "Intuition, self-love and new beginnings",
+  "story": "Moonstone, the stone of new beginnings, is said to support intuition and emotional balance. Rhodochrosite, the stone of well-being, is said to open the heart to self-love. The photos show some of the charms you can choose from.",
+  "draft": true,
+  "optionImages": {
+   "Moonstone": 0,
+   "Rhodochrosite": 1
+  },
+  "id": 68
+ },
+ {
+  "handle": "flower-of-life-necklace",
+  "name": "Flower of Life Necklace",
+  "subtitle": "Sacred geometry pendant",
+  "cat": "jewellery",
+  "sub": "necklaces",
+  "style": null,
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/flower-of-life-necklace-1"
+  ],
+  "intentions": [
+   "grounding",
+   "intuition"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "The Flower of Life, one of the oldest sacred symbols, as a delicate pendant.",
+  "forWho": "For anyone drawn to sacred geometry, and a meaningful gift for someone starting a spiritual path.",
+  "options": [],
+  "variants": [],
+  "goodFor": "Connection, harmony and balance",
+  "story": "The Flower of Life is made of overlapping circles that form one perfect pattern. Found in temples around the world, it stands for the connection of all life.",
+  "draft": true,
+  "id": 69
+ },
+ {
+  "handle": "sri-yantra-necklace",
+  "name": "Sri Yantra Necklace",
+  "subtitle": "Sacred geometry pendant",
+  "cat": "jewellery",
+  "sub": "necklaces",
+  "style": null,
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/sri-yantra-necklace-1"
+  ],
+  "intentions": [
+   "abundance",
+   "intuition"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "The Sri Yantra, a sacred symbol for manifesting, as a pendant to wear every day.",
+  "forWho": "For anyone setting big intentions who wants a daily reminder of them.",
+  "options": [],
+  "variants": [],
+  "goodFor": "Manifesting, focus and abundance",
+  "story": "The Sri Yantra is formed by nine interlocking triangles around a central point. In Hindu tradition it is used in meditation and is said to attract abundance.",
+  "draft": true,
+  "id": 70
+ },
+ {
+  "handle": "malachite-necklace",
+  "name": "Malachite Pendant Necklace",
+  "subtitle": "Malachite pendant",
+  "cat": "jewellery",
+  "sub": "necklaces",
+  "style": null,
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/malachite-necklace-1"
+  ],
+  "intentions": [
+   "protection",
+   "new-beginnings"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "A bold slice of banded malachite, each pendant with its own pattern.",
+  "forWho": "For anyone in a season of change, and for travellers.",
+  "options": [],
+  "variants": [],
+  "goodFor": "Protection, transformation and growth",
+  "story": "Malachite is known as the traveller's protection stone and the stone of transformation. No two pendants have the same bands.",
+  "draft": true,
+  "care": "Keep it dry: water and salt dull this stone. Take it off for showers and swimming, and cleanse it with sage or Palo Santo smoke, or on selenite.",
+  "id": 71
+ },
+ {
+  "handle": "white-sage",
+  "name": "White Sage Smudge Bundle",
+  "subtitle": "Hand-tied white sage",
+  "cat": "cleansing",
+  "sub": "sage",
+  "style": null,
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/white-sage-1"
+  ],
+  "intentions": [
+   "protection",
+   "new-beginnings"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "A hand-tied bundle of white sage to clear your home, your crystals and your mind.",
+  "forWho": "For anyone moving house, starting fresh, or clearing heavy energy after a hard week.",
+  "options": [],
+  "variants": [],
+  "goodFor": "Clearing a space and fresh starts",
+  "story": "Burning white sage, or smudging, is a cleansing ritual with deep roots in the Indigenous traditions of North America. Light the tip, set an intention and let the smoke move through the room.",
+  "draft": true,
+  "care": "Light the tip, let the flame go out and let the smoke drift through the room. Rest it in a fireproof dish, keep a window open and never leave it burning.",
+  "id": 72
+ },
+ {
+  "handle": "palo-santo",
+  "name": "Palo Santo Sticks",
+  "subtitle": "Palo Santo wood",
+  "cat": "cleansing",
+  "sub": "palo-santo",
+  "style": null,
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/palo-santo-1"
+  ],
+  "intentions": [
+   "calm",
+   "protection"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Holy wood with a sweet, woody scent, to clear a room and settle the mind.",
+  "forWho": "For anyone who wants a gentle daily cleansing ritual, and for recharging crystals.",
+  "options": [],
+  "variants": [],
+  "goodFor": "Calm, cleansing and a sweet, woody scent",
+  "story": "Palo Santo, Spanish for holy wood, comes from a tree in South America. It is traditionally burned to cleanse a space and invite calm.",
+  "draft": true,
+  "care": "Light the tip, let the flame go out and let the smoke drift through the room. Rest it in a fireproof dish, keep a window open and never leave it burning.",
+  "id": 73
+ },
+ {
+  "handle": "ritual-tea",
+  "name": "Ritual Tea",
+  "subtitle": "Four handmade organic blends",
+  "cat": "tea",
+  "sub": null,
+  "style": null,
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/tea-1",
+   "images/p/tea-2",
+   "images/p/tea-3"
+  ],
+  "intentions": [
+   "calm",
+   "energy"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Handmade organic blends in four moods: Energy & Focus, Fast Asleep, Keep Calm, and Skin & Beauty.",
+  "forWho": "For anyone who wants a small daily ritual, and a lovely stocking filler.",
+  "options": [
+   {
+    "name": "Blend",
+    "values": [
+     "Energy & Focus",
+     "Fast Asleep",
+     "Keep Calm",
+     "Skin & Beauty"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "o": [
+     "Energy & Focus"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "Fast Asleep"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "Keep Calm"
+    ],
+    "p": null,
+    "a": true
+   },
+   {
+    "o": [
+     "Skin & Beauty"
+    ],
+    "p": null,
+    "a": true
+   }
+  ],
+  "goodFor": "A quiet tea ritual, morning or evening",
+  "story": "Each pouch holds a loose blend of herbs, flowers and fruit, enough for five or more cups. Brew a cup, hold it in both hands and give yourself a few quiet minutes.",
+  "draft": true,
+  "optionImages": {
+   "Skin & Beauty": 1
+  },
+  "id": 74
+ },
+ {
+  "handle": "traveler-candles",
+  "name": "Traveler Crystal Candles",
+  "subtitle": "Travel-size tins, crystals on top",
+  "cat": "candles",
+  "sub": null,
+  "style": null,
+  "price": null,
+  "priceMax": null,
+  "images": [
+   "images/p/traveler-candles-1",
+   "images/p/traveler-candles-2",
+   "images/p/traveler-candles-3"
+  ],
+  "intentions": [
+   "calm",
+   "love"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Our crystal candles in travel-size tins, each topped with its own crystals.",
+  "forWho": "For travellers, small spaces and stocking fillers, or to try a few scents before choosing a big one.",
+  "options": [],
+  "variants": [],
+  "goodFor": "Calm evenings at home or away",
+  "story": "Each tin is hand-poured in Mui Wo and topped with crystals to keep once the candle has burned down.",
+  "draft": true,
+  "photoFit": "whole",
+  "id": 75
  }
 ];
 
@@ -3879,6 +7417,7 @@ const CATEGORIES = {
   candles: { name: "Candles", desc: "Hand-poured crystal candles. Every one has a stone inside to keep." },
   incense: { name: "Incense", desc: "Hong Kong artisan incense for your daily ritual." },
   tea: { name: "Tea", desc: "Our ritual teas." },
+  guasha: { name: "Gua Sha", desc: "Crystal gua sha tools for a slow facial massage ritual." },
 };
 const BRACELET_STYLES = { zodiac: "Zodiac", designer: "Designer", diy: "DIY" };
 

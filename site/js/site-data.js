@@ -16,12 +16,16 @@ const SHOP = {
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Mui+Wo+Cooked+Food+Market+Ferry+Pier+Road+Lantau",
 };
 
+// "images/..." are self-hosted (Yina's photos, 16 Oct 2026, made by tools/photos.py); the rest still come from Shopify.
+// Her AU1, W2 and W3 aren't used yet: they carry a visible "made with Doubao AI" label (a question on feedback.html).
 const IMG = {
   giftsCandle: "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/KashgarBazaar--InnerBlissDesigns-Orange_Clove.png?v=1725511824",
-  workshopPeople: "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/7979d1d5-eebd-4bfe-a4cc-85b99c9cae33.jpg?v=1761863411",
+  workshopCandle: "images/workshop-candle",     // W1
   workshopTable: "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/e0c2dcc0-5eb0-4ed4-bfed-0a79df143752.jpg?v=1761863410",
   sunset: "https://innerblissdesigns.com/cdn/shop/files/ChatGPT_Image_Nov_5_2025_05_42_42_PM.png",
-  aromatherapy: "https://innerblissdesigns.com/cdn/shop/files/AROMATHERAPY_-_Inner_Bliss_Designs.png",
+  family: "images/about-family",                // AU2
+  yina: "images/yina",
+  josh: "images/josh",
 };
 
 // Order follows Yina's menu map. "short" is the one-liner shown in the menus.
@@ -58,7 +62,7 @@ const SERVICES = [
 ];
 
 const WORKSHOPS = [
-  { slug: "candle-making", name: "Candle Making", glyph: "🕯", img: IMG.workshopPeople, price: 450, confirmed: true,
+  { slug: "candle-making", name: "Candle Making", glyph: "🕯", img: IMG.workshopCandle, imgPos: "50% 0%", price: 450, confirmed: true,
     duration: "1.5 to 2 hours", short: "Pour your own crystal candle",
     line: "Blend your own scent, choose your crystals and pour a candle to take home. Come solo, with friends or as a couple." },
   { slug: "diy-jewellery", name: "DIY Jewelry", glyph: "📿", img: IMG.workshopTable, price: 350, confirmed: true,
@@ -97,6 +101,7 @@ const SHOP_MENU = [
     { label: "Candles", href: "shop.html?cat=candles", desc: "Hand-poured, with a crystal inside" },
     { label: "Incense", href: "shop.html?cat=incense", desc: "Hong Kong artisan sticks" },
     { label: "Tea", href: "shop.html?cat=tea", desc: "Ritual blends for quiet moments" },
+    { label: "Gua Sha", href: "shop.html?cat=guasha", desc: "Crystal tools for a facial ritual" },
   ] },
 ];
 

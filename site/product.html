@@ -62,15 +62,17 @@ renderChrome("shop");
 
 const P = PRODUCTS.find(p => p.id === Number(new URLSearchParams(location.search).get("id"))) || PRODUCTS[0];
 const CAT = CATEGORIES[P.cat];
-const REQUIRED = /wrist|sign|zodiac|intention|size|scent/i;   // the customer must choose these; others default to the first value
+const REQUIRED = /wrist|sign|zodiac|intention|size|scent|stone|blend/i;   // the customer must choose these; others default to the first value
+const NO_PRICE = P.price == null;   // new pieces from Yina's photos: no price yet, so the button asks on WhatsApp
+const draft = (s) => (P.draft ? tbc(s) : s);   // my texts for the new pieces stay yellow until Yina checks them
 const chosen = P.options.map(o => (REQUIRED.test(o.name) && o.values.length > 1 ? null : o.values[0]));
 
 document.title = `${P.name} | ${P.subtitle} | Inner Bliss`;
-document.querySelector('meta[name="description"]').content = `${P.name}: ${P.blurb} Handmade in Mui Wo, Hong Kong. From ${fmtHKD(P.price)}.`;
+document.querySelector('meta[name="description"]').content = `${P.name}: ${P.blurb} Handmade in Mui Wo, Hong Kong.${NO_PRICE ? "" : ` From ${fmtHKD(P.price)}.`}`;
 document.getElementById("crumbs").innerHTML = `<a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <a href="shop.html?cat=${P.cat}">${CAT.name}</a>` +
   (P.sub && CAT.subs ? ` / <a href="shop.html?cat=${P.cat}&sub=${P.sub}">${CAT.subs[P.sub]}</a>` : "");
 document.getElementById("p-name").textContent = P.name;
-document.getElementById("p-sub").textContent = P.subtitle;
+document.getElementById("p-sub").innerHTML = draft(P.subtitle);
 document.getElementById("s-name").textContent = P.name;
 document.getElementById("p-ask").innerHTML = `${WA_ICON} Questions? Ask Yina about this piece`;
 document.getElementById("p-ask").href = wa(`Hi Yina! I have a question about the ${P.name}: `);
@@ -109,12 +111,12 @@ showImg(0);
 // at a glance
 function glance() {
   const signStones = P.optionStones && chosen[0] ? P.optionStones[chosen[0]] : null;
-  const goodFor = (P.goodFor ? `<span class="gf-text">${P.goodFor}</span>` : "") +
+  const goodFor = (P.goodFor ? `<span class="gf-text">${draft(P.goodFor)}</span>` : "") +
     P.intentions.map(k => `<a href="shop.html?intent=${k}">${INTENTIONS[k].glyph} ${INTENTIONS[k].name}</a>`).join("");
   document.getElementById("p-glance").innerHTML =
     (goodFor ? `<div><dt>Good for</dt><dd>${goodFor}</dd></div>` : "") +
-    `<div><dt>${P.cat === "jewellery" || P.cat === "tumbled" ? "Stones" : "What's in it"}</dt><dd>${signStones ? chosen[0] + ": " + signStones : P.subtitle}</dd></div>` +
-    `<div><dt>For who</dt><dd>${P.forWho}</dd></div>`;
+    `<div><dt>${P.cat === "jewellery" || P.cat === "tumbled" ? "Stones" : "What's in it"}</dt><dd>${signStones ? chosen[0] + ": " + signStones : draft(P.subtitle)}</dd></div>` +
+    `<div><dt>For who</dt><dd>${draft(P.forWho)}</dd></div>`;
 }
 
 // options
@@ -133,10 +135,11 @@ function renderOptions() {
   const missing = P.options.find((o, i) => chosen[i] === null);
   const price = v ? v.p : P.price;
   const from = !v && P.priceMax > P.price ? "from " : "";
-  document.getElementById("p-price").innerHTML = `${from}${money(price, "main")}`;
-  document.getElementById("s-price").innerHTML = `${from}${money(price)}`;
+  document.getElementById("p-price").innerHTML = NO_PRICE ? tbc("Price to come") : `${from}${money(price, "main")}`;
+  document.getElementById("s-price").innerHTML = NO_PRICE ? tbc("Price to come") : `${from}${money(price)}`;
   const btn = document.getElementById("atc-main");
   if (missing) btn.textContent = `Choose your ${missing.name.toLowerCase()}`;
+  else if (NO_PRICE) btn.innerHTML = `${WA_ICON} Ask about this piece`;
   else if (v && !v.a) btn.textContent = "Sold out in this option: ask us";
   else btn.innerHTML = `Add to order · ${money(price)}`;
   glance();
@@ -157,10 +160,12 @@ function addCurrent() {
     return;
   }
   const v = currentVariant();
+  if (NO_PRICE) { window.open(wa(`Hi Yina! I'd love the ${P.name}${chosen.length ? " (" + chosen.join(", ") + ")" : ""}. What does it cost?`), "_blank", "noopener"); return; }
   if (v && !v.a) { window.open(wa(`Hi Yina! Is the ${P.name} (${chosen.join(", ")}) coming back?`), "_blank", "noopener"); return; }
   addToCart(P.id, chosen.slice());
 }
 renderOptions();
+if (NO_PRICE) document.querySelector("#sticky-atc button").innerHTML = `${WA_ICON} Ask about it`;
 
 // details, folded away
 const CARE = {
@@ -169,10 +174,12 @@ const CARE = {
   cleansing: "Keep selenite dry and wipe it with a soft dry cloth. Burn sage and Palo Santo in a fireproof dish with a window open.",
   candles: "Burn for 2 to 3 hours at a time, trim the wick to 5 mm, and keep the crystal once it's done.",
   incense: "Burn in a heat-safe holder with a window open; never leave burning unattended.",
+  guasha: "Use it on clean skin with a little face oil, gliding outwards and upwards. Wash it with mild soap and water afterwards, dry it, and store it where it can't knock against other stones.",
+  tea: "Keep the pouch sealed, cool and dry. Steep a heaped teaspoon in a cup of hot water for 5 to 7 minutes.",
 };
 document.getElementById("p-acc").innerHTML = `
-  <details><summary>The story</summary><div class="acc-body"><p>${P.blurb}</p><p>Yina and Josh, certified in crystal healing, Reiki and kinesiology, make or choose every piece themselves in their Mui Wo atelier, and cleanse it before it leaves.</p></div></details>
-  <details><summary>Care</summary><div class="acc-body">${CARE[P.cat] || ""}</div></details>
+  <details><summary>The story</summary><div class="acc-body"><p>${draft(P.blurb)}</p>${P.story ? `<p>${draft(P.story)}</p>` : ""}<p>Yina and Josh, certified in crystal healing, Reiki and kinesiology, make or choose every piece themselves in their Mui Wo atelier, and cleanse it before it leaves.</p></div></details>
+  <details><summary>Care</summary><div class="acc-body">${draft(P.care || CARE[P.cat] || "")}</div></details>
   <details><summary>Delivery &amp; payment</summary><div class="acc-body">
     <p><strong>Pick up</strong> in Mui Wo: free. <strong>Hong Kong</strong>: free shipping. <strong>Overseas</strong>: we quote shipping on WhatsApp.</p>
     <p>Send your order on WhatsApp, we confirm stock, then you pay by FPS, PayMe or Alipay.</p></div></details>`;
@@ -185,8 +192,8 @@ renderGrid("grid-related", related);
 // structured data for Google
 document.head.insertAdjacentHTML("beforeend", `<script type="application/ld+json">${JSON.stringify({
   "@context": "https://schema.org", "@type": "Product", name: P.name, description: P.blurb,
-  image: P.images.slice(0, 3).map(u => img(u, 900)), brand: { "@type": "Brand", name: "Inner Bliss Designs" },
-  offers: { "@type": "AggregateOffer", priceCurrency: "HKD", lowPrice: P.price, highPrice: P.priceMax, availability: "https://schema.org/InStock" },
+  image: P.images.slice(0, 3).map(u => new URL(img(u, 900), location.href).href), brand: { "@type": "Brand", name: "Inner Bliss Designs" },
+  ...(NO_PRICE ? {} : { offers: { "@type": "AggregateOffer", priceCurrency: "HKD", lowPrice: P.price, highPrice: P.priceMax, availability: "https://schema.org/InStock" } }),
 })}<\/script>`);
 initStickyATC();
 </script>

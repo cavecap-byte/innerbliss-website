@@ -63,7 +63,7 @@ renderChrome("workshops");
 document.getElementById("workshop-cards").innerHTML = WORKSHOPS.map(w => {
   const next = EVENTS.find(e => e.workshop === w.slug);
   return `<article class="workshop-card" id="${w.slug}">
-    ${w.img ? `<img src="${img(w.img, 700)}" alt="${w.name} workshop at Inner Bliss" loading="lazy" width="700" height="438">` : `<div class="w-glyph">${w.glyph}</div>`}
+    ${w.img ? `<img src="${img(w.img, 700)}" alt="${w.name} workshop at Inner Bliss" loading="lazy" width="700" height="438"${w.imgPos ? ` style="object-position:${w.imgPos}"` : ""}>` : `<div class="w-glyph">${w.glyph}</div>`}
     <div class="w-body">
       <h3>${w.name}</h3>
       <p>${w.line}</p>

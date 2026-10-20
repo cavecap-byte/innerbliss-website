@@ -88,7 +88,8 @@ renderChrome("gifts");
 document.getElementById("gifts-img").src = img(IMG.giftsCandle, 700);
 document.querySelectorAll(".gift-h").forEach(h => h.style.cssText = "font-size:26px;margin-bottom:16px");
 
-const gifts = PRODUCTS.filter(p => p.gift).sort((a, b) => (b.badge === "festive") - (a.badge === "festive") || a.price - b.price);
+// price groups need a price: the new pieces join once Yina sends theirs
+const gifts = PRODUCTS.filter(p => p.gift && p.price != null).sort((a, b) => (b.badge === "festive") - (a.badge === "festive") || a.price - b.price);
 renderGrid("g-under", gifts.filter(p => p.price < 200).slice(0, 8));
 renderGrid("g-mid", gifts.filter(p => p.price >= 200 && p.price < 400).slice(0, 8));
 renderGrid("g-high", gifts.filter(p => p.price >= 400));
