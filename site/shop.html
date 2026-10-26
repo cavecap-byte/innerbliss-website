@@ -22,9 +22,12 @@
 <div class="wrap">
   <div id="intent-tiles"></div>
   <div class="shop-controls">
+    <label class="shop-search"><span class="sr-only">Search the shop</span>
+      <input type="search" id="q" placeholder="Search a stone or a feeling: calm, sleep, focus, protection" autocomplete="off" enterkeyhint="search"></label>
     <div class="chip-row tabs" id="row-cat"></div>
     <div class="chip-row" id="row-sub"></div>
     <div class="chip-row" id="row-style"></div>
+    <div class="chip-row" id="row-for"></div>
     <div class="chip-row intent-row" id="row-intent"></div>
   </div>
   <div class="result-count" id="result-count"></div>
@@ -41,17 +44,66 @@
 renderChrome("shop");
 
 const q = new URLSearchParams(location.search);
-const state = { cat: q.get("cat"), sub: q.get("sub"), style: q.get("style"), intent: q.get("intent"), by: q.get("by") };
+const state = { cat: q.get("cat"), sub: q.get("sub"), style: q.get("style"), for: q.get("for"), intent: q.get("intent"), by: q.get("by"), q: q.get("q") };
+const KEYS = ["q", "cat", "sub", "style", "for", "intent", "by"];
 
 function setState(patch) {
+  if (!("q" in patch)) { patch.q = null; document.getElementById("q").value = ""; }   // a chip ends the search
   Object.assign(state, patch);
   const p = new URLSearchParams();
-  ["cat", "sub", "style", "intent", "by"].forEach(k => state[k] && p.set(k, state[k]));
+  KEYS.forEach(k => state[k] && p.set(k, state[k]));
   history.replaceState(null, "", "shop.html" + (p.toString() ? "?" + p : ""));
   render();
 }
 const chip = (label, active, patch) =>
   `<button class="chip${active ? " active" : ""}" onclick='setState(${JSON.stringify(patch)})'>${label}</button>`;
+
+// Search (Yina, 17 Oct 2026: find pieces by stone or by what they're for). Every word has to match: the product's own
+// text (name, stones, story, options, category) or, through this word list, one of its intentions. No AI service needed.
+const SYN = {
+  calm: ["calm", "anxiety", "anxious", "stress", "relax", "peace", "sleep", "rest", "soothe", "worry", "insomnia", "meditation"],
+  energy: ["energy", "focus", "study", "exam", "concentration", "confidence", "motivation", "courage", "creativity", "success"],
+  protection: ["protection", "protect", "shield", "evil eye", "negative", "empath", "boundaries", "safe", "travel"],
+  abundance: ["abundance", "money", "wealth", "luck", "lucky", "prosperity", "fortune", "career", "business"],
+  love: ["love", "self-love", "heart", "relationship", "romance", "friendship", "kindness", "compassion"],
+  grounding: ["grounding", "ground", "balance", "stability", "chakra", "chakras", "steady"],
+  intuition: ["intuition", "psychic", "spiritual", "third eye", "wisdom", "clarity", "truth", "dreams"],
+  "new-beginnings": ["new beginnings", "new beginning", "fresh start", "change", "new job", "new home", "growth", "transformation"],
+};
+const MEN_WORDS = ["men", "man", "mens", "him", "husband", "boyfriend", "father", "dad"];
+const WOMEN_WORDS = ["women", "woman", "womens", "her", "wife", "girlfriend", "mother", "mum", "mom"];
+const GIFT_WORDS = ["gift", "gifts", "present", "presents"];
+const STOP = ["a", "an", "the", "and", "or", "for", "to", "my", "of", "with", "in", "on", "i", "me", "some", "something", "who", "is"];
+const norm = (t) => (t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, "");
+function haystack(p) {
+  const cat = CATEGORIES[p.cat] || {};
+  return norm([p.subtitle, p.blurb, p.forWho, p.goodFor, p.story, cat.name, cat.subs && cat.subs[p.sub], BRACELET_STYLES[p.style],
+    ...p.options.flatMap(o => o.values)].join(" "));
+}
+// How well one word fits a product: 3 = in its name, 2 = in its stones or texts, 1 = only through an intention, 0 = no match
+function score(p, w) {
+  if (MEN_WORDS.includes(w)) return p.men ? 2 : 0;
+  if (WOMEN_WORDS.includes(w)) return p.men ? 0 : 1;
+  if (GIFT_WORDS.includes(w)) return p.gift ? 1 : 0;
+  const stem = w.length > 4 ? w.replace(/(es|s)$/, "") : w;   // "stones" finds "stone", "earrings" finds "earring"
+  if (norm(p.name).includes(stem)) return 3;
+  if (haystack(p).includes(stem)) return 2;
+  return p.intentions.some(k => norm(INTENTIONS[k].name).includes(stem) ||
+    SYN[k].some(s => s === w || s.split(" ").includes(w) || (w.length > 3 && s.startsWith(w)))) ? 1 : 0;
+}
+// every word has to fit; the best fits come first (Deep Sleep Set before the other calm pieces for "sleep")
+function search(list, words) {
+  return list.map((p, i) => ({ p, i, s: words.map(w => score(p, w)) }))
+    .filter(x => x.s.every(Boolean))
+    .sort((a, b) => b.s.reduce((t, v) => t + v, 0) - a.s.reduce((t, v) => t + v, 0) || a.i - b.i)
+    .map(x => x.p);
+}
+const searchInput = document.getElementById("q");
+searchInput.value = state.q || "";
+searchInput.addEventListener("input", () => {
+  const v = searchInput.value.trim();
+  setState({ q: v || null, cat: null, sub: null, style: null, for: null, intent: null, by: null });
+});
 
 function render() {
   const cat = CATEGORIES[state.cat];
@@ -59,7 +111,8 @@ function render() {
 
   // headline + breadcrumbs
   let title = "Shop", desc = "Handmade in Mui Wo. Genuine stones, each chosen with an intention.";
-  if (intent) { title = intent.glyph + " " + intent.name; desc = intent.tag + ". Everything we make for this intention, across jewelry, stones and rituals."; }
+  if (state.q) { title = "Search"; desc = "Stones, pieces and what they're for, across the whole shop."; }
+  else if (intent) { title = intent.glyph + " " + intent.name; desc = intent.tag + ". Everything we make for this intention, across jewelry, stones and rituals."; }
   else if (cat) {
     title = state.sub && cat.subs ? cat.subs[state.sub] : cat.name;
     const item = SHOP_MENU.flatMap(g => g.items).find(i => i.label === title);   // sub-pages reuse their menu one-liner
@@ -85,23 +138,35 @@ function render() {
   document.getElementById("row-sub").innerHTML = cat && cat.subs
     ? chip("All " + cat.name.toLowerCase(), !state.sub, { sub: null, style: null }) +
       Object.entries(cat.subs).map(([k, n]) => chip(n, state.sub === k, { sub: k, style: null })).join("") : "";
-  // bracelet styles: Zodiac / Designer / DIY
-  document.getElementById("row-style").innerHTML = state.cat === "jewellery" && state.sub === "bracelets"
+  // bracelet styles: Zodiac / Intention / Designer / DIY, and Men / Women (Yina's file-name rule: "man" = for men)
+  const bracelets = state.cat === "jewellery" && state.sub === "bracelets";
+  document.getElementById("row-style").innerHTML = bracelets
     ? chip("All bracelets", !state.style, { style: null }) +
       Object.entries(BRACELET_STYLES).map(([k, n]) => chip(n, state.style === k, { style: k })).join("") : "";
+  document.getElementById("row-for").innerHTML = bracelets
+    ? `<span class="row-label">For</span>` + chip("Everyone", !state.for, { for: null }) +
+      Object.entries(GENDERS).map(([k, n]) => chip(n, state.for === k, { for: k })).join("") : "";
   // intention filter works across every category
   document.getElementById("row-intent").innerHTML = `<span class="row-label">✦ Shop by intention</span>` +
     chip("Any", !state.intent, { intent: null }) +
     Object.entries(INTENTIONS).map(([k, i]) => chip(i.glyph + " " + i.name, state.intent === k, { intent: k, by: null })).join("");
 
   let list = PRODUCTS;
+  const words = norm(state.q).split(/[^a-z0-9-]+/).filter(w => w && !STOP.includes(w));
+  if (words.length) list = search(list, words);
   if (state.cat) list = list.filter(p => p.cat === state.cat);
   if (state.sub) list = list.filter(p => p.sub === state.sub);
   if (state.style) list = list.filter(p => p.style === state.style);
+  if (state.for) list = list.filter(p => (state.for === "men") === !!p.men);
   if (intent) list = list.filter(p => p.intentions.includes(state.intent));
 
-  document.getElementById("result-count").textContent = list.length ? list.length + " handmade piece" + (list.length === 1 ? "" : "s") : "";
-  document.getElementById("grid-shop").innerHTML = list.length ? list.map(productCard).join("") : `
+  const n = list.length + " handmade piece" + (list.length === 1 ? "" : "s");
+  document.getElementById("result-count").textContent = list.length ? (state.q ? `${n} for “${state.q}”` : n) : "";
+  document.getElementById("grid-shop").innerHTML = list.length ? list.map(productCard).join("") : state.q ? `
+    <div class="empty-state">
+      Nothing found for “${state.q.replace(/[<>&"]/g, "")}”. Try a stone like amethyst, or a feeling like calm, sleep or protection.
+      <br><a class="btn btn-ghost btn-sm" href="${wa("Hi Inner Bliss! I'm looking for: " + state.q)}" target="_blank" rel="noopener">Ask on WhatsApp</a>
+    </div>` : `
     <div class="empty-state">
       ${["tea", "cleansing"].includes(state.cat) && !intent
         ? `${tbc("Yina to add these products: photos, names and prices.")}<br>They're in the shop already; until they're online, just ask us.`

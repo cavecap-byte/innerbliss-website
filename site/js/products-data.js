@@ -2,7 +2,9 @@
 // Prices, options, stock and photos are real. Names are shortened; "forWho" lines come from Yina's own product
 // descriptions where they exist. Grouping follows Yina's menu map (Sept 2026). Regenerate: tools/gen_products.py.
 // From id 38: listings built from Yina's photos (16 Oct 2026), self-hosted under images/p/. "draft": my texts, shown
-// in yellow; "price": null means no price yet ("Price to come", the button asks on WhatsApp).
+// in yellow; "price": null means no price yet ("Price to come", the button asks on WhatsApp). "quote": a price range, and
+// the button asks for a quote on WhatsApp. "men": the Men filter. "aiPhotos": photos made with AI, noted on the product page.
+// RETIRED: ids of merged or removed listings and the listing that replaced them (ids never move or get reused).
 const PRODUCTS = [
  {
   "id": 1,
@@ -734,7 +736,7 @@ const PRODUCTS = [
   "subtitle": "Choose your intention & band colour",
   "cat": "jewellery",
   "sub": "bracelets",
-  "style": "diy",
+  "style": "intention",
   "price": 250.0,
   "priceMax": 300.0,
   "images": [
@@ -4016,12 +4018,12 @@ const PRODUCTS = [
  {
   "handle": "gua-sha-facial-lifting-massage-tool",
   "name": "Crystal Gua Sha",
-  "subtitle": "Amethyst, Clear Quartz or Rose Quartz",
+  "subtitle": "Seven crystals to choose from",
   "cat": "guasha",
   "sub": null,
   "style": null,
-  "price": 150.0,
-  "priceMax": 150.0,
+  "price": 90.0,
+  "priceMax": 90.0,
   "images": [
    "images/p/gua-sha-1",
    "images/p/gua-sha-2",
@@ -4039,32 +4041,64 @@ const PRODUCTS = [
    {
     "name": "Stone",
     "values": [
+     "Rose Quartz",
+     "Carnelian",
      "Amethyst",
      "Clear Quartz",
-     "Rose Quartz"
+     "Tiger's Eye",
+     "Red Jasper",
+     "Onyx"
     ]
    }
   ],
   "variants": [
    {
     "o": [
+     "Rose Quartz"
+    ],
+    "p": 90.0,
+    "a": true
+   },
+   {
+    "o": [
+     "Carnelian"
+    ],
+    "p": 90.0,
+    "a": true
+   },
+   {
+    "o": [
      "Amethyst"
     ],
-    "p": 150.0,
+    "p": 90.0,
     "a": true
    },
    {
     "o": [
      "Clear Quartz"
     ],
-    "p": 150.0,
+    "p": 90.0,
     "a": true
    },
    {
     "o": [
-     "Rose Quartz"
+     "Tiger's Eye"
     ],
-    "p": 150.0,
+    "p": 90.0,
+    "a": true
+   },
+   {
+    "o": [
+     "Red Jasper"
+    ],
+    "p": 90.0,
+    "a": true
+   },
+   {
+    "o": [
+     "Onyx"
+    ],
+    "p": 90.0,
     "a": true
    }
   ],
@@ -4080,8 +4114,8 @@ const PRODUCTS = [
   "cat": "jewellery",
   "sub": "bracelets",
   "style": "designer",
-  "price": null,
-  "priceMax": null,
+  "price": 420.0,
+  "priceMax": 420.0,
   "images": [
    "images/p/amber-bracelet-1",
    "images/p/amber-bracelet-2",
@@ -4120,7 +4154,7 @@ const PRODUCTS = [
      "14cm",
      "6mm"
     ],
-    "p": null,
+    "p": 420.0,
     "a": true
    },
    {
@@ -4128,7 +4162,7 @@ const PRODUCTS = [
      "14cm",
      "8mm"
     ],
-    "p": null,
+    "p": 420.0,
     "a": true
    },
    {
@@ -4136,7 +4170,7 @@ const PRODUCTS = [
      "15cm",
      "6mm"
     ],
-    "p": null,
+    "p": 420.0,
     "a": true
    },
    {
@@ -4144,7 +4178,7 @@ const PRODUCTS = [
      "15cm",
      "8mm"
     ],
-    "p": null,
+    "p": 420.0,
     "a": true
    },
    {
@@ -4152,7 +4186,7 @@ const PRODUCTS = [
      "16cm",
      "6mm"
     ],
-    "p": null,
+    "p": 420.0,
     "a": true
    },
    {
@@ -4160,7 +4194,7 @@ const PRODUCTS = [
      "16cm",
      "8mm"
     ],
-    "p": null,
+    "p": 420.0,
     "a": true
    },
    {
@@ -4168,7 +4202,7 @@ const PRODUCTS = [
      "17cm",
      "6mm"
     ],
-    "p": null,
+    "p": 420.0,
     "a": true
    },
    {
@@ -4176,7 +4210,7 @@ const PRODUCTS = [
      "17cm",
      "8mm"
     ],
-    "p": null,
+    "p": 420.0,
     "a": true
    },
    {
@@ -4184,7 +4218,7 @@ const PRODUCTS = [
      "18cm",
      "6mm"
     ],
-    "p": null,
+    "p": 420.0,
     "a": true
    },
    {
@@ -4192,7 +4226,7 @@ const PRODUCTS = [
      "18cm",
      "8mm"
     ],
-    "p": null,
+    "p": 420.0,
     "a": true
    }
   ],
@@ -4209,8 +4243,8 @@ const PRODUCTS = [
   "cat": "jewellery",
   "sub": "bracelets",
   "style": "designer",
-  "price": null,
-  "priceMax": null,
+  "price": 280.0,
+  "priceMax": 280.0,
   "images": [
    "images/p/clear-quartz-bracelet-1",
    "images/p/clear-quartz-bracelet-2",
@@ -4249,7 +4283,7 @@ const PRODUCTS = [
      "14cm",
      "6mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -4257,7 +4291,7 @@ const PRODUCTS = [
      "14cm",
      "8mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -4265,7 +4299,7 @@ const PRODUCTS = [
      "15cm",
      "6mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -4273,7 +4307,7 @@ const PRODUCTS = [
      "15cm",
      "8mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -4281,7 +4315,7 @@ const PRODUCTS = [
      "16cm",
      "6mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -4289,7 +4323,7 @@ const PRODUCTS = [
      "16cm",
      "8mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -4297,7 +4331,7 @@ const PRODUCTS = [
      "17cm",
      "6mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -4305,7 +4339,7 @@ const PRODUCTS = [
      "17cm",
      "8mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -4313,7 +4347,7 @@ const PRODUCTS = [
      "18cm",
      "6mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -4321,7 +4355,7 @@ const PRODUCTS = [
      "18cm",
      "8mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    }
   ],
@@ -4337,8 +4371,8 @@ const PRODUCTS = [
   "cat": "jewellery",
   "sub": "bracelets",
   "style": "designer",
-  "price": null,
-  "priceMax": null,
+  "price": 380.0,
+  "priceMax": 380.0,
   "images": [
    "images/p/dark-jade-bracelet-1",
    "images/p/dark-jade-bracelet-2"
@@ -4376,7 +4410,7 @@ const PRODUCTS = [
      "14cm",
      "6mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4384,7 +4418,7 @@ const PRODUCTS = [
      "14cm",
      "8mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4392,7 +4426,7 @@ const PRODUCTS = [
      "15cm",
      "6mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4400,7 +4434,7 @@ const PRODUCTS = [
      "15cm",
      "8mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4408,7 +4442,7 @@ const PRODUCTS = [
      "16cm",
      "6mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4416,7 +4450,7 @@ const PRODUCTS = [
      "16cm",
      "8mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4424,7 +4458,7 @@ const PRODUCTS = [
      "17cm",
      "6mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4432,7 +4466,7 @@ const PRODUCTS = [
      "17cm",
      "8mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4440,7 +4474,7 @@ const PRODUCTS = [
      "18cm",
      "6mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4448,7 +4482,7 @@ const PRODUCTS = [
      "18cm",
      "8mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    }
   ],
@@ -4464,8 +4498,8 @@ const PRODUCTS = [
   "cat": "jewellery",
   "sub": "bracelets",
   "style": "designer",
-  "price": null,
-  "priceMax": null,
+  "price": 320.0,
+  "priceMax": 320.0,
   "images": [
    "images/p/fluorite-bracelet-1",
    "images/p/fluorite-bracelet-2",
@@ -4504,7 +4538,7 @@ const PRODUCTS = [
      "14cm",
      "6mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -4512,7 +4546,7 @@ const PRODUCTS = [
      "14cm",
      "8mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -4520,7 +4554,7 @@ const PRODUCTS = [
      "15cm",
      "6mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -4528,7 +4562,7 @@ const PRODUCTS = [
      "15cm",
      "8mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -4536,7 +4570,7 @@ const PRODUCTS = [
      "16cm",
      "6mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -4544,7 +4578,7 @@ const PRODUCTS = [
      "16cm",
      "8mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -4552,7 +4586,7 @@ const PRODUCTS = [
      "17cm",
      "6mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -4560,7 +4594,7 @@ const PRODUCTS = [
      "17cm",
      "8mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -4568,7 +4602,7 @@ const PRODUCTS = [
      "18cm",
      "6mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -4576,7 +4610,7 @@ const PRODUCTS = [
      "18cm",
      "8mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    }
   ],
@@ -4593,8 +4627,8 @@ const PRODUCTS = [
   "cat": "jewellery",
   "sub": "bracelets",
   "style": "designer",
-  "price": null,
-  "priceMax": null,
+  "price": 380.0,
+  "priceMax": 380.0,
   "images": [
    "images/p/jade-bracelet-1",
    "images/p/jade-bracelet-2"
@@ -4632,7 +4666,7 @@ const PRODUCTS = [
      "14cm",
      "6mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4640,7 +4674,7 @@ const PRODUCTS = [
      "14cm",
      "8mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4648,7 +4682,7 @@ const PRODUCTS = [
      "15cm",
      "6mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4656,7 +4690,7 @@ const PRODUCTS = [
      "15cm",
      "8mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4664,7 +4698,7 @@ const PRODUCTS = [
      "16cm",
      "6mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4672,7 +4706,7 @@ const PRODUCTS = [
      "16cm",
      "8mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4680,7 +4714,7 @@ const PRODUCTS = [
      "17cm",
      "6mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4688,7 +4722,7 @@ const PRODUCTS = [
      "17cm",
      "8mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4696,7 +4730,7 @@ const PRODUCTS = [
      "18cm",
      "6mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4704,7 +4738,7 @@ const PRODUCTS = [
      "18cm",
      "8mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    }
   ],
@@ -4720,8 +4754,8 @@ const PRODUCTS = [
   "cat": "jewellery",
   "sub": "bracelets",
   "style": "designer",
-  "price": null,
-  "priceMax": null,
+  "price": 380.0,
+  "priceMax": 380.0,
   "images": [
    "images/p/jade-lapis-bracelet-1",
    "images/p/jade-lapis-bracelet-2"
@@ -4759,7 +4793,7 @@ const PRODUCTS = [
      "14cm",
      "6mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4767,7 +4801,7 @@ const PRODUCTS = [
      "14cm",
      "8mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4775,7 +4809,7 @@ const PRODUCTS = [
      "15cm",
      "6mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4783,7 +4817,7 @@ const PRODUCTS = [
      "15cm",
      "8mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4791,7 +4825,7 @@ const PRODUCTS = [
      "16cm",
      "6mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4799,7 +4833,7 @@ const PRODUCTS = [
      "16cm",
      "8mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4807,7 +4841,7 @@ const PRODUCTS = [
      "17cm",
      "6mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4815,7 +4849,7 @@ const PRODUCTS = [
      "17cm",
      "8mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4823,7 +4857,7 @@ const PRODUCTS = [
      "18cm",
      "6mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4831,7 +4865,7 @@ const PRODUCTS = [
      "18cm",
      "8mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    }
   ],
@@ -4847,8 +4881,8 @@ const PRODUCTS = [
   "cat": "jewellery",
   "sub": "bracelets",
   "style": "designer",
-  "price": null,
-  "priceMax": null,
+  "price": 380.0,
+  "priceMax": 380.0,
   "images": [
    "images/p/kyanite-bracelet-1"
   ],
@@ -4885,7 +4919,7 @@ const PRODUCTS = [
      "14cm",
      "6mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4893,7 +4927,7 @@ const PRODUCTS = [
      "14cm",
      "8mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4901,7 +4935,7 @@ const PRODUCTS = [
      "15cm",
      "6mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4909,7 +4943,7 @@ const PRODUCTS = [
      "15cm",
      "8mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4917,7 +4951,7 @@ const PRODUCTS = [
      "16cm",
      "6mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4925,7 +4959,7 @@ const PRODUCTS = [
      "16cm",
      "8mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4933,7 +4967,7 @@ const PRODUCTS = [
      "17cm",
      "6mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4941,7 +4975,7 @@ const PRODUCTS = [
      "17cm",
      "8mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4949,7 +4983,7 @@ const PRODUCTS = [
      "18cm",
      "6mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
@@ -4957,7 +4991,7 @@ const PRODUCTS = [
      "18cm",
      "8mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    }
   ],
@@ -4973,8 +5007,8 @@ const PRODUCTS = [
   "cat": "jewellery",
   "sub": "bracelets",
   "style": "designer",
-  "price": null,
-  "priceMax": null,
+  "price": 320.0,
+  "priceMax": 320.0,
   "images": [
    "images/p/labradorite-bracelet-1",
    "images/p/labradorite-bracelet-2",
@@ -5013,7 +5047,7 @@ const PRODUCTS = [
      "14cm",
      "6mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -5021,7 +5055,7 @@ const PRODUCTS = [
      "14cm",
      "8mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -5029,7 +5063,7 @@ const PRODUCTS = [
      "15cm",
      "6mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -5037,7 +5071,7 @@ const PRODUCTS = [
      "15cm",
      "8mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -5045,7 +5079,7 @@ const PRODUCTS = [
      "16cm",
      "6mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -5053,7 +5087,7 @@ const PRODUCTS = [
      "16cm",
      "8mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -5061,7 +5095,7 @@ const PRODUCTS = [
      "17cm",
      "6mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -5069,7 +5103,7 @@ const PRODUCTS = [
      "17cm",
      "8mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -5077,7 +5111,7 @@ const PRODUCTS = [
      "18cm",
      "6mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -5085,7 +5119,7 @@ const PRODUCTS = [
      "18cm",
      "8mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    }
   ],
@@ -5101,8 +5135,8 @@ const PRODUCTS = [
   "cat": "jewellery",
   "sub": "bracelets",
   "style": "designer",
-  "price": null,
-  "priceMax": null,
+  "price": 320.0,
+  "priceMax": 320.0,
   "images": [
    "images/p/lapis-bracelet-1",
    "images/p/lapis-bracelet-2",
@@ -5140,7 +5174,7 @@ const PRODUCTS = [
      "14cm",
      "6mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -5148,7 +5182,7 @@ const PRODUCTS = [
      "14cm",
      "8mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -5156,7 +5190,7 @@ const PRODUCTS = [
      "15cm",
      "6mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -5164,7 +5198,7 @@ const PRODUCTS = [
      "15cm",
      "8mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -5172,7 +5206,7 @@ const PRODUCTS = [
      "16cm",
      "6mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -5180,7 +5214,7 @@ const PRODUCTS = [
      "16cm",
      "8mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -5188,7 +5222,7 @@ const PRODUCTS = [
      "17cm",
      "6mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -5196,7 +5230,7 @@ const PRODUCTS = [
      "17cm",
      "8mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -5204,7 +5238,7 @@ const PRODUCTS = [
      "18cm",
      "6mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -5212,7 +5246,7 @@ const PRODUCTS = [
      "18cm",
      "8mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    }
   ],
@@ -5229,8 +5263,8 @@ const PRODUCTS = [
   "cat": "jewellery",
   "sub": "bracelets",
   "style": "designer",
-  "price": null,
-  "priceMax": null,
+  "price": 350.0,
+  "priceMax": 350.0,
   "images": [
    "images/p/malachite-bracelet-1",
    "images/p/malachite-bracelet-2",
@@ -5270,7 +5304,7 @@ const PRODUCTS = [
      "14cm",
      "6mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    },
    {
@@ -5278,7 +5312,7 @@ const PRODUCTS = [
      "14cm",
      "8mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    },
    {
@@ -5286,7 +5320,7 @@ const PRODUCTS = [
      "15cm",
      "6mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    },
    {
@@ -5294,7 +5328,7 @@ const PRODUCTS = [
      "15cm",
      "8mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    },
    {
@@ -5302,7 +5336,7 @@ const PRODUCTS = [
      "16cm",
      "6mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    },
    {
@@ -5310,7 +5344,7 @@ const PRODUCTS = [
      "16cm",
      "8mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    },
    {
@@ -5318,7 +5352,7 @@ const PRODUCTS = [
      "17cm",
      "6mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    },
    {
@@ -5326,7 +5360,7 @@ const PRODUCTS = [
      "17cm",
      "8mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    },
    {
@@ -5334,7 +5368,7 @@ const PRODUCTS = [
      "18cm",
      "6mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    },
    {
@@ -5342,7 +5376,7 @@ const PRODUCTS = [
      "18cm",
      "8mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    }
   ],
@@ -5359,8 +5393,8 @@ const PRODUCTS = [
   "cat": "jewellery",
   "sub": "bracelets",
   "style": "designer",
-  "price": null,
-  "priceMax": null,
+  "price": 350.0,
+  "priceMax": 350.0,
   "images": [
    "images/p/malachite-pyrite-bracelet-1",
    "images/p/malachite-pyrite-bracelet-2",
@@ -5399,7 +5433,7 @@ const PRODUCTS = [
      "14cm",
      "6mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    },
    {
@@ -5407,7 +5441,7 @@ const PRODUCTS = [
      "14cm",
      "8mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    },
    {
@@ -5415,7 +5449,7 @@ const PRODUCTS = [
      "15cm",
      "6mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    },
    {
@@ -5423,7 +5457,7 @@ const PRODUCTS = [
      "15cm",
      "8mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    },
    {
@@ -5431,7 +5465,7 @@ const PRODUCTS = [
      "16cm",
      "6mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    },
    {
@@ -5439,7 +5473,7 @@ const PRODUCTS = [
      "16cm",
      "8mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    },
    {
@@ -5447,7 +5481,7 @@ const PRODUCTS = [
      "17cm",
      "6mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    },
    {
@@ -5455,7 +5489,7 @@ const PRODUCTS = [
      "17cm",
      "8mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    },
    {
@@ -5463,7 +5497,7 @@ const PRODUCTS = [
      "18cm",
      "6mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    },
    {
@@ -5471,7 +5505,7 @@ const PRODUCTS = [
      "18cm",
      "8mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    }
   ],
@@ -5488,8 +5522,8 @@ const PRODUCTS = [
   "cat": "jewellery",
   "sub": "bracelets",
   "style": "designer",
-  "price": null,
-  "priceMax": null,
+  "price": 420.0,
+  "priceMax": 420.0,
   "images": [
    "images/p/rabbit-hair-quartz-bracelet-1",
    "images/p/rabbit-hair-quartz-bracelet-2"
@@ -5527,7 +5561,7 @@ const PRODUCTS = [
      "14cm",
      "6mm"
     ],
-    "p": null,
+    "p": 420.0,
     "a": true
    },
    {
@@ -5535,7 +5569,7 @@ const PRODUCTS = [
      "14cm",
      "8mm"
     ],
-    "p": null,
+    "p": 420.0,
     "a": true
    },
    {
@@ -5543,7 +5577,7 @@ const PRODUCTS = [
      "15cm",
      "6mm"
     ],
-    "p": null,
+    "p": 420.0,
     "a": true
    },
    {
@@ -5551,7 +5585,7 @@ const PRODUCTS = [
      "15cm",
      "8mm"
     ],
-    "p": null,
+    "p": 420.0,
     "a": true
    },
    {
@@ -5559,7 +5593,7 @@ const PRODUCTS = [
      "16cm",
      "6mm"
     ],
-    "p": null,
+    "p": 420.0,
     "a": true
    },
    {
@@ -5567,7 +5601,7 @@ const PRODUCTS = [
      "16cm",
      "8mm"
     ],
-    "p": null,
+    "p": 420.0,
     "a": true
    },
    {
@@ -5575,7 +5609,7 @@ const PRODUCTS = [
      "17cm",
      "6mm"
     ],
-    "p": null,
+    "p": 420.0,
     "a": true
    },
    {
@@ -5583,7 +5617,7 @@ const PRODUCTS = [
      "17cm",
      "8mm"
     ],
-    "p": null,
+    "p": 420.0,
     "a": true
    },
    {
@@ -5591,7 +5625,7 @@ const PRODUCTS = [
      "18cm",
      "6mm"
     ],
-    "p": null,
+    "p": 420.0,
     "a": true
    },
    {
@@ -5599,7 +5633,7 @@ const PRODUCTS = [
      "18cm",
      "8mm"
     ],
-    "p": null,
+    "p": 420.0,
     "a": true
    }
   ],
@@ -5615,8 +5649,8 @@ const PRODUCTS = [
   "cat": "jewellery",
   "sub": "bracelets",
   "style": "designer",
-  "price": null,
-  "priceMax": null,
+  "price": 280.0,
+  "priceMax": 280.0,
   "images": [
    "images/p/red-jasper-amethyst-bracelet-1"
   ],
@@ -5653,7 +5687,7 @@ const PRODUCTS = [
      "14cm",
      "6mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -5661,7 +5695,7 @@ const PRODUCTS = [
      "14cm",
      "8mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -5669,7 +5703,7 @@ const PRODUCTS = [
      "15cm",
      "6mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -5677,7 +5711,7 @@ const PRODUCTS = [
      "15cm",
      "8mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -5685,7 +5719,7 @@ const PRODUCTS = [
      "16cm",
      "6mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -5693,7 +5727,7 @@ const PRODUCTS = [
      "16cm",
      "8mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -5701,7 +5735,7 @@ const PRODUCTS = [
      "17cm",
      "6mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -5709,7 +5743,7 @@ const PRODUCTS = [
      "17cm",
      "8mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -5717,7 +5751,7 @@ const PRODUCTS = [
      "18cm",
      "6mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -5725,7 +5759,7 @@ const PRODUCTS = [
      "18cm",
      "8mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    }
   ],
@@ -5741,8 +5775,8 @@ const PRODUCTS = [
   "cat": "jewellery",
   "sub": "bracelets",
   "style": "designer",
-  "price": null,
-  "priceMax": null,
+  "price": 280.0,
+  "priceMax": 280.0,
   "images": [
    "images/p/rose-quartz-bracelet-1"
   ],
@@ -5778,7 +5812,7 @@ const PRODUCTS = [
      "14cm",
      "6mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -5786,7 +5820,7 @@ const PRODUCTS = [
      "14cm",
      "8mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -5794,7 +5828,7 @@ const PRODUCTS = [
      "15cm",
      "6mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -5802,7 +5836,7 @@ const PRODUCTS = [
      "15cm",
      "8mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -5810,7 +5844,7 @@ const PRODUCTS = [
      "16cm",
      "6mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -5818,7 +5852,7 @@ const PRODUCTS = [
      "16cm",
      "8mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -5826,7 +5860,7 @@ const PRODUCTS = [
      "17cm",
      "6mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -5834,7 +5868,7 @@ const PRODUCTS = [
      "17cm",
      "8mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -5842,7 +5876,7 @@ const PRODUCTS = [
      "18cm",
      "6mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -5850,7 +5884,7 @@ const PRODUCTS = [
      "18cm",
      "8mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    }
   ],
@@ -5860,28 +5894,38 @@ const PRODUCTS = [
   "id": 57
  },
  {
-  "handle": "rainbow-rutilated-bracelet",
-  "name": "Rainbow Rutilated Quartz Bracelet",
-  "subtitle": "Rutilated Quartz in gold, red and smoky tones · mother of pearl",
+  "handle": "rutilated-quartz-bracelet",
+  "name": "Rutilated Quartz Bracelet",
+  "subtitle": "Rutilated Quartz · rainbow with mother of pearl, or clear with a gold-tone hamsa",
   "cat": "jewellery",
   "sub": "bracelets",
   "style": "designer",
-  "price": null,
-  "priceMax": null,
+  "price": 450.0,
+  "priceMax": 450.0,
   "images": [
-   "images/p/rainbow-rutilated-bracelet-1",
-   "images/p/rainbow-rutilated-bracelet-2"
+   "images/p/rutilated-quartz-bracelet-1",
+   "images/p/rutilated-quartz-bracelet-2",
+   "images/p/rutilated-quartz-bracelet-3",
+   "images/p/rutilated-quartz-bracelet-4"
   ],
   "intentions": [
    "energy",
-   "abundance"
+   "abundance",
+   "protection"
   ],
   "badge": null,
   "gift": true,
-  "blurb": "Every bead holds different threads of colour, set off with mother of pearl and a gold-tone filigree bead.",
+  "blurb": "Light-filled rutilated quartz in two designs: rainbow tones with mother of pearl, or clear quartz with a sparkling hamsa hand.",
   "forWho": "For anyone who loves a statement piece with meaning, and for bold new plans.",
   "options": [
    {
+    "name": "Design",
+    "values": [
+     "Rainbow",
+     "Hamsa"
+    ]
+   },
+   {
     "name": "Wrist Size",
     "values": [
      "14cm",
@@ -5902,216 +5946,193 @@ const PRODUCTS = [
   "variants": [
    {
     "o": [
+     "Rainbow",
      "14cm",
      "6mm"
     ],
-    "p": null,
+    "p": 450.0,
     "a": true
    },
    {
     "o": [
+     "Rainbow",
      "14cm",
      "8mm"
     ],
-    "p": null,
+    "p": 450.0,
     "a": true
    },
    {
     "o": [
+     "Rainbow",
      "15cm",
      "6mm"
     ],
-    "p": null,
+    "p": 450.0,
     "a": true
    },
    {
     "o": [
+     "Rainbow",
      "15cm",
      "8mm"
     ],
-    "p": null,
+    "p": 450.0,
     "a": true
    },
    {
     "o": [
+     "Rainbow",
      "16cm",
      "6mm"
     ],
-    "p": null,
+    "p": 450.0,
     "a": true
    },
    {
     "o": [
+     "Rainbow",
      "16cm",
      "8mm"
     ],
-    "p": null,
+    "p": 450.0,
     "a": true
    },
    {
     "o": [
+     "Rainbow",
      "17cm",
      "6mm"
     ],
-    "p": null,
+    "p": 450.0,
     "a": true
    },
    {
     "o": [
+     "Rainbow",
      "17cm",
      "8mm"
     ],
-    "p": null,
+    "p": 450.0,
     "a": true
    },
    {
     "o": [
+     "Rainbow",
      "18cm",
      "6mm"
     ],
-    "p": null,
+    "p": 450.0,
     "a": true
    },
    {
     "o": [
+     "Rainbow",
      "18cm",
      "8mm"
     ],
-    "p": null,
+    "p": 450.0,
+    "a": true
+   },
+   {
+    "o": [
+     "Hamsa",
+     "14cm",
+     "6mm"
+    ],
+    "p": 450.0,
+    "a": true
+   },
+   {
+    "o": [
+     "Hamsa",
+     "14cm",
+     "8mm"
+    ],
+    "p": 450.0,
+    "a": true
+   },
+   {
+    "o": [
+     "Hamsa",
+     "15cm",
+     "6mm"
+    ],
+    "p": 450.0,
+    "a": true
+   },
+   {
+    "o": [
+     "Hamsa",
+     "15cm",
+     "8mm"
+    ],
+    "p": 450.0,
+    "a": true
+   },
+   {
+    "o": [
+     "Hamsa",
+     "16cm",
+     "6mm"
+    ],
+    "p": 450.0,
+    "a": true
+   },
+   {
+    "o": [
+     "Hamsa",
+     "16cm",
+     "8mm"
+    ],
+    "p": 450.0,
+    "a": true
+   },
+   {
+    "o": [
+     "Hamsa",
+     "17cm",
+     "6mm"
+    ],
+    "p": 450.0,
+    "a": true
+   },
+   {
+    "o": [
+     "Hamsa",
+     "17cm",
+     "8mm"
+    ],
+    "p": 450.0,
+    "a": true
+   },
+   {
+    "o": [
+     "Hamsa",
+     "18cm",
+     "6mm"
+    ],
+    "p": 450.0,
+    "a": true
+   },
+   {
+    "o": [
+     "Hamsa",
+     "18cm",
+     "8mm"
+    ],
+    "p": 450.0,
     "a": true
    }
   ],
-  "goodFor": "Energy, intention and abundance",
-  "story": "Rutilated quartz is known as the divinity stone: clear quartz with fine needles of rutile inside, said to amplify energy and help intentions take shape.",
+  "goodFor": "Energy, abundance and protection",
+  "story": "Rutilated quartz is known as the divinity stone: clear quartz with fine needles of rutile inside, said to amplify energy and help intentions take shape. The hamsa hand with its evil eye is a sign of protection in many cultures.",
   "draft": true,
+  "optionImages": {
+   "Rainbow": 0,
+   "Hamsa": 2
+  },
   "id": 58
- },
- {
-  "handle": "rutilated-hamsa-bracelet",
-  "name": "Rutilated Quartz Hamsa Bracelet",
-  "subtitle": "Rutilated Quartz · gold-tone hamsa with evil eye",
-  "cat": "jewellery",
-  "sub": "bracelets",
-  "style": "designer",
-  "price": null,
-  "priceMax": null,
-  "images": [
-   "images/p/rutilated-hamsa-bracelet-1",
-   "images/p/rutilated-hamsa-bracelet-2"
-  ],
-  "intentions": [
-   "protection",
-   "abundance"
-  ],
-  "badge": null,
-  "gift": true,
-  "blurb": "Light-filled rutilated quartz with a sparkling hamsa hand to watch over you.",
-  "forWho": "For anyone wanting a protective piece that still feels light and elegant.",
-  "options": [
-   {
-    "name": "Wrist Size",
-    "values": [
-     "14cm",
-     "15cm",
-     "16cm",
-     "17cm",
-     "18cm"
-    ]
-   },
-   {
-    "name": "Bead Size",
-    "values": [
-     "6mm",
-     "8mm"
-    ]
-   }
-  ],
-  "variants": [
-   {
-    "o": [
-     "14cm",
-     "6mm"
-    ],
-    "p": null,
-    "a": true
-   },
-   {
-    "o": [
-     "14cm",
-     "8mm"
-    ],
-    "p": null,
-    "a": true
-   },
-   {
-    "o": [
-     "15cm",
-     "6mm"
-    ],
-    "p": null,
-    "a": true
-   },
-   {
-    "o": [
-     "15cm",
-     "8mm"
-    ],
-    "p": null,
-    "a": true
-   },
-   {
-    "o": [
-     "16cm",
-     "6mm"
-    ],
-    "p": null,
-    "a": true
-   },
-   {
-    "o": [
-     "16cm",
-     "8mm"
-    ],
-    "p": null,
-    "a": true
-   },
-   {
-    "o": [
-     "17cm",
-     "6mm"
-    ],
-    "p": null,
-    "a": true
-   },
-   {
-    "o": [
-     "17cm",
-     "8mm"
-    ],
-    "p": null,
-    "a": true
-   },
-   {
-    "o": [
-     "18cm",
-     "6mm"
-    ],
-    "p": null,
-    "a": true
-   },
-   {
-    "o": [
-     "18cm",
-     "8mm"
-    ],
-    "p": null,
-    "a": true
-   }
-  ],
-  "goodFor": "Protection, luck and positive energy",
-  "story": "The hamsa hand with its evil eye is a sign of protection in many cultures. Here it rests on rutilated quartz, said to amplify positive energy.",
-  "draft": true,
-  "id": 59
  },
  {
   "handle": "sandalwood-bracelet",
@@ -6120,8 +6141,8 @@ const PRODUCTS = [
   "cat": "jewellery",
   "sub": "bracelets",
   "style": "designer",
-  "price": null,
-  "priceMax": null,
+  "price": 280.0,
+  "priceMax": 280.0,
   "images": [
    "images/p/sandalwood-bracelet-1",
    "images/p/sandalwood-bracelet-2",
@@ -6160,7 +6181,7 @@ const PRODUCTS = [
      "14cm",
      "6mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -6168,7 +6189,7 @@ const PRODUCTS = [
      "14cm",
      "8mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -6176,7 +6197,7 @@ const PRODUCTS = [
      "15cm",
      "6mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -6184,7 +6205,7 @@ const PRODUCTS = [
      "15cm",
      "8mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -6192,7 +6213,7 @@ const PRODUCTS = [
      "16cm",
      "6mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -6200,7 +6221,7 @@ const PRODUCTS = [
      "16cm",
      "8mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -6208,7 +6229,7 @@ const PRODUCTS = [
      "17cm",
      "6mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -6216,7 +6237,7 @@ const PRODUCTS = [
      "17cm",
      "8mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -6224,7 +6245,7 @@ const PRODUCTS = [
      "18cm",
      "6mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    },
    {
@@ -6232,7 +6253,7 @@ const PRODUCTS = [
      "18cm",
      "8mm"
     ],
-    "p": null,
+    "p": 280.0,
     "a": true
    }
   ],
@@ -6249,8 +6270,8 @@ const PRODUCTS = [
   "cat": "jewellery",
   "sub": "bracelets",
   "style": "designer",
-  "price": null,
-  "priceMax": null,
+  "price": 450.0,
+  "priceMax": 450.0,
   "images": [
    "images/p/super-seven-bracelet-1",
    "images/p/super-seven-bracelet-2"
@@ -6287,7 +6308,7 @@ const PRODUCTS = [
      "14cm",
      "6mm"
     ],
-    "p": null,
+    "p": 450.0,
     "a": true
    },
    {
@@ -6295,7 +6316,7 @@ const PRODUCTS = [
      "14cm",
      "8mm"
     ],
-    "p": null,
+    "p": 450.0,
     "a": true
    },
    {
@@ -6303,7 +6324,7 @@ const PRODUCTS = [
      "15cm",
      "6mm"
     ],
-    "p": null,
+    "p": 450.0,
     "a": true
    },
    {
@@ -6311,7 +6332,7 @@ const PRODUCTS = [
      "15cm",
      "8mm"
     ],
-    "p": null,
+    "p": 450.0,
     "a": true
    },
    {
@@ -6319,7 +6340,7 @@ const PRODUCTS = [
      "16cm",
      "6mm"
     ],
-    "p": null,
+    "p": 450.0,
     "a": true
    },
    {
@@ -6327,7 +6348,7 @@ const PRODUCTS = [
      "16cm",
      "8mm"
     ],
-    "p": null,
+    "p": 450.0,
     "a": true
    },
    {
@@ -6335,7 +6356,7 @@ const PRODUCTS = [
      "17cm",
      "6mm"
     ],
-    "p": null,
+    "p": 450.0,
     "a": true
    },
    {
@@ -6343,7 +6364,7 @@ const PRODUCTS = [
      "17cm",
      "8mm"
     ],
-    "p": null,
+    "p": 450.0,
     "a": true
    },
    {
@@ -6351,7 +6372,7 @@ const PRODUCTS = [
      "18cm",
      "6mm"
     ],
-    "p": null,
+    "p": 450.0,
     "a": true
    },
    {
@@ -6359,7 +6380,7 @@ const PRODUCTS = [
      "18cm",
      "8mm"
     ],
-    "p": null,
+    "p": 450.0,
     "a": true
    }
   ],
@@ -6375,8 +6396,8 @@ const PRODUCTS = [
   "cat": "jewellery",
   "sub": "bracelets",
   "style": "designer",
-  "price": null,
-  "priceMax": null,
+  "price": 320.0,
+  "priceMax": 320.0,
   "images": [
    "images/p/tourmaline-carnelian-bracelet-1",
    "images/p/tourmaline-carnelian-bracelet-2"
@@ -6414,7 +6435,7 @@ const PRODUCTS = [
      "14cm",
      "6mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -6422,7 +6443,7 @@ const PRODUCTS = [
      "14cm",
      "8mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -6430,7 +6451,7 @@ const PRODUCTS = [
      "15cm",
      "6mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -6438,7 +6459,7 @@ const PRODUCTS = [
      "15cm",
      "8mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -6446,7 +6467,7 @@ const PRODUCTS = [
      "16cm",
      "6mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -6454,7 +6475,7 @@ const PRODUCTS = [
      "16cm",
      "8mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -6462,7 +6483,7 @@ const PRODUCTS = [
      "17cm",
      "6mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -6470,7 +6491,7 @@ const PRODUCTS = [
      "17cm",
      "8mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -6478,7 +6499,7 @@ const PRODUCTS = [
      "18cm",
      "6mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
@@ -6486,7 +6507,7 @@ const PRODUCTS = [
      "18cm",
      "8mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    }
   ],
@@ -6502,8 +6523,8 @@ const PRODUCTS = [
   "cat": "jewellery",
   "sub": "bracelets",
   "style": "designer",
-  "price": null,
-  "priceMax": null,
+  "price": 350.0,
+  "priceMax": 350.0,
   "images": [
    "images/p/turquoise-bracelet-1",
    "images/p/turquoise-bracelet-2"
@@ -6541,7 +6562,7 @@ const PRODUCTS = [
      "14cm",
      "6mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    },
    {
@@ -6549,7 +6570,7 @@ const PRODUCTS = [
      "14cm",
      "8mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    },
    {
@@ -6557,7 +6578,7 @@ const PRODUCTS = [
      "15cm",
      "6mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    },
    {
@@ -6565,7 +6586,7 @@ const PRODUCTS = [
      "15cm",
      "8mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    },
    {
@@ -6573,7 +6594,7 @@ const PRODUCTS = [
      "16cm",
      "6mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    },
    {
@@ -6581,7 +6602,7 @@ const PRODUCTS = [
      "16cm",
      "8mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    },
    {
@@ -6589,7 +6610,7 @@ const PRODUCTS = [
      "17cm",
      "6mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    },
    {
@@ -6597,7 +6618,7 @@ const PRODUCTS = [
      "17cm",
      "8mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    },
    {
@@ -6605,7 +6626,7 @@ const PRODUCTS = [
      "18cm",
      "6mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    },
    {
@@ -6613,7 +6634,7 @@ const PRODUCTS = [
      "18cm",
      "8mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    }
   ],
@@ -6630,8 +6651,8 @@ const PRODUCTS = [
   "cat": "jewellery",
   "sub": "bracelets",
   "style": "designer",
-  "price": null,
-  "priceMax": null,
+  "price": 380.0,
+  "priceMax": 380.0,
   "images": [
    "images/p/mens-black-tourmaline-bracelet-1",
    "images/p/mens-black-tourmaline-bracelet-2"
@@ -6654,48 +6675,101 @@ const PRODUCTS = [
      "19cm",
      "20cm"
     ]
+   },
+   {
+    "name": "Bead Size",
+    "values": [
+     "8mm",
+     "10mm"
+    ]
    }
   ],
   "variants": [
    {
     "o": [
-     "16cm"
+     "16cm",
+     "8mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
     "o": [
-     "17cm"
+     "16cm",
+     "10mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
     "o": [
-     "18cm"
+     "17cm",
+     "8mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
     "o": [
-     "19cm"
+     "17cm",
+     "10mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
     "o": [
-     "20cm"
+     "18cm",
+     "8mm"
     ],
-    "p": null,
+    "p": 380.0,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "10mm"
+    ],
+    "p": 380.0,
+    "a": true
+   },
+   {
+    "o": [
+     "19cm",
+     "8mm"
+    ],
+    "p": 380.0,
+    "a": true
+   },
+   {
+    "o": [
+     "19cm",
+     "10mm"
+    ],
+    "p": 380.0,
+    "a": true
+   },
+   {
+    "o": [
+     "20cm",
+     "8mm"
+    ],
+    "p": 380.0,
+    "a": true
+   },
+   {
+    "o": [
+     "20cm",
+     "10mm"
+    ],
+    "p": 380.0,
     "a": true
    }
   ],
   "goodFor": "Protection, grounding and boundaries",
   "story": "Black tourmaline is the protection stone. It is said to absorb negative energy and help you keep healthy boundaries, at work and at home.",
   "draft": true,
+  "men": true,
   "id": 64
  },
  {
@@ -6705,8 +6779,8 @@ const PRODUCTS = [
   "cat": "jewellery",
   "sub": "bracelets",
   "style": "designer",
-  "price": null,
-  "priceMax": null,
+  "price": 380.0,
+  "priceMax": 380.0,
   "images": [
    "images/p/mens-kyanite-bracelet-1",
    "images/p/mens-kyanite-bracelet-2"
@@ -6729,48 +6803,101 @@ const PRODUCTS = [
      "19cm",
      "20cm"
     ]
+   },
+   {
+    "name": "Bead Size",
+    "values": [
+     "8mm",
+     "10mm"
+    ]
    }
   ],
   "variants": [
    {
     "o": [
-     "16cm"
+     "16cm",
+     "8mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
     "o": [
-     "17cm"
+     "16cm",
+     "10mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
     "o": [
-     "18cm"
+     "17cm",
+     "8mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
     "o": [
-     "19cm"
+     "17cm",
+     "10mm"
     ],
-    "p": null,
+    "p": 380.0,
     "a": true
    },
    {
     "o": [
-     "20cm"
+     "18cm",
+     "8mm"
     ],
-    "p": null,
+    "p": 380.0,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "10mm"
+    ],
+    "p": 380.0,
+    "a": true
+   },
+   {
+    "o": [
+     "19cm",
+     "8mm"
+    ],
+    "p": 380.0,
+    "a": true
+   },
+   {
+    "o": [
+     "19cm",
+     "10mm"
+    ],
+    "p": 380.0,
+    "a": true
+   },
+   {
+    "o": [
+     "20cm",
+     "8mm"
+    ],
+    "p": 380.0,
+    "a": true
+   },
+   {
+    "o": [
+     "20cm",
+     "10mm"
+    ],
+    "p": 380.0,
     "a": true
    }
   ],
   "goodFor": "Calm, focus and clear communication",
   "story": "Kyanite is said to calm the mind and support clear communication. Om is the sound chanted at the start and end of meditation.",
   "draft": true,
+  "men": true,
   "id": 65
  },
  {
@@ -6780,8 +6907,8 @@ const PRODUCTS = [
   "cat": "jewellery",
   "sub": "bracelets",
   "style": "designer",
-  "price": null,
-  "priceMax": null,
+  "price": 320.0,
+  "priceMax": 320.0,
   "images": [
    "images/p/mens-obsidian-bracelet-1",
    "images/p/mens-obsidian-bracelet-2"
@@ -6804,48 +6931,101 @@ const PRODUCTS = [
      "19cm",
      "20cm"
     ]
+   },
+   {
+    "name": "Bead Size",
+    "values": [
+     "8mm",
+     "10mm"
+    ]
    }
   ],
   "variants": [
    {
     "o": [
-     "16cm"
+     "16cm",
+     "8mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
     "o": [
-     "17cm"
+     "16cm",
+     "10mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
     "o": [
-     "18cm"
+     "17cm",
+     "8mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
     "o": [
-     "19cm"
+     "17cm",
+     "10mm"
     ],
-    "p": null,
+    "p": 320.0,
     "a": true
    },
    {
     "o": [
-     "20cm"
+     "18cm",
+     "8mm"
     ],
-    "p": null,
+    "p": 320.0,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "10mm"
+    ],
+    "p": 320.0,
+    "a": true
+   },
+   {
+    "o": [
+     "19cm",
+     "8mm"
+    ],
+    "p": 320.0,
+    "a": true
+   },
+   {
+    "o": [
+     "19cm",
+     "10mm"
+    ],
+    "p": 320.0,
+    "a": true
+   },
+   {
+    "o": [
+     "20cm",
+     "8mm"
+    ],
+    "p": 320.0,
+    "a": true
+   },
+   {
+    "o": [
+     "20cm",
+     "10mm"
+    ],
+    "p": 320.0,
     "a": true
    }
   ],
   "goodFor": "Protection, grounding and self-reflection",
   "story": "Obsidian is volcanic glass, known as the mirror stone. It is said to shield against negativity and help you see yourself honestly.",
   "draft": true,
+  "men": true,
   "id": 66
  },
  {
@@ -6855,8 +7035,8 @@ const PRODUCTS = [
   "cat": "jewellery",
   "sub": "bracelets",
   "style": "designer",
-  "price": null,
-  "priceMax": null,
+  "price": 350.0,
+  "priceMax": 350.0,
   "images": [
    "images/p/mens-smoky-quartz-bracelet-1",
    "images/p/mens-smoky-quartz-bracelet-2"
@@ -6879,48 +7059,101 @@ const PRODUCTS = [
      "19cm",
      "20cm"
     ]
+   },
+   {
+    "name": "Bead Size",
+    "values": [
+     "8mm",
+     "10mm"
+    ]
    }
   ],
   "variants": [
    {
     "o": [
-     "16cm"
+     "16cm",
+     "8mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    },
    {
     "o": [
-     "17cm"
+     "16cm",
+     "10mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    },
    {
     "o": [
-     "18cm"
+     "17cm",
+     "8mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    },
    {
     "o": [
-     "19cm"
+     "17cm",
+     "10mm"
     ],
-    "p": null,
+    "p": 350.0,
     "a": true
    },
    {
     "o": [
-     "20cm"
+     "18cm",
+     "8mm"
     ],
-    "p": null,
+    "p": 350.0,
+    "a": true
+   },
+   {
+    "o": [
+     "18cm",
+     "10mm"
+    ],
+    "p": 350.0,
+    "a": true
+   },
+   {
+    "o": [
+     "19cm",
+     "8mm"
+    ],
+    "p": 350.0,
+    "a": true
+   },
+   {
+    "o": [
+     "19cm",
+     "10mm"
+    ],
+    "p": 350.0,
+    "a": true
+   },
+   {
+    "o": [
+     "20cm",
+     "8mm"
+    ],
+    "p": 350.0,
+    "a": true
+   },
+   {
+    "o": [
+     "20cm",
+     "10mm"
+    ],
+    "p": 350.0,
     "a": true
    }
   ],
   "goodFor": "Grounding, calm and letting go of stress",
   "story": "Smoky quartz is known as the grounding stone. It is said to help release stress and bring you back to the present.",
   "draft": true,
+  "men": true,
   "id": 67
  },
  {
@@ -6930,8 +7163,8 @@ const PRODUCTS = [
   "cat": "jewellery",
   "sub": "bracelets",
   "style": "diy",
-  "price": null,
-  "priceMax": null,
+  "price": 280.0,
+  "priceMax": 450.0,
   "images": [
    "images/p/diy-bracelet-1",
    "images/p/diy-bracelet-2",
@@ -7161,9 +7394,10 @@ const PRODUCTS = [
   "story": "Moonstone, the stone of new beginnings, is said to support intuition and emotional balance. Rhodochrosite, the stone of well-being, is said to open the heart to self-love. The photos show some of the charms you can choose from.",
   "draft": true,
   "optionImages": {
-   "Moonstone": 0,
-   "Rhodochrosite": 1
+   "Rhodochrosite": 0,
+   "Moonstone": 1
   },
+  "quote": true,
   "id": 68
  },
  {
@@ -7251,12 +7485,12 @@ const PRODUCTS = [
  {
   "handle": "white-sage",
   "name": "White Sage Smudge Bundle",
-  "subtitle": "Hand-tied white sage",
+  "subtitle": "Hand-tied white sage · small or large pack",
   "cat": "cleansing",
   "sub": "sage",
   "style": null,
-  "price": null,
-  "priceMax": null,
+  "price": 40.0,
+  "priceMax": 80.0,
   "images": [
    "images/p/white-sage-1"
   ],
@@ -7268,8 +7502,31 @@ const PRODUCTS = [
   "gift": true,
   "blurb": "A hand-tied bundle of white sage to clear your home, your crystals and your mind.",
   "forWho": "For anyone moving house, starting fresh, or clearing heavy energy after a hard week.",
-  "options": [],
-  "variants": [],
+  "options": [
+   {
+    "name": "Size",
+    "values": [
+     "Small Pack",
+     "Large Pack"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "o": [
+     "Small Pack"
+    ],
+    "p": 40.0,
+    "a": true
+   },
+   {
+    "o": [
+     "Large Pack"
+    ],
+    "p": 80.0,
+    "a": true
+   }
+  ],
   "goodFor": "Clearing a space and fresh starts",
   "story": "Burning white sage, or smudging, is a cleansing ritual with deep roots in the Indigenous traditions of North America. Light the tip, set an intention and let the smoke move through the room.",
   "draft": true,
@@ -7283,8 +7540,8 @@ const PRODUCTS = [
   "cat": "cleansing",
   "sub": "palo-santo",
   "style": null,
-  "price": null,
-  "priceMax": null,
+  "price": 85.0,
+  "priceMax": 85.0,
   "images": [
    "images/p/palo-santo-1"
   ],
@@ -7307,12 +7564,12 @@ const PRODUCTS = [
  {
   "handle": "ritual-tea",
   "name": "Ritual Tea",
-  "subtitle": "Four handmade organic blends",
+  "subtitle": "Eight handmade blends",
   "cat": "tea",
   "sub": null,
   "style": null,
-  "price": null,
-  "priceMax": null,
+  "price": 55.0,
+  "priceMax": 55.0,
   "images": [
    "images/p/tea-1",
    "images/p/tea-2",
@@ -7324,46 +7581,78 @@ const PRODUCTS = [
   ],
   "badge": null,
   "gift": true,
-  "blurb": "Handmade organic blends in four moods: Energy & Focus, Fast Asleep, Keep Calm, and Skin & Beauty.",
+  "blurb": "Handmade blends for every mood, from Keep Calm and Fast Asleep to Energy & Focus.",
   "forWho": "For anyone who wants a small daily ritual, and a lovely stocking filler.",
   "options": [
    {
     "name": "Blend",
     "values": [
-     "Energy & Focus",
-     "Fast Asleep",
+     "Light & Fresh",
      "Keep Calm",
-     "Skin & Beauty"
+     "Skin & Beauty",
+     "Fast Asleep",
+     "Energy & Focus",
+     "Cycle Comfort",
+     "Gut Soother",
+     "Winter Warmer"
     ]
    }
   ],
   "variants": [
    {
     "o": [
-     "Energy & Focus"
+     "Light & Fresh"
     ],
-    "p": null,
-    "a": true
-   },
-   {
-    "o": [
-     "Fast Asleep"
-    ],
-    "p": null,
+    "p": 55.0,
     "a": true
    },
    {
     "o": [
      "Keep Calm"
     ],
-    "p": null,
+    "p": 55.0,
     "a": true
    },
    {
     "o": [
      "Skin & Beauty"
     ],
-    "p": null,
+    "p": 55.0,
+    "a": true
+   },
+   {
+    "o": [
+     "Fast Asleep"
+    ],
+    "p": 55.0,
+    "a": true
+   },
+   {
+    "o": [
+     "Energy & Focus"
+    ],
+    "p": 55.0,
+    "a": true
+   },
+   {
+    "o": [
+     "Cycle Comfort"
+    ],
+    "p": 55.0,
+    "a": true
+   },
+   {
+    "o": [
+     "Gut Soother"
+    ],
+    "p": 55.0,
+    "a": true
+   },
+   {
+    "o": [
+     "Winter Warmer"
+    ],
+    "p": 55.0,
     "a": true
    }
   ],
@@ -7377,13 +7666,13 @@ const PRODUCTS = [
  },
  {
   "handle": "traveler-candles",
-  "name": "Traveler Crystal Candles",
-  "subtitle": "Travel-size tins, crystals on top",
+  "name": "Traveler Crystal Candle",
+  "subtitle": "Travel-size tin, crystals on top",
   "cat": "candles",
   "sub": null,
   "style": null,
-  "price": null,
-  "priceMax": null,
+  "price": 185.0,
+  "priceMax": 185.0,
   "images": [
    "images/p/traveler-candles-1",
    "images/p/traveler-candles-2",
@@ -7395,7 +7684,7 @@ const PRODUCTS = [
   ],
   "badge": null,
   "gift": true,
-  "blurb": "Our crystal candles in travel-size tins, each topped with its own crystals.",
+  "blurb": "Our crystal candles in a travel-size tin, topped with its own crystals. Sold one tin at a time.",
   "forWho": "For travellers, small spaces and stocking fillers, or to try a few scents before choosing a big one.",
   "options": [],
   "variants": [],
@@ -7404,8 +7693,573 @@ const PRODUCTS = [
   "draft": true,
   "photoFit": "whole",
   "id": 75
+ },
+ {
+  "handle": "abalone-earrings",
+  "name": "Abalone Shell Earrings",
+  "subtitle": "Abalone shell · gold-tone frame",
+  "cat": "jewellery",
+  "sub": "earrings",
+  "style": null,
+  "price": 220.0,
+  "priceMax": 220.0,
+  "images": [
+   "images/p/abalone-earrings-1",
+   "images/p/abalone-earrings-2",
+   "images/p/abalone-earrings-3"
+  ],
+  "intentions": [
+   "calm",
+   "intuition"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Square drops of abalone shell, shimmering blue and green like the sea.",
+  "forWho": "For ocean lovers, and anyone who wants a little calm they can wear.",
+  "options": [],
+  "variants": [],
+  "goodFor": "Calm, intuition and the energy of the sea",
+  "story": "Abalone shell is said to carry the soothing energy of the ocean. Its rainbow shimmer is nacre, the same material pearls are made of.",
+  "draft": true,
+  "care": "A softer stone: take it off for workouts, showers and swimming, and keep it away from perfume. Cleanse it with smoke or on selenite.",
+  "aiPhotos": true,
+  "id": 76
+ },
+ {
+  "handle": "african-turquoise-earrings",
+  "name": "African Turquoise Earrings",
+  "subtitle": "African Turquoise · silver-tone fan bead",
+  "cat": "jewellery",
+  "sub": "earrings",
+  "style": null,
+  "price": 200.0,
+  "priceMax": 200.0,
+  "images": [
+   "images/p/african-turquoise-earrings-1",
+   "images/p/african-turquoise-earrings-2"
+  ],
+  "intentions": [
+   "new-beginnings",
+   "energy"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Speckled green African turquoise with a small silver-tone fan, light and easy to wear.",
+  "forWho": "For anyone starting something new who wants a gentle push forward.",
+  "options": [],
+  "variants": [],
+  "goodFor": "Growth, change and fresh energy",
+  "story": "Despite its name, African turquoise is a jasper. It is known as the stone of evolution, said to encourage growth and new beginnings.",
+  "draft": true,
+  "aiPhotos": true,
+  "id": 77
+ },
+ {
+  "handle": "calcite-earrings",
+  "name": "Calcite Earrings",
+  "subtitle": "Yellow Calcite · silver-tone tube",
+  "cat": "jewellery",
+  "sub": "earrings",
+  "style": null,
+  "price": 190.0,
+  "priceMax": 190.0,
+  "images": [
+   "images/p/calcite-earrings-1"
+  ],
+  "intentions": [
+   "energy",
+   "abundance"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Sunny calcite beads under a textured silver-tone tube.",
+  "forWho": "For anyone who wants a little sunshine and confidence every day.",
+  "options": [],
+  "variants": [],
+  "goodFor": "Confidence, warmth and motivation",
+  "story": "Yellow calcite is said to lift the mood and boost motivation. Its warm colour is a small reminder to keep going.",
+  "draft": true,
+  "care": "A softer stone: take it off for workouts, showers and swimming, and keep it away from perfume. Cleanse it with smoke or on selenite.",
+  "aiPhotos": true,
+  "id": 78
+ },
+ {
+  "handle": "fluorite-earrings",
+  "name": "Fluorite Earrings",
+  "subtitle": "Rainbow Fluorite · long silver-tone hooks",
+  "cat": "jewellery",
+  "sub": "earrings",
+  "style": null,
+  "price": 200.0,
+  "priceMax": 200.0,
+  "images": [
+   "images/p/fluorite-earrings-1",
+   "images/p/fluorite-earrings-2"
+  ],
+  "intentions": [
+   "energy",
+   "calm"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Three small fluorite beads in purple and green on long, airy hooks.",
+  "forWho": "For students and busy minds, and anyone who likes a delicate, modern shape.",
+  "options": [],
+  "variants": [],
+  "goodFor": "Focus, order and a clear mind",
+  "story": "Fluorite is known as the stone of positivity. Its purple and green tones are said to clear mental clutter and help you focus.",
+  "draft": true,
+  "care": "A softer stone: take it off for workouts, showers and swimming, and keep it away from perfume. Cleanse it with smoke or on selenite.",
+  "aiPhotos": true,
+  "id": 79
+ },
+ {
+  "handle": "labradorite-hexagon-earrings",
+  "name": "Labradorite Hexagon Earrings",
+  "subtitle": "Faceted Labradorite · gold-tone hooks",
+  "cat": "jewellery",
+  "sub": "earrings",
+  "style": null,
+  "price": 230.0,
+  "priceMax": 230.0,
+  "images": [
+   "images/p/labradorite-hexagon-earrings-1",
+   "images/p/labradorite-hexagon-earrings-2"
+  ],
+  "intentions": [
+   "protection",
+   "intuition"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Faceted labradorite hexagons that flash blue and gold as you move.",
+  "forWho": "For empaths and anyone going through change who wants to feel protected.",
+  "options": [],
+  "variants": [],
+  "goodFor": "Protection, intuition and change",
+  "story": "Labradorite is known as the shielding stone. Its flashes of colour are said to protect your energy and strengthen your intuition.",
+  "draft": true,
+  "aiPhotos": true,
+  "id": 80
+ },
+ {
+  "handle": "labradorite-teardrop-earrings",
+  "name": "Labradorite Teardrop Earrings",
+  "subtitle": "Labradorite teardrops · gold-tone hooks",
+  "cat": "jewellery",
+  "sub": "earrings",
+  "style": null,
+  "price": 230.0,
+  "priceMax": 230.0,
+  "images": [
+   "images/p/labradorite-teardrop-earrings-1",
+   "images/p/labradorite-teardrop-earrings-2"
+  ],
+  "intentions": [
+   "protection",
+   "intuition"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Smooth labradorite teardrops with a soft flash of blue, elegant enough for every day.",
+  "forWho": "For anyone wanting elegance with a sense of protection.",
+  "options": [],
+  "variants": [],
+  "goodFor": "Protection, intuition and calm",
+  "story": "Labradorite is known as the shielding stone, said to guard your energy and support your intuition through times of change.",
+  "draft": true,
+  "aiPhotos": true,
+  "id": 81
+ },
+ {
+  "handle": "lapis-ocean-jasper-earrings",
+  "name": "Lapis & Ocean Jasper Earrings",
+  "subtitle": "Lapis Lazuli · Ocean Jasper · gold-tone hooks",
+  "cat": "jewellery",
+  "sub": "earrings",
+  "style": null,
+  "price": 230.0,
+  "priceMax": 230.0,
+  "images": [
+   "images/p/lapis-ocean-jasper-earrings-1",
+   "images/p/lapis-ocean-jasper-earrings-2"
+  ],
+  "intentions": [
+   "intuition",
+   "calm"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "A deep-blue lapis column on discs of ocean jasper: sky and sea in one pair.",
+  "forWho": "For anyone finding their voice who wants to stay calm while they speak up.",
+  "options": [],
+  "variants": [],
+  "goodFor": "Truth, calm and self-expression",
+  "story": "Lapis lazuli is the stone of truth and wisdom. Ocean jasper, found by the sea in Madagascar, is said to bring calm and patience.",
+  "draft": true,
+  "care": "A softer stone: take it off for workouts, showers and swimming, and keep it away from perfume. Cleanse it with smoke or on selenite.",
+  "aiPhotos": true,
+  "id": 82
+ },
+ {
+  "handle": "malachite-earrings",
+  "name": "Malachite Earrings",
+  "subtitle": "Malachite squares · silver-tone hooks",
+  "cat": "jewellery",
+  "sub": "earrings",
+  "style": null,
+  "price": 220.0,
+  "priceMax": 220.0,
+  "images": [
+   "images/p/malachite-earrings-1",
+   "images/p/malachite-earrings-2"
+  ],
+  "intentions": [
+   "protection",
+   "new-beginnings"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Small squares of banded green malachite, each with its own pattern.",
+  "forWho": "For travellers and anyone stepping into a new chapter.",
+  "options": [],
+  "variants": [],
+  "goodFor": "Protection, change and growth",
+  "story": "Malachite is known as the traveller's protection stone and the stone of transformation. No two squares have the same bands.",
+  "draft": true,
+  "care": "Keep it dry: water and salt dull this stone. Take it off for showers and swimming, and cleanse it with sage or Palo Santo smoke, or on selenite.",
+  "aiPhotos": true,
+  "id": 83
+ },
+ {
+  "handle": "malachite-mini-earrings",
+  "name": "Malachite Mini Earrings",
+  "subtitle": "Malachite beads · long silver-tone hooks",
+  "cat": "jewellery",
+  "sub": "earrings",
+  "style": null,
+  "price": 200.0,
+  "priceMax": 200.0,
+  "images": [
+   "images/p/malachite-mini-earrings-1",
+   "images/p/malachite-mini-earrings-2"
+  ],
+  "intentions": [
+   "protection",
+   "new-beginnings"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Tiny malachite beads on long, airy hooks, light enough to forget you're wearing them.",
+  "forWho": "For anyone who likes a delicate piece with a little protection.",
+  "options": [],
+  "variants": [],
+  "goodFor": "Protection and courage for change",
+  "story": "Malachite is said to absorb negative energy and support you through change. Its deep green is the colour of growth.",
+  "draft": true,
+  "care": "Keep it dry: water and salt dull this stone. Take it off for showers and swimming, and cleanse it with sage or Palo Santo smoke, or on selenite.",
+  "aiPhotos": true,
+  "id": 84
+ },
+ {
+  "handle": "mini-pearl-earrings",
+  "name": "Mini Pearl Earrings",
+  "subtitle": "Freshwater pearls · gold-tone hooks",
+  "cat": "jewellery",
+  "sub": "earrings",
+  "style": null,
+  "price": 250.0,
+  "priceMax": 250.0,
+  "images": [
+   "images/p/mini-pearl-earrings-1",
+   "images/p/mini-pearl-earrings-2",
+   "images/p/mini-pearl-earrings-3"
+  ],
+  "intentions": [
+   "love",
+   "calm"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "A slender line of tiny freshwater pearls, simple and timeless.",
+  "forWho": "For anyone who loves understated elegance, and a lovely gift for a bride, a mother or a friend.",
+  "options": [],
+  "variants": [],
+  "goodFor": "Gentle love, calm and elegance",
+  "story": "Pearls grow slowly inside the shell, layer by layer. They are a symbol of wisdom gained through experience, and of gentle, loving energy.",
+  "draft": true,
+  "care": "A softer stone: take it off for workouts, showers and swimming, and keep it away from perfume. Cleanse it with smoke or on selenite.",
+  "aiPhotos": true,
+  "id": 85
+ },
+ {
+  "handle": "tigers-eye-crescent-earrings",
+  "name": "Tiger's Eye Crescent Earrings",
+  "subtitle": "Tiger's Eye crescent moons · gold-tone band",
+  "cat": "jewellery",
+  "sub": "earrings",
+  "style": null,
+  "price": 230.0,
+  "priceMax": 230.0,
+  "images": [
+   "images/p/tigers-eye-crescent-earrings-1",
+   "images/p/tigers-eye-crescent-earrings-2"
+  ],
+  "intentions": [
+   "energy",
+   "protection"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Glossy tiger's eye crescent moons with a gold-tone band, bold and warm.",
+  "forWho": "For anyone who wants courage for a big step, and loves a statement piece.",
+  "options": [],
+  "variants": [],
+  "goodFor": "Courage, confidence and protection",
+  "story": "Tiger's eye is the stone of courage, said to bring confidence and protection. The crescent moon stands for new phases and intuition.",
+  "draft": true,
+  "aiPhotos": true,
+  "id": 86
+ },
+ {
+  "handle": "ocean-jasper-earrings",
+  "name": "Ocean Jasper Earrings",
+  "subtitle": "Ocean Jasper · silver-tone hooks",
+  "cat": "jewellery",
+  "sub": "earrings",
+  "style": null,
+  "price": 200.0,
+  "priceMax": 200.0,
+  "images": [
+   "images/p/ocean-jasper-earrings-1",
+   "images/p/ocean-jasper-earrings-2"
+  ],
+  "intentions": [
+   "calm",
+   "grounding"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Ocean jasper in soft sea greens, a little piece of the shore.",
+  "forWho": "For anyone who feels at home by the sea and wants to carry that calm.",
+  "options": [],
+  "variants": [],
+  "goodFor": "Calm, patience and joy",
+  "story": "Ocean jasper is found by the sea in Madagascar. It is said to bring calm, patience and a gentle joy.",
+  "draft": true,
+  "aiPhotos": true,
+  "id": 87
+ },
+ {
+  "handle": "om-earrings",
+  "name": "Om Earrings",
+  "subtitle": "Silver-tone Om charms",
+  "cat": "jewellery",
+  "sub": "earrings",
+  "style": null,
+  "price": 190.0,
+  "priceMax": 190.0,
+  "images": [
+   "images/p/om-earrings-1",
+   "images/p/om-earrings-2"
+  ],
+  "intentions": [
+   "calm",
+   "intuition"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Small round Om charms on silver-tone hooks, a quiet reminder to breathe.",
+  "forWho": "For anyone who meditates or does yoga, and a thoughtful gift for a teacher.",
+  "options": [],
+  "variants": [],
+  "goodFor": "Calm, meditation and presence",
+  "story": "Om is the sound chanted at the start and end of meditation and yoga. It stands for the connection of all things.",
+  "draft": true,
+  "aiPhotos": true,
+  "id": 88
+ },
+ {
+  "handle": "pyrite-studs",
+  "name": "Pyrite Studs",
+  "subtitle": "Pyrite hexagon studs",
+  "cat": "jewellery",
+  "sub": "earrings",
+  "style": null,
+  "price": 190.0,
+  "priceMax": 190.0,
+  "images": [
+   "images/p/pyrite-studs-1",
+   "images/p/pyrite-studs-2",
+   "images/p/pyrite-studs-3"
+  ],
+  "intentions": [
+   "abundance",
+   "protection"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Faceted golden-grey pyrite studs, small enough for every day.",
+  "forWho": "For founders, job-seekers and anyone inviting abundance.",
+  "options": [],
+  "variants": [],
+  "goodFor": "Abundance, confidence and protection",
+  "story": "Pyrite, also called fool's gold, is a classic stone of abundance and willpower, and is said to shield you from negative energy.",
+  "draft": true,
+  "care": "Keep it dry: water and salt dull this stone. Take it off for showers and swimming, and cleanse it with sage or Palo Santo smoke, or on selenite.",
+  "aiPhotos": true,
+  "id": 89
+ },
+ {
+  "handle": "tigers-eye-bead-earrings",
+  "name": "Tiger's Eye Drop Earrings",
+  "subtitle": "Tiger's Eye beads · gold-tone hooks",
+  "cat": "jewellery",
+  "sub": "earrings",
+  "style": null,
+  "price": 190.0,
+  "priceMax": 190.0,
+  "images": [
+   "images/p/tigers-eye-bead-earrings-1",
+   "images/p/tigers-eye-bead-earrings-2"
+  ],
+  "intentions": [
+   "energy",
+   "protection"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "A single round tiger's eye bead on each hook, glowing gold and brown.",
+  "forWho": "For anyone who wants a simple everyday pair with a little courage in it.",
+  "options": [],
+  "variants": [],
+  "goodFor": "Courage, focus and protection",
+  "story": "Tiger's eye is known as the stone of courage. Its moving bands of light are said to sharpen focus and protect.",
+  "draft": true,
+  "aiPhotos": true,
+  "id": 90
+ },
+ {
+  "handle": "tigers-eye-cylinder-earrings",
+  "name": "Tiger's Eye Column Earrings",
+  "subtitle": "Tiger's Eye tubes · silver-tone hooks",
+  "cat": "jewellery",
+  "sub": "earrings",
+  "style": null,
+  "price": 200.0,
+  "priceMax": 200.0,
+  "images": [
+   "images/p/tigers-eye-cylinder-earrings-1",
+   "images/p/tigers-eye-cylinder-earrings-2"
+  ],
+  "intentions": [
+   "energy",
+   "grounding"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Two polished tiger's eye columns on each earring, warm and modern.",
+  "forWho": "For anyone who likes a clean, modern shape with natural warmth.",
+  "options": [],
+  "variants": [],
+  "goodFor": "Confidence, grounding and focus",
+  "story": "Tiger's eye is said to bring confidence and grounding, and to help you stay focused on what matters.",
+  "draft": true,
+  "aiPhotos": true,
+  "id": 91
+ },
+ {
+  "handle": "turquoise-pearl-earrings",
+  "name": "Turquoise & Pearl Earrings",
+  "subtitle": "Turquoise beads · freshwater pearl · gold-tone hooks",
+  "cat": "jewellery",
+  "sub": "earrings",
+  "style": null,
+  "price": 250.0,
+  "priceMax": 250.0,
+  "images": [
+   "images/p/turquoise-pearl-earrings-1",
+   "images/p/turquoise-pearl-earrings-2"
+  ],
+  "intentions": [
+   "protection",
+   "love"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "A line of small turquoise beads ending in a freshwater pearl.",
+  "forWho": "For anyone who loves a delicate pair with colour, and a sweet gift.",
+  "options": [],
+  "variants": [],
+  "goodFor": "Protection, calm and gentle love",
+  "story": "Turquoise has been worn as a protective stone for thousands of years. Paired with a pearl, it feels calm and gentle.",
+  "draft": true,
+  "care": "A softer stone: take it off for workouts, showers and swimming, and keep it away from perfume. Cleanse it with smoke or on selenite.",
+  "aiPhotos": true,
+  "id": 92
+ },
+ {
+  "handle": "turquoise-ring-earrings",
+  "name": "Turquoise Hoop Earrings",
+  "subtitle": "Turquoise bead hoops · gold-tone hooks",
+  "cat": "jewellery",
+  "sub": "earrings",
+  "style": null,
+  "price": 220.0,
+  "priceMax": 220.0,
+  "images": [
+   "images/p/turquoise-ring-earrings-1",
+   "images/p/turquoise-ring-earrings-2"
+  ],
+  "intentions": [
+   "protection",
+   "calm"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Little hoops of turquoise beads, playful and light.",
+  "forWho": "For travellers and anyone who wants a protective, cheerful pair.",
+  "options": [],
+  "variants": [],
+  "goodFor": "Protection, calm and communication",
+  "story": "Turquoise is one of the oldest protective stones, worn especially by travellers. It is said to calm the mind and support honest communication.",
+  "draft": true,
+  "care": "A softer stone: take it off for workouts, showers and swimming, and keep it away from perfume. Cleanse it with smoke or on selenite.",
+  "aiPhotos": true,
+  "id": 93
+ },
+ {
+  "handle": "turquoise-square-earrings",
+  "name": "Turquoise Nugget Earrings",
+  "subtitle": "Turquoise nuggets · gold-tone hooks",
+  "cat": "jewellery",
+  "sub": "earrings",
+  "style": null,
+  "price": 230.0,
+  "priceMax": 230.0,
+  "images": [
+   "images/p/turquoise-square-earrings-1",
+   "images/p/turquoise-square-earrings-2"
+  ],
+  "intentions": [
+   "protection",
+   "calm"
+  ],
+  "badge": null,
+  "gift": true,
+  "blurb": "Chunky turquoise nuggets with natural dark veins, each one different.",
+  "forWho": "For anyone who loves bold natural stones and a pop of colour.",
+  "options": [],
+  "variants": [],
+  "goodFor": "Protection and calm",
+  "story": "Turquoise has been treasured as a protective amulet for thousands of years. The dark veins, called matrix, make every nugget unique.",
+  "draft": true,
+  "care": "A softer stone: take it off for workouts, showers and swimming, and keep it away from perfume. Cleanse it with smoke or on selenite.",
+  "aiPhotos": true,
+  "id": 94
  }
 ];
+const RETIRED = {"59": 58};
 
 const CATEGORIES = {
   jewellery: { name: "Jewelry", desc: "Hand-knotted bracelets, necklaces and earrings with genuine stones, made in Mui Wo.",
@@ -7413,13 +8267,14 @@ const CATEGORIES = {
   tumbled: { name: "Tumbled Stone Sets", desc: "Small pouches of polished stones, chosen for one intention or your zodiac sign.",
     subs: { intention: "Intention sets", zodiac: "Zodiac sets" } },
   cleansing: { name: "Smudging & Cleansing", desc: "Sage, Palo Santo and selenite to clear your space and recharge your crystals.",
-    subs: { sage: "Sage", "palo-santo": "Palo Santo", cedar: "Cedar", sets: "Smudging Sets", selenite: "Selenite" } },
+    subs: { sage: "Sage", "palo-santo": "Palo Santo", sets: "Smudging Sets", selenite: "Selenite" } },
   candles: { name: "Candles", desc: "Hand-poured crystal candles. Every one has a stone inside to keep." },
   incense: { name: "Incense", desc: "Hong Kong artisan incense for your daily ritual." },
-  tea: { name: "Tea", desc: "Our ritual teas." },
+  tea: { name: "Tea", desc: "Handmade ritual blends, one for every mood." },
   guasha: { name: "Gua Sha", desc: "Crystal gua sha tools for a slow facial massage ritual." },
 };
-const BRACELET_STYLES = { zodiac: "Zodiac", designer: "Designer", diy: "DIY" };
+const BRACELET_STYLES = { zodiac: "Zodiac", intention: "Intention", designer: "Designer", diy: "DIY" };
+const GENDERS = { women: "Women", men: "Men" };   // bracelets: "men" pieces vs the rest (Yina's file-name rule, 17 Oct 2026)
 
 const INTENTIONS = {
   protection: { name: "Protection", glyph: "🛡", tag: "Guard your energy" },

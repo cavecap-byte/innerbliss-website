@@ -15,16 +15,20 @@ const fmtHKD = (n) => "HK$" + Math.round(n).toLocaleString("en-US");
 const fmtUSD = (n) => "US$" + Math.round(n / HKD_PER_USD).toLocaleString("en-US");
 const fmtCur = (n) => (CUR === "USD" ? fmtUSD(n) : fmtHKD(n));
 const altCur = (s) => ` <span class="alt-cur">${s}</span>`;   // a plain space, so a wrapped line starts flush
+const numIn = (c, n) => (c === "USD" ? Math.round(n / HKD_PER_USD) : Math.round(n)).toLocaleString("en-US");
 const MONEY = {
   plain: (n) => fmtCur(n),                                                     // menus, dates, cart lines, buttons
-  main: (n) => fmtCur(n) + (CUR === "USD" ? altCur(fmtHKD(n)) : ""),           // product prices: HK$ beside the US$
+  // product and service prices: both currencies, the chosen one first (Yina, 26 Oct 2026: "dual pricing")
+  main: (n) => fmtCur(n) + altCur(CUR === "USD" ? fmtHKD(n) : fmtUSD(n)),
   hkd: (n) => fmtHKD(n) + (CUR === "USD" ? altCur("≈ " + fmtUSD(n)) : ""),     // what is paid (cart total) and HK$ vouchers
-  num: (n) => (CUR === "USD" ? Math.round(n / HKD_PER_USD) : Math.round(n)).toLocaleString("en-US"),  // "HK$200 to 400"
+  num: (n) => numIn(CUR, n),                                                   // "HK$200 to 400"
+  // a price range (the DIY bracelet: HK$280 to 450 depending on the design), both currencies like "main"
+  range: (n, hi) => fmtCur(n) + " to " + numIn(CUR, hi) + altCur(CUR === "USD" ? `${fmtHKD(n)} to ${numIn("HKD", hi)}` : `${fmtUSD(n)} to ${numIn("USD", hi)}`),
 };
 // Every price is a .money span, so switching currency rewrites them in place (no reload)
-const money = (n, kind = "plain") => `<span class="money" data-hkd="${n}" data-kind="${kind}">${MONEY[kind](n)}</span>`;
+const money = (n, kind = "plain", hi = n) => `<span class="money" data-hkd="${n}" data-hi="${hi}" data-kind="${kind}">${MONEY[kind](n, hi)}</span>`;
 function applyMoney() {
-  document.querySelectorAll(".money").forEach((el) => { el.innerHTML = MONEY[el.dataset.kind || "plain"](+el.dataset.hkd); });
+  document.querySelectorAll(".money").forEach((el) => { el.innerHTML = MONEY[el.dataset.kind || "plain"](+el.dataset.hkd, +(el.dataset.hi || el.dataset.hkd)); });
   document.querySelectorAll(".cur-select").forEach((el) => { el.value = CUR; });
 }
 function setCurrency(c) {
@@ -54,10 +58,16 @@ const menuItem = (href, label, desc, glyph = "") =>
   `<a class="mi" href="${href}">${glyph ? `<span class="mi-ico">${glyph}</span>` : ""}<span class="mi-txt"><span class="mi-label">${label}</span><span class="mi-desc">${desc}</span></span></a>`;
 const subLinks = (subs) => subs ? `<div class="mi-subs">${subs.map(([l, h]) => `<a href="${h}">${l}</a>`).join("")}</div>` : "";
 
-function nextEvent() {
+// dates still to come (the placeholder calendar has dates that have passed)
+function upcomingEvents() {
   const today = new Date().toISOString().slice(0, 10);
-  return EVENTS.find((e) => e.date >= today) || EVENTS[0];
+  return EVENTS.filter((e) => e.date >= today);
 }
+function nextEvent() {
+  return upcomingEvents()[0] || EVENTS[EVENTS.length - 1];
+}
+// workshops run at Yina's standard 2:30 pm slot (confirmed 26 Oct 2026); other times are still placeholders
+const eventTime = (e) => (e.workshop ? e.time : tbc(e.time));
 
 function menuContent() {
   const services = SERVICES.map((s) => menuItem(`services.html#${s.slug}`, s.name, s.short, s.glyph)).join("");
@@ -82,7 +92,7 @@ function menuContent() {
       <span class="next-kicker">Next date</span>
       <span class="next-date">${tbc(`${e.day} ${d.getDate()} ${mon}`)}</span>
       <span class="mi-label">${e.title}</span>
-      <span class="mi-desc">${tbc(e.time)} · Mui Wo shop</span>
+      <span class="mi-desc">${eventTime(e)} · Mui Wo shop</span>
       <a class="btn btn-primary btn-sm btn-wa" href="${wa(`Hi Yina! I'd like to book: ${e.title} on ${e.day} ${d.getDate()} ${mon}. Number of people: `)}" target="_blank" rel="noopener">${WA_ICON} Book a seat</a>
     </div>`;
   return { services, shopGroups, intents, workshops, next };
@@ -310,7 +320,7 @@ function productCard(p) {
   const href = `product.html?id=${p.id}`;
   const u = p.images[0];
   // no price yet (new pieces from Yina's photos): the product page asks on WhatsApp instead
-  const action = p.price == null ? `<a class="card-add" href="${href}">See the piece</a>`
+  const action = p.price == null || p.quote ? `<a class="card-add" href="${href}">See the piece</a>`
     : p.options.length ? `<a class="card-add" href="${href}">Choose options</a>`
     : `<button class="card-add" onclick="addToCart(${p.id})">Add to order</button>`;
   return `<div class="card">
@@ -320,7 +330,7 @@ function productCard(p) {
     <div class="card-body">
       <a class="card-name" href="${href}">${p.name}</a>
       <div class="card-sub">${p.draft ? tbc(p.subtitle) : p.subtitle}</div>
-      <div class="card-price">${p.price == null ? tbc("Price to come") : (p.priceMax > p.price ? "from " : "") + money(p.price, "main")}</div>
+      <div class="card-price">${p.price == null ? tbc("Price to come") : p.quote ? money(p.price, "range", p.priceMax) : (p.priceMax > p.price ? "from " : "") + money(p.price, "main")}</div>
     </div>
     ${action}
   </div>`;
@@ -344,7 +354,7 @@ function eventRow(e) {
   return `<div class="event-row">
     <div class="event-date">${tbc(`<span class="ed-day">${d.getDate()}</span><span class="ed-mon">${mon}</span>`)}</div>
     <div class="event-info"><a href="${link}" class="event-title">${e.title}</a>
-      <div class="event-meta">${e.day} · ${tbc(e.time)} · Mui Wo shop · ${eventPrice(e)}</div></div>
+      <div class="event-meta">${e.day} · ${eventTime(e)} · Mui Wo shop · ${eventPrice(e)}</div></div>
     <a class="btn btn-ghost btn-sm" href="${book}" target="_blank" rel="noopener">Book</a>
   </div>`;
 }

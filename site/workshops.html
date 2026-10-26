@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Candle Making, DIY Jewelry & Incense Workshops in Mui Wo, Lantau | Inner Bliss</title>
-<meta name="description" content="Crystal candle-making, DIY crystal jewelry and incense-making workshops in Mui Wo, Lantau Island. Festive dates, private parties and team events. Book on WhatsApp.">
+<title>Candle Making & DIY Jewelry Workshops in Mui Wo, Lantau | Inner Bliss</title>
+<meta name="description" content="Crystal candle-making and DIY crystal jewelry workshops in Mui Wo, Lantau Island. Festive dates, private parties and team events. Book on WhatsApp.">
 <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
@@ -61,7 +61,7 @@
 renderChrome("workshops");
 
 document.getElementById("workshop-cards").innerHTML = WORKSHOPS.map(w => {
-  const next = EVENTS.find(e => e.workshop === w.slug);
+  const next = upcomingEvents().find(e => e.workshop === w.slug);
   return `<article class="workshop-card" id="${w.slug}">
     ${w.img ? `<img src="${img(w.img, 700)}" alt="${w.name} workshop at Inner Bliss" loading="lazy" width="700" height="438"${w.imgPos ? ` style="object-position:${w.imgPos}"` : ""}>` : `<div class="w-glyph">${w.glyph}</div>`}
     <div class="w-body">
@@ -75,7 +75,7 @@ document.getElementById("workshop-cards").innerHTML = WORKSHOPS.map(w => {
 
 // dates grouped by month
 const byMonth = {};
-EVENTS.forEach(e => {
+upcomingEvents().forEach(e => {
   const m = new Date(e.date + "T12:00:00").toLocaleString("en-US", { month: "long", year: "numeric" });
   (byMonth[m] = byMonth[m] || []).push(e);
 });

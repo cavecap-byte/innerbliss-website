@@ -7,11 +7,12 @@ named <name>-<width>.webp, which is what img() in site/js/main.js asks for.
 Product photos are cut square around the piece (cards, gallery and cart all show squares), so each photo
 carries its own focal point: for a landscape photo the horizontal centre of the piece (0 = left edge, 1 = right),
 for a portrait photo the vertical one (0 = top). A zoom above 1 cuts a smaller square (1/zoom of the short side)
-around an (x, y) point: used for covers where the bracelet is small on the arm. The clearest shot goes first (the cover).
+around an (x, y) point: used for covers where the bracelet is small on the arm. The clearest shot goes first (the cover),
+unless Yina numbered the photos herself (rutilated quartz, DIY, gua sha and the earrings follow her 01, 02, ...).
 "whole" keeps the photo's own shape: tumbled-set cards (stone names near the edges), photos shown with
 photoFit "whole", and the page photos, which their pages crop with CSS.
 """
-import os
+import os, subprocess, sys, tempfile
 from PIL import Image, ImageOps
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -44,8 +45,9 @@ PRODUCTS = [
  ("rabbit-hair-quartz-bracelet-designer-02.jpg", "rabbit-hair-quartz-bracelet-1", (.484, .75), 1.6), ("rabbit-hair-quartz-bracelet-designer-01.jpg", "rabbit-hair-quartz-bracelet-2", .6, 1),
  ("red-jasper-amethyst-bracelet-designer-03.jpg", "red-jasper-amethyst-bracelet-1", (.387, .8), 1.6),
  ("rose-quartz-bracelet-designer-02.jpg", "rose-quartz-bracelet-1", (.55, .78), 1.6),
- ("rutilated-quartz-bracelet-designer-02.jpg", "rainbow-rutilated-bracelet-1", .5, 1), ("rutilated-quartz-bracelet-designer-01.jpg", "rainbow-rutilated-bracelet-2", .5, 1),
- ("rutilated-quartz-bracelet-designer-04.jpg", "rutilated-hamsa-bracelet-1", .5, 1), ("rutilated-quartz-bracelet-designer-03.jpg", "rutilated-hamsa-bracelet-2", .5, 1),
+ # rutilated quartz: one listing with two designs, in Yina's order 01 to 04 (26 Oct 2026)
+ ("rutilated-quartz-bracelet-designer-01.jpg", "rutilated-quartz-bracelet-1", .5, 1), ("rutilated-quartz-bracelet-designer-02.jpg", "rutilated-quartz-bracelet-2", .5, 1),
+ ("rutilated-quartz-bracelet-designer-03.jpg", "rutilated-quartz-bracelet-3", .5, 1), ("rutilated-quartz-bracelet-designer-04.jpg", "rutilated-quartz-bracelet-4", .5, 1),
  ("sandalwood-bracelet-designer-03.jpg", "sandalwood-bracelet-1", .55, 1), ("sandalwood-bracelet-designer-04.jpg", "sandalwood-bracelet-2", .45, 1),
  ("sandalwood-bracelet-designer-02.jpg", "sandalwood-bracelet-3", .52, 1),
  ("super-seven-bracelet-designer-02.jpg", "super-seven-bracelet-1", .5, 1), ("super-seven-bracelet-designer-01.jpg", "super-seven-bracelet-2", .5, 1),
@@ -56,16 +58,17 @@ PRODUCTS = [
  ("kyanite-man-bracelet-designer-02.jpg", "mens-kyanite-bracelet-1", .5, 1), ("kyanite-man-bracelet-designer-01.jpg", "mens-kyanite-bracelet-2", .55, 1),
  ("obsidian-man-bracelet-designer-02.jpg", "mens-obsidian-bracelet-1", .5, 1), ("obsidian-man-bracelet-designer-01.jpg", "mens-obsidian-bracelet-2", .5, 1),
  ("smoky-quartz-man-bracelet-designer-02.jpg", "mens-smoky-quartz-bracelet-1", .5, 1), ("smoky-quartz-man-bracelet-designer-01.jpg", "mens-smoky-quartz-bracelet-2", .5, 1),
- # DIY: moonstone and rhodochrosite pieces (one listing until Yina says otherwise)
- ("moon-stone-rhodochrosite-bracelet-diy-03.jpg", "diy-bracelet-1", .5, 1), ("moon-stone-rhodochrosite-bracelet-diy-02.jpg", "diy-bracelet-2", .5, 1),
- ("moon-stone-rhodochrosite-bracelet-diy-04.jpg", "diy-bracelet-3", .5, 1), ("moon-stone-rhodochrosite-bracelet-diy-06.jpg", "diy-bracelet-4", .55, 1),
- ("moon-stone-rhodochrosite-bracelet-diy-09.jpg", "diy-bracelet-5", .4, 1), ("moon-stone-rhodochrosite-bracelet-diy-08.jpg", "diy-bracelet-6", .45, 1),
- ("moon-stone-rhodochrosite-bracelet-diy-05.jpg", "diy-bracelet-7", .55, 1),
+ # DIY: one design-your-own listing (confirmed 26 Oct 2026), in Yina's order 02 to 09 (02 rhodochrosite, 03 moonstone)
+ ("moon-stone-rhodochrosite-bracelet-diy-02.jpg", "diy-bracelet-1", .5, 1), ("moon-stone-rhodochrosite-bracelet-diy-03.jpg", "diy-bracelet-2", .5, 1),
+ ("moon-stone-rhodochrosite-bracelet-diy-04.jpg", "diy-bracelet-3", .5, 1), ("moon-stone-rhodochrosite-bracelet-diy-05.jpg", "diy-bracelet-4", .55, 1),
+ ("moon-stone-rhodochrosite-bracelet-diy-06.jpg", "diy-bracelet-5", .55, 1), ("moon-stone-rhodochrosite-bracelet-diy-08.jpg", "diy-bracelet-6", .45, 1),
+ ("moon-stone-rhodochrosite-bracelet-diy-09.jpg", "diy-bracelet-7", .4, 1),
  # necklaces
  ("flower-of-life-necklace.jpg", "flower-of-life-necklace-1", .5, 1), ("sri-yantra-necklace.jpg", "sri-yantra-necklace-1", .48, 1),
  ("malachite-necklace.jpg", "malachite-necklace-1", .62, 1),
  # gua sha, cleansing, tea, candles
- ("guasha-crystal-01.jpg", "gua-sha-1", .5, 1), ("guasha-crystal-03.jpg", "gua-sha-2", .4, 1), ("guasha-crystal-04.jpg", "gua-sha-3", .45, 1),
+ # gua sha in Yina's order (her 03 is the same file as 02, so it's left out)
+ ("guasha-crystal-01.jpg", "gua-sha-1", .5, 1), ("guasha-crystal-02.jpg", "gua-sha-2", .4, 1), ("guasha-crystal-04.jpg", "gua-sha-3", .45, 1),
  ("white-sage.jpg", "white-sage-1", .62, 1), ("palo-santo.jpg", "palo-santo-1", .68, 1),
  ("tea-01.jpg", "tea-1", .6, 1), ("tea-06.jpg", "tea-2", .55, 1), ("tea-04.jpg", "tea-3", .45, 1),
  ("traveler-candles-01.jpg", "traveler-candles-1", "whole", 1), ("traveler-candles-02.jpg", "traveler-candles-2", "whole", 1),
@@ -86,21 +89,54 @@ PRODUCTS = [
  ("intention-crystal-set-for-my-child-tumbled-stones-02.jpg", "child-set-2", "whole", 1),
  ("intention-crystal-set-seven-chakras-tumbled-stones-02.jpg", "chakras-set-2", "whole", 1),
 ]
+# Earrings (26 Oct 2026): Yina's photos made with Doubao AI, the pair first, then the styled shots, in her order.
+# Seven still carry the "豆包AI生成" label bottom right: their crops must stay clear of it (checked in square()).
+EARRINGS = [
+ ("abalone-shell-earrings", "abalone-earrings", 3), ("african-turquoise-earrings", "african-turquoise-earrings", 2),
+ ("calsite-earrings", "calcite-earrings", 1), ("flourite-earrings", "fluorite-earrings", 2),
+ ("labradorite-hexagon-shape-earrings", "labradorite-hexagon-earrings", 2), ("labradorite-teardrop-shape-earrings", "labradorite-teardrop-earrings", 2),
+ ("lapis-lazuli-ocean-jasper-earrings", "lapis-ocean-jasper-earrings", 2), ("malachite-earrings", "malachite-earrings", 2),
+ ("malachite-mini-earrings", "malachite-mini-earrings", 2), ("mini-pearls-earrings", "mini-pearl-earrings", 3),
+ ("moon-shape-tigers-eye-earrings", "tigers-eye-crescent-earrings", 2), ("ocean-jasper-earrings", "ocean-jasper-earrings", 2),
+ ("om-silver-earrings", "om-earrings", 2), ("pyrite-earrings", "pyrite-studs", 3),
+ ("tigers-eye-bead-earrings", "tigers-eye-bead-earrings", 2), ("tigers-eye-cylinder-earrings", "tigers-eye-cylinder-earrings", 2),
+ ("turquoise-pearl-earrings", "turquoise-pearl-earrings", 2), ("turquoise-ring-earrings", "turquoise-ring-earrings", 2),
+ ("turquoise-square-earrings", "turquoise-square-earrings", 2),
+]
+AI_LABEL = {"labradorite-hexagon-shape-earrings-02.PNG", "ocean-jasper-earrings-02.jpg", "turquoise-pearl-earrings-01.jpg", "turquoise-pearl-earrings-02.jpg",
+            "turquoise-ring-earrings-02.jpg", "turquoise-square-earrings-01.PNG", "turquoise-square-earrings-02.jpg"}
+EAR_FOCUS = {   # file -> (focal point, zoom) where the default (.5, 1) misses the pair or keeps the label
+ "turquoise-pearl-earrings-02.jpg": ((.5, .42), 1.15),   # a square photo: zoom in a little to leave the label out
+}
+def ear_files(prefix):
+    fs = sorted(f for f in os.listdir(SRC) if f.startswith(prefix + "-0") and not f.endswith("_.PNG"))   # "-02.jpg_.PNG" is a stray copy
+    return fs
+for _pre, _name, _n in EARRINGS:
+    _fs = ear_files(_pre)
+    assert len(_fs) == _n, (_pre, _fs)
+    PRODUCTS += [(f, f"{_name}-{k}", *EAR_FOCUS.get(f, (.5, 1))) for k, f in enumerate(_fs, 1)]
+
 # Page photos keep their own shape; the pages crop them with CSS (object-position set where they're used).
-# Not used yet: au1, w2, w3 carry a visible "豆包AI生成" (made with Doubao AI) label, a question for Yina.
+# W2.HEIC is Yina's real photo for the DIY Jewelry workshop (26 Oct 2026). Not used: au1, w2.jpg and w3 carry a visible
+# "豆包AI生成" (made with Doubao AI) label; the incense workshop (w3) is gone, and her new AU1 hasn't arrived yet.
 PAGES = [
- ("H2.jpg", "visit-candle-table"), ("W1.JPG", "workshop-candle"), ("au2.JPG", "about-family"),
+ ("H2.jpg", "visit-candle-table"), ("W1.JPG", "workshop-candle"), ("W2.HEIC", "workshop-diy"), ("au2.JPG", "about-family"),
  ("yina.JPG", "yina"), ("josh.JPG", "josh"),
 ]
 
 
 def load(name):
-    im = Image.open(os.path.join(SRC, name))
+    path = os.path.join(SRC, name)
+    if name.lower().endswith(".heic"):   # Pillow can't read HEIC: convert with macOS sips first
+        tmp = os.path.join(tempfile.mkdtemp(), "photo.jpg")
+        subprocess.run(["sips", "-s", "format", "jpeg", path, "--out", tmp], check=True, capture_output=True)
+        path = tmp
+    im = Image.open(path)
     im.draft("RGB", (2400, 2400))   # JPEG: decode at a reduced scale, the originals are up to 6720 px
     return ImageOps.exif_transpose(im).convert("RGB")
 
 
-def square(im, focus, zoom):
+def square(im, focus, zoom, src=""):
     w, h = im.size
     side = int(min(w, h) / zoom)
     if isinstance(focus, tuple):   # (x, y): both axes, for a zoomed-in cover
@@ -111,6 +147,7 @@ def square(im, focus, zoom):
         cx, cy = w / 2, focus * h
     x0 = int(min(max(cx - side / 2, 0), w - side))
     y0 = int(min(max(cy - side / 2, 0), h - side))
+    if src in AI_LABEL: assert y0 + side <= h * 0.92, "crop keeps the AI label: " + src
     return im.crop((x0, y0, x0 + side, y0 + side))
 
 
@@ -122,9 +159,17 @@ def save(im, name):
 
 
 if __name__ == "__main__":
+    # optional arguments: only the outputs whose names start with one of them, e.g. python3 tools/photos.py earrings diy
+    only = sys.argv[1:]
+    pick = lambda name: not only or any(name.startswith(o) or o in name for o in only)
+    n = 0
     for src, name, focus, zoom in PRODUCTS:
+        if not pick(name): continue
         im = load(src)
-        save(im if focus == "whole" else square(im, focus, zoom), "p/" + name)
+        save(im if focus == "whole" else square(im, focus, zoom, src), "p/" + name)
+        n += 1
     for src, name in PAGES:
+        if not pick(name): continue
         save(load(src), name)
-    print(len(PRODUCTS), "product photos and", len(PAGES), "page photos written to site/images/")
+        n += 1
+    print(n, "photos written to site/images/")

@@ -76,9 +76,9 @@
 <section class="section-tight">
   <div class="wrap">
     <div class="review-grid">
-      <div class="review-card"><p>"<mark class="tbc">The candle workshop was the best afternoon of my year. Yina made everyone feel at home.</mark>"</p><footer><mark class="tbc">Real quote, name & where from</mark></footer></div>
-      <div class="review-card"><p>"<mark class="tbc">My Akashic reading gave me the clarity I'd been looking for for months.</mark>"</p><footer><mark class="tbc">Real quote, name & where from</mark></footer></div>
-      <div class="review-card"><p>"<mark class="tbc">Bought zodiac sets for the whole family for Christmas. Everyone loved theirs.</mark>"</p><footer><mark class="tbc">Real quote, name & where from</mark></footer></div>
+      <div class="review-card"><p>"<mark class="tbc">The candle workshop was the best afternoon of my year. Yina made everyone feel at home.</mark>"</p><footer><mark class="tbc">5-star Google review, first name & initial</mark></footer></div>
+      <div class="review-card"><p>"<mark class="tbc">My Akashic reading gave me the clarity I'd been looking for for months.</mark>"</p><footer><mark class="tbc">5-star Google review, first name & initial</mark></footer></div>
+      <div class="review-card"><p>"<mark class="tbc">Bought zodiac sets for the whole family for Christmas. Everyone loved theirs.</mark>"</p><footer><mark class="tbc">5-star Google review, first name & initial</mark></footer></div>
     </div>
   </div>
 </section>
@@ -110,13 +110,13 @@
 renderChrome("home");
 document.getElementById("hero-note").innerHTML = `${WA_ICON} Book or order in one WhatsApp message · pay by FPS, PayMe or Alipay`;
 document.getElementById("hero-chip").innerHTML = `<strong>🕯 Christmas Gift Candle Making</strong>Sat ${tbc("5 &amp; 12 Dec")} · make gifts for the people you love`;
-document.getElementById("events-home").innerHTML = EVENTS.slice(0, 4).map(eventRow).join("");
+document.getElementById("events-home").innerHTML = upcomingEvents().slice(0, 4).map(eventRow).join("");
 renderGrid("grid-gifts", [32, 37, 28, 3].map(id => PRODUCTS.find(p => p.id === id)));
 document.getElementById("service-tiles").innerHTML = SERVICES.map(s => `
   <a class="service-tile" href="services.html#${s.slug}"><span class="glyph">${s.glyph}</span><h3>${s.name}</h3><p>${s.line}</p></a>`).join("") +
   `<a class="service-tile all" href="services.html"><h3>All services →</h3><p>Prices, times and booking</p></a>`;
 document.getElementById("visit-address").innerHTML = `${SHOP.address}, Mui Wo, Lantau Island, Hong Kong`;
-document.getElementById("visit-hours").innerHTML = `${tbc(SHOP.hours)} · or by appointment`;
+document.getElementById("visit-hours").innerHTML = `${SHOP.hours} · or by appointment`;
 document.getElementById("visit-btns").innerHTML = `
   <a class="btn btn-primary btn-wa" href="${wa("Hi Inner Bliss! I'd like to visit the shop. When are you open?")}" target="_blank" rel="noopener">${WA_ICON} WhatsApp us</a>
   <a class="btn btn-ghost" href="contact.html">Contact &amp; directions</a>`;

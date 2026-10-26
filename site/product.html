@@ -60,10 +60,14 @@
 <script>
 renderChrome("shop");
 
-const P = PRODUCTS.find(p => p.id === Number(new URLSearchParams(location.search).get("id"))) || PRODUCTS[0];
+// a merged listing keeps its old id as a forward (RETIRED in products-data.js), so old links still show the right piece
+const ASKED = Number(new URLSearchParams(location.search).get("id"));
+if (RETIRED[ASKED]) history.replaceState(null, "", "product.html?id=" + RETIRED[ASKED]);
+const P = PRODUCTS.find(p => p.id === (RETIRED[ASKED] || ASKED)) || PRODUCTS[0];
 const CAT = CATEGORIES[P.cat];
-const REQUIRED = /wrist|sign|zodiac|intention|size|scent|stone|blend/i;   // the customer must choose these; others default to the first value
+const REQUIRED = /wrist|sign|zodiac|intention|size|scent|stone|blend|design/i;   // the customer must choose these; others default to the first value
 const NO_PRICE = P.price == null;   // new pieces from Yina's photos: no price yet, so the button asks on WhatsApp
+const QUOTE = !!P.quote;            // a price range (the DIY bracelet): the button asks for a quote on WhatsApp
 const draft = (s) => (P.draft ? tbc(s) : s);   // my texts for the new pieces stay yellow until Yina checks them
 const chosen = P.options.map(o => (REQUIRED.test(o.name) && o.values.length > 1 ? null : o.values[0]));
 
@@ -107,6 +111,9 @@ if (P.images.length > 1) {
   }, { passive: true });
 }
 showImg(0);
+// photos made with AI (Yina's earrings, 26 Oct 2026): said plainly, and yellow until she confirms the line
+if (P.aiPhotos) document.getElementById("g-thumbs").insertAdjacentHTML("afterend",
+  `<p class="photo-note">${tbc("Photos are styled with AI. Each pair is handmade, so stones vary slightly.")}</p>`);
 
 // at a glance
 function glance() {
@@ -135,11 +142,14 @@ function renderOptions() {
   const missing = P.options.find((o, i) => chosen[i] === null);
   const price = v ? v.p : P.price;
   const from = !v && P.priceMax > P.price ? "from " : "";
-  document.getElementById("p-price").innerHTML = NO_PRICE ? tbc("Price to come") : `${from}${money(price, "main")}`;
-  document.getElementById("s-price").innerHTML = NO_PRICE ? tbc("Price to come") : `${from}${money(price)}`;
+  document.getElementById("p-price").innerHTML = NO_PRICE ? tbc("Price to come")
+    : QUOTE ? `${money(P.price, "range", P.priceMax)}<small class="price-note">depending on your design. Tell us your idea and we send you a quote on WhatsApp.</small>`
+    : `${from}${money(price, "main")}`;
+  document.getElementById("s-price").innerHTML = NO_PRICE ? tbc("Price to come") : QUOTE ? `${money(P.price)} to ${money(P.priceMax, "num")}` : `${from}${money(price)}`;
   const btn = document.getElementById("atc-main");
   if (missing) btn.textContent = `Choose your ${missing.name.toLowerCase()}`;
   else if (NO_PRICE) btn.innerHTML = `${WA_ICON} Ask about this piece`;
+  else if (QUOTE) btn.innerHTML = `${WA_ICON} Get your quote on WhatsApp`;
   else if (v && !v.a) btn.textContent = "Sold out in this option: ask us";
   else btn.innerHTML = `Add to order · ${money(price)}`;
   glance();
@@ -161,11 +171,13 @@ function addCurrent() {
   }
   const v = currentVariant();
   if (NO_PRICE) { window.open(wa(`Hi Yina! I'd love the ${P.name}${chosen.length ? " (" + chosen.join(", ") + ")" : ""}. What does it cost?`), "_blank", "noopener"); return; }
+  if (QUOTE) { window.open(wa(`Hi Yina! I'd like a quote for the ${P.name} (${chosen.join(", ")}). My idea for the design and charm: `), "_blank", "noopener"); return; }
   if (v && !v.a) { window.open(wa(`Hi Yina! Is the ${P.name} (${chosen.join(", ")}) coming back?`), "_blank", "noopener"); return; }
   addToCart(P.id, chosen.slice());
 }
 renderOptions();
 if (NO_PRICE) document.querySelector("#sticky-atc button").innerHTML = `${WA_ICON} Ask about it`;
+if (QUOTE) document.querySelector("#sticky-atc button").innerHTML = `${WA_ICON} Get a quote`;
 
 // details, folded away
 const CARE = {
