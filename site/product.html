@@ -111,9 +111,11 @@ if (P.images.length > 1) {
   }, { passive: true });
 }
 showImg(0);
-// photos made with AI (Yina's earrings, 26 Oct 2026): said plainly, and yellow until she confirms the line
-if (P.aiPhotos) document.getElementById("g-thumbs").insertAdjacentHTML("afterend",
-  `<p class="photo-note">${tbc("Photos are styled with AI. Each pair is handmade, so stones vary slightly.")}</p>`);
+// Yina confirmed the photos match the earrings and requested removal of the AI note (29 Oct).
+if (P.geometry) document.getElementById("g-thumbs").insertAdjacentHTML("afterend",
+  `<p class="photo-note">${P.geometry}</p>`);
+if (P.handle === "traveler-candles") document.getElementById("p-ask").insertAdjacentHTML("afterend",
+  `<p class="mt-2">Choose any signature scent from our main candle collection, or request your own custom scent. <a class="link" href="${wa("Hi Yina! I'd like a Traveler Crystal Candle. Can you help me choose a signature or custom scent?")}" target="_blank" rel="noopener">Message us on WhatsApp to choose your scent →</a></p>`);
 
 // at a glance
 function glance() {

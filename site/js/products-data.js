@@ -3,7 +3,7 @@
 // descriptions where they exist. Grouping follows Yina's menu map (Sept 2026). Regenerate: tools/gen_products.py.
 // From id 38: listings built from Yina's photos (16 Oct 2026), self-hosted under images/p/. "draft": my texts, shown
 // in yellow; "price": null means no price yet ("Price to come", the button asks on WhatsApp). "quote": a price range, and
-// the button asks for a quote on WhatsApp. "men": the Men filter. "aiPhotos": photos made with AI, noted on the product page.
+// the button asks for a quote on WhatsApp. "men": the Men filter. "aiPhotos": AI photo provenance retained internally; Yina confirmed accuracy and requested no public note (29 Oct).
 // RETIRED: ids of merged or removed listings and the listing that replaced them (ids never move or get reused).
 const PRODUCTS = [
  {
@@ -385,6 +385,9 @@ const PRODUCTS = [
    {
     "name": "Zodiac",
     "values": [
+     "Capricorn",
+     "Aquarius",
+     "Pisces",
      "Aries",
      "Taurus",
      "Gemini",
@@ -393,10 +396,7 @@ const PRODUCTS = [
      "Virgo",
      "Libra",
      "Scorpio",
-     "Sagittarius",
-     "Capricorn",
-     "Aquarius",
-     "Pisces"
+     "Sagittarius"
     ]
    },
    {
@@ -3763,6 +3763,9 @@ const PRODUCTS = [
    {
     "name": "Sign",
     "values": [
+     "Capricorn",
+     "Aquarius",
+     "Pisces",
      "Aries",
      "Taurus",
      "Gemini",
@@ -3771,10 +3774,7 @@ const PRODUCTS = [
      "Virgo",
      "Libra",
      "Scorpio",
-     "Sagittarius",
-     "Capricorn",
-     "Aquarius",
-     "Pisces"
+     "Sagittarius"
     ]
    }
   ],
@@ -4103,7 +4103,6 @@ const PRODUCTS = [
    }
   ],
   "id": 43,
-  "draft": true,
   "goodFor": "A slow self-care ritual",
   "story": "Gua sha is a traditional Chinese massage technique. With a cool crystal and a little face oil, a few minutes of skincare become a calming ritual."
  },
@@ -4232,7 +4231,6 @@ const PRODUCTS = [
   ],
   "goodFor": "Warmth, optimism and a gentle shield",
   "story": "Amber is tree resin, hardened over millions of years. It has long been worn as a warm, protective stone, said to lift the mood and bring light to heavy days.",
-  "draft": true,
   "care": "Amber is soft and light: keep it away from perfume, hot water and hard knocks. Cleanse it with sage or Palo Santo smoke, or on selenite.",
   "id": 44
  },
@@ -4361,7 +4359,6 @@ const PRODUCTS = [
   ],
   "goodFor": "Clarity, focus and amplifying your intentions",
   "story": "Clear quartz is known as the master healer. It is said to amplify energy and intention, which is why it sits beside so many other stones in our designs.",
-  "draft": true,
   "id": 45
  },
  {
@@ -4488,7 +4485,6 @@ const PRODUCTS = [
   ],
   "goodFor": "Balance, good fortune and a calm heart",
   "story": "In Chinese tradition jade is the stone of harmony and good fortune, passed down through families and worn for protection. Its deep green is said to calm the heart.",
-  "draft": true,
   "id": 46
  },
  {
@@ -4616,7 +4612,6 @@ const PRODUCTS = [
   ],
   "goodFor": "Focus, order and a clear mind",
   "story": "Fluorite is known as the stone of positivity. Its purple and green bands are said to clear mental clutter and help you focus.",
-  "draft": true,
   "care": "A softer stone: take it off for workouts, showers and swimming, and keep it away from perfume. Cleanse it with smoke or on selenite.",
   "id": 47
  },
@@ -4744,7 +4739,6 @@ const PRODUCTS = [
   ],
   "goodFor": "Lasting love, luck and harmony",
   "story": "The infinity link echoes our logo and stands for a bond without end. It is carried by jade, the stone of harmony and good fortune in Chinese tradition.",
-  "draft": true,
   "id": 48
  },
  {
@@ -4871,7 +4865,6 @@ const PRODUCTS = [
   ],
   "goodFor": "Harmony, wisdom and speaking your truth",
   "story": "Jade brings harmony and good fortune, and lapis lazuli, the stone of truth and wisdom, helps you say what you mean. Together they pair a calm heart with a clear voice.",
-  "draft": true,
   "id": 49
  },
  {
@@ -4997,7 +4990,6 @@ const PRODUCTS = [
   ],
   "goodFor": "Calm, meditation and clear communication",
   "story": "Kyanite is said to calm the mind and open communication, and it is one of the few stones believed never to hold on to negative energy.",
-  "draft": true,
   "id": 50
  },
  {
@@ -5125,7 +5117,6 @@ const PRODUCTS = [
   ],
   "goodFor": "Protection, intuition and change",
   "story": "Labradorite is known as the shielding stone. Its flashes of blue and gold are said to protect your energy and strengthen your intuition.",
-  "draft": true,
   "id": 51
  },
  {
@@ -5252,7 +5243,6 @@ const PRODUCTS = [
   ],
   "goodFor": "Truth, wisdom and self-expression",
   "story": "Lapis lazuli has been treasured for thousands of years as the stone of truth and wisdom. It is said to support honest communication and self-awareness.",
-  "draft": true,
   "care": "A softer stone: take it off for workouts, showers and swimming, and keep it away from perfume. Cleanse it with smoke or on selenite.",
   "id": 52
  },
@@ -5382,7 +5372,6 @@ const PRODUCTS = [
   ],
   "goodFor": "Protection, change and growth",
   "story": "Malachite is known as the traveller's protection stone and the stone of transformation. Its bands are said to absorb negative energy and carry you through change.",
-  "draft": true,
   "care": "Keep it dry: water and salt dull this stone. Take it off for showers and swimming, and cleanse it with sage or Palo Santo smoke, or on selenite.",
   "id": 53
  },
@@ -5511,7 +5500,6 @@ const PRODUCTS = [
   ],
   "goodFor": "Abundance, confidence and protection",
   "story": "Pyrite, also called fool's gold, is a classic stone of abundance and willpower. Paired with malachite, the stone of transformation, it is said to protect and attract.",
-  "draft": true,
   "care": "Keep it dry: water and salt dull this stone. Take it off for showers and swimming, and cleanse it with sage or Palo Santo smoke, or on selenite.",
   "id": 54
  },
@@ -5639,7 +5627,6 @@ const PRODUCTS = [
   ],
   "goodFor": "Energy, clarity and manifesting",
   "story": "Rabbit hair quartz is clear quartz with very fine threads of rutile inside. It is said to amplify energy and intention, and to help turn ideas into action.",
-  "draft": true,
   "id": 55
  },
  {
@@ -5765,7 +5752,6 @@ const PRODUCTS = [
   ],
   "goodFor": "Grounding, steady energy and calm",
   "story": "Red jasper, the stone of endurance, is said to ground and steady you. Amethyst brings calm and helps quiet a busy mind.",
-  "draft": true,
   "id": 56
  },
  {
@@ -5890,7 +5876,6 @@ const PRODUCTS = [
   ],
   "goodFor": "Self-love, kindness and connection",
   "story": "Rose quartz is the stone of unconditional love. It is said to open the heart to compassion, for others and for yourself.",
-  "draft": true,
   "id": 57
  },
  {
@@ -6127,7 +6112,6 @@ const PRODUCTS = [
   ],
   "goodFor": "Energy, abundance and protection",
   "story": "Rutilated quartz is known as the divinity stone: clear quartz with fine needles of rutile inside, said to amplify energy and help intentions take shape. The hamsa hand with its evil eye is a sign of protection in many cultures.",
-  "draft": true,
   "optionImages": {
    "Rainbow": 0,
    "Hamsa": 2
@@ -6259,7 +6243,6 @@ const PRODUCTS = [
   ],
   "goodFor": "Calm, meditation and grounding",
   "story": "Sandalwood has been used in meditation and prayer for centuries. Its gentle scent is said to calm the mind and ground your energy.",
-  "draft": true,
   "care": "Wood soaks up water and oils, so keep it dry and away from perfume, and the scent lasts longer. Cleanse it with smoke or on selenite.",
   "id": 60
  },
@@ -6386,7 +6369,6 @@ const PRODUCTS = [
   ],
   "goodFor": "Spiritual growth and intuition",
   "story": "Super seven holds seven minerals in one stone, among them amethyst, clear quartz and rutile. It is known as the stone of spiritual awakening.",
-  "draft": true,
   "id": 61
  },
  {
@@ -6513,7 +6495,6 @@ const PRODUCTS = [
   ],
   "goodFor": "Protection, courage and motivation",
   "story": "Black tourmaline is one of the best-known protection stones. Carnelian, the stone of creativity, is said to bring courage and motivation.",
-  "draft": true,
   "id": 62
  },
  {
@@ -6640,7 +6621,6 @@ const PRODUCTS = [
   ],
   "goodFor": "Protection, calm and communication",
   "story": "Turquoise has been worn as a protective amulet for thousands of years, especially by travellers. It is said to calm the mind and support honest communication.",
-  "draft": true,
   "care": "A softer stone: take it off for workouts, showers and swimming, and keep it away from perfume. Cleanse it with smoke or on selenite.",
   "id": 63
  },
@@ -6768,7 +6748,6 @@ const PRODUCTS = [
   ],
   "goodFor": "Protection, grounding and boundaries",
   "story": "Black tourmaline is the protection stone. It is said to absorb negative energy and help you keep healthy boundaries, at work and at home.",
-  "draft": true,
   "men": true,
   "id": 64
  },
@@ -6896,7 +6875,6 @@ const PRODUCTS = [
   ],
   "goodFor": "Calm, focus and clear communication",
   "story": "Kyanite is said to calm the mind and support clear communication. Om is the sound chanted at the start and end of meditation.",
-  "draft": true,
   "men": true,
   "id": 65
  },
@@ -7024,7 +7002,6 @@ const PRODUCTS = [
   ],
   "goodFor": "Protection, grounding and self-reflection",
   "story": "Obsidian is volcanic glass, known as the mirror stone. It is said to shield against negativity and help you see yourself honestly.",
-  "draft": true,
   "men": true,
   "id": 66
  },
@@ -7152,7 +7129,6 @@ const PRODUCTS = [
   ],
   "goodFor": "Grounding, calm and letting go of stress",
   "story": "Smoky quartz is known as the grounding stone. It is said to help release stress and bring you back to the present.",
-  "draft": true,
   "men": true,
   "id": 67
  },
@@ -7392,7 +7368,6 @@ const PRODUCTS = [
   ],
   "goodFor": "Intuition, self-love and new beginnings",
   "story": "Moonstone, the stone of new beginnings, is said to support intuition and emotional balance. Rhodochrosite, the stone of well-being, is said to open the heart to self-love. The photos show some of the charms you can choose from.",
-  "draft": true,
   "optionImages": {
    "Rhodochrosite": 0,
    "Moonstone": 1
@@ -7407,8 +7382,8 @@ const PRODUCTS = [
   "cat": "jewellery",
   "sub": "necklaces",
   "style": null,
-  "price": null,
-  "priceMax": null,
+  "price": 230.0,
+  "priceMax": 230.0,
   "images": [
    "images/p/flower-of-life-necklace-1"
   ],
@@ -7424,7 +7399,7 @@ const PRODUCTS = [
   "variants": [],
   "goodFor": "Connection, harmony and balance",
   "story": "The Flower of Life is made of overlapping circles that form one perfect pattern. Found in temples around the world, it stands for the connection of all life.",
-  "draft": true,
+  "geometry": "Overlapping circles form the Flower of Life. In sacred geometry, the pattern represents the connection of all life, harmony and balance.",
   "id": 69
  },
  {
@@ -7434,8 +7409,8 @@ const PRODUCTS = [
   "cat": "jewellery",
   "sub": "necklaces",
   "style": null,
-  "price": null,
-  "priceMax": null,
+  "price": 230.0,
+  "priceMax": 230.0,
   "images": [
    "images/p/sri-yantra-necklace-1"
   ],
@@ -7451,7 +7426,7 @@ const PRODUCTS = [
   "variants": [],
   "goodFor": "Manifesting, focus and abundance",
   "story": "The Sri Yantra is formed by nine interlocking triangles around a central point. In Hindu tradition it is used in meditation and is said to attract abundance.",
-  "draft": true,
+  "geometry": "Nine interlocking triangles surround a central point in the Sri Yantra. In Hindu tradition, this sacred diagram is used for meditation and symbolizes the union of feminine and masculine energies.",
   "id": 70
  },
  {
@@ -7461,8 +7436,8 @@ const PRODUCTS = [
   "cat": "jewellery",
   "sub": "necklaces",
   "style": null,
-  "price": null,
-  "priceMax": null,
+  "price": 580.0,
+  "priceMax": 580.0,
   "images": [
    "images/p/malachite-necklace-1"
   ],
@@ -7478,7 +7453,6 @@ const PRODUCTS = [
   "variants": [],
   "goodFor": "Protection, transformation and growth",
   "story": "Malachite is known as the traveller's protection stone and the stone of transformation. No two pendants have the same bands.",
-  "draft": true,
   "care": "Keep it dry: water and salt dull this stone. Take it off for showers and swimming, and cleanse it with sage or Palo Santo smoke, or on selenite.",
   "id": 71
  },
@@ -7529,7 +7503,6 @@ const PRODUCTS = [
   ],
   "goodFor": "Clearing a space and fresh starts",
   "story": "Burning white sage, or smudging, is a cleansing ritual with deep roots in the Indigenous traditions of North America. Light the tip, set an intention and let the smoke move through the room.",
-  "draft": true,
   "care": "Light the tip, let the flame go out and let the smoke drift through the room. Rest it in a fireproof dish, keep a window open and never leave it burning.",
   "id": 72
  },
@@ -7557,7 +7530,6 @@ const PRODUCTS = [
   "variants": [],
   "goodFor": "Calm, cleansing and a sweet, woody scent",
   "story": "Palo Santo, Spanish for holy wood, comes from a tree in South America. It is traditionally burned to cleanse a space and invite calm.",
-  "draft": true,
   "care": "Light the tip, let the flame go out and let the smoke drift through the room. Rest it in a fireproof dish, keep a window open and never leave it burning.",
   "id": 73
  },
@@ -7587,21 +7559,21 @@ const PRODUCTS = [
    {
     "name": "Blend",
     "values": [
-     "Light & Fresh",
+     "Lean Living",
      "Keep Calm",
      "Skin & Beauty",
      "Fast Asleep",
      "Energy & Focus",
      "Cycle Comfort",
      "Gut Soother",
-     "Winter Warmer"
+     "Immune Ritual"
     ]
    }
   ],
   "variants": [
    {
     "o": [
-     "Light & Fresh"
+     "Lean Living"
     ],
     "p": 55.0,
     "a": true
@@ -7650,7 +7622,7 @@ const PRODUCTS = [
    },
    {
     "o": [
-     "Winter Warmer"
+     "Immune Ritual"
     ],
     "p": 55.0,
     "a": true
@@ -7658,7 +7630,6 @@ const PRODUCTS = [
   ],
   "goodFor": "A quiet tea ritual, morning or evening",
   "story": "Each pouch holds a loose blend of herbs, flowers and fruit, enough for five or more cups. Brew a cup, hold it in both hands and give yourself a few quiet minutes.",
-  "draft": true,
   "optionImages": {
    "Skin & Beauty": 1
   },
@@ -7690,7 +7661,6 @@ const PRODUCTS = [
   "variants": [],
   "goodFor": "Calm evenings at home or away",
   "story": "Each tin is hand-poured in Mui Wo and topped with crystals to keep once the candle has burned down.",
-  "draft": true,
   "photoFit": "whole",
   "id": 75
  },
@@ -7720,7 +7690,6 @@ const PRODUCTS = [
   "variants": [],
   "goodFor": "Calm, intuition and the energy of the sea",
   "story": "Abalone shell is said to carry the soothing energy of the ocean. Its rainbow shimmer is nacre, the same material pearls are made of.",
-  "draft": true,
   "care": "A softer stone: take it off for workouts, showers and swimming, and keep it away from perfume. Cleanse it with smoke or on selenite.",
   "aiPhotos": true,
   "id": 76
@@ -7750,7 +7719,6 @@ const PRODUCTS = [
   "variants": [],
   "goodFor": "Growth, change and fresh energy",
   "story": "Despite its name, African turquoise is a jasper. It is known as the stone of evolution, said to encourage growth and new beginnings.",
-  "draft": true,
   "aiPhotos": true,
   "id": 77
  },
@@ -7778,7 +7746,6 @@ const PRODUCTS = [
   "variants": [],
   "goodFor": "Confidence, warmth and motivation",
   "story": "Yellow calcite is said to lift the mood and boost motivation. Its warm colour is a small reminder to keep going.",
-  "draft": true,
   "care": "A softer stone: take it off for workouts, showers and swimming, and keep it away from perfume. Cleanse it with smoke or on selenite.",
   "aiPhotos": true,
   "id": 78
@@ -7808,7 +7775,6 @@ const PRODUCTS = [
   "variants": [],
   "goodFor": "Focus, order and a clear mind",
   "story": "Fluorite is known as the stone of positivity. Its purple and green tones are said to clear mental clutter and help you focus.",
-  "draft": true,
   "care": "A softer stone: take it off for workouts, showers and swimming, and keep it away from perfume. Cleanse it with smoke or on selenite.",
   "aiPhotos": true,
   "id": 79
@@ -7838,7 +7804,6 @@ const PRODUCTS = [
   "variants": [],
   "goodFor": "Protection, intuition and change",
   "story": "Labradorite is known as the shielding stone. Its flashes of colour are said to protect your energy and strengthen your intuition.",
-  "draft": true,
   "aiPhotos": true,
   "id": 80
  },
@@ -7867,7 +7832,6 @@ const PRODUCTS = [
   "variants": [],
   "goodFor": "Protection, intuition and calm",
   "story": "Labradorite is known as the shielding stone, said to guard your energy and support your intuition through times of change.",
-  "draft": true,
   "aiPhotos": true,
   "id": 81
  },
@@ -7896,7 +7860,6 @@ const PRODUCTS = [
   "variants": [],
   "goodFor": "Truth, calm and self-expression",
   "story": "Lapis lazuli is the stone of truth and wisdom. Ocean jasper, found by the sea in Madagascar, is said to bring calm and patience.",
-  "draft": true,
   "care": "A softer stone: take it off for workouts, showers and swimming, and keep it away from perfume. Cleanse it with smoke or on selenite.",
   "aiPhotos": true,
   "id": 82
@@ -7926,7 +7889,6 @@ const PRODUCTS = [
   "variants": [],
   "goodFor": "Protection, change and growth",
   "story": "Malachite is known as the traveller's protection stone and the stone of transformation. No two squares have the same bands.",
-  "draft": true,
   "care": "Keep it dry: water and salt dull this stone. Take it off for showers and swimming, and cleanse it with sage or Palo Santo smoke, or on selenite.",
   "aiPhotos": true,
   "id": 83
@@ -7956,7 +7918,6 @@ const PRODUCTS = [
   "variants": [],
   "goodFor": "Protection and courage for change",
   "story": "Malachite is said to absorb negative energy and support you through change. Its deep green is the colour of growth.",
-  "draft": true,
   "care": "Keep it dry: water and salt dull this stone. Take it off for showers and swimming, and cleanse it with sage or Palo Santo smoke, or on selenite.",
   "aiPhotos": true,
   "id": 84
@@ -7987,7 +7948,6 @@ const PRODUCTS = [
   "variants": [],
   "goodFor": "Gentle love, calm and elegance",
   "story": "Pearls grow slowly inside the shell, layer by layer. They are a symbol of wisdom gained through experience, and of gentle, loving energy.",
-  "draft": true,
   "care": "A softer stone: take it off for workouts, showers and swimming, and keep it away from perfume. Cleanse it with smoke or on selenite.",
   "aiPhotos": true,
   "id": 85
@@ -8017,7 +7977,6 @@ const PRODUCTS = [
   "variants": [],
   "goodFor": "Courage, confidence and protection",
   "story": "Tiger's eye is the stone of courage, said to bring confidence and protection. The crescent moon stands for new phases and intuition.",
-  "draft": true,
   "aiPhotos": true,
   "id": 86
  },
@@ -8046,7 +8005,6 @@ const PRODUCTS = [
   "variants": [],
   "goodFor": "Calm, patience and joy",
   "story": "Ocean jasper is found by the sea in Madagascar. It is said to bring calm, patience and a gentle joy.",
-  "draft": true,
   "aiPhotos": true,
   "id": 87
  },
@@ -8075,7 +8033,6 @@ const PRODUCTS = [
   "variants": [],
   "goodFor": "Calm, meditation and presence",
   "story": "Om is the sound chanted at the start and end of meditation and yoga. It stands for the connection of all things.",
-  "draft": true,
   "aiPhotos": true,
   "id": 88
  },
@@ -8105,7 +8062,6 @@ const PRODUCTS = [
   "variants": [],
   "goodFor": "Abundance, confidence and protection",
   "story": "Pyrite, also called fool's gold, is a classic stone of abundance and willpower, and is said to shield you from negative energy.",
-  "draft": true,
   "care": "Keep it dry: water and salt dull this stone. Take it off for showers and swimming, and cleanse it with sage or Palo Santo smoke, or on selenite.",
   "aiPhotos": true,
   "id": 89
@@ -8135,7 +8091,6 @@ const PRODUCTS = [
   "variants": [],
   "goodFor": "Courage, focus and protection",
   "story": "Tiger's eye is known as the stone of courage. Its moving bands of light are said to sharpen focus and protect.",
-  "draft": true,
   "aiPhotos": true,
   "id": 90
  },
@@ -8164,7 +8119,6 @@ const PRODUCTS = [
   "variants": [],
   "goodFor": "Confidence, grounding and focus",
   "story": "Tiger's eye is said to bring confidence and grounding, and to help you stay focused on what matters.",
-  "draft": true,
   "aiPhotos": true,
   "id": 91
  },
@@ -8193,7 +8147,6 @@ const PRODUCTS = [
   "variants": [],
   "goodFor": "Protection, calm and gentle love",
   "story": "Turquoise has been worn as a protective stone for thousands of years. Paired with a pearl, it feels calm and gentle.",
-  "draft": true,
   "care": "A softer stone: take it off for workouts, showers and swimming, and keep it away from perfume. Cleanse it with smoke or on selenite.",
   "aiPhotos": true,
   "id": 92
@@ -8223,7 +8176,6 @@ const PRODUCTS = [
   "variants": [],
   "goodFor": "Protection, calm and communication",
   "story": "Turquoise is one of the oldest protective stones, worn especially by travellers. It is said to calm the mind and support honest communication.",
-  "draft": true,
   "care": "A softer stone: take it off for workouts, showers and swimming, and keep it away from perfume. Cleanse it with smoke or on selenite.",
   "aiPhotos": true,
   "id": 93
@@ -8253,7 +8205,6 @@ const PRODUCTS = [
   "variants": [],
   "goodFor": "Protection and calm",
   "story": "Turquoise has been treasured as a protective amulet for thousands of years. The dark veins, called matrix, make every nugget unique.",
-  "draft": true,
   "care": "A softer stone: take it off for workouts, showers and swimming, and keep it away from perfume. Cleanse it with smoke or on selenite.",
   "aiPhotos": true,
   "id": 94

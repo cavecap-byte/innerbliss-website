@@ -93,9 +93,9 @@ const FAQ = [
   ["It's my first time. Which session should I choose?", `Tell us what's going on and what you'd like to feel afterwards, and Yina will suggest one. <a class="link" href="${wa("Hi Yina! It's my first time and I'm not sure which session is right for me. ")}" target="_blank" rel="noopener">Ask on WhatsApp →</a>`],
   ["Do I need any experience or beliefs?", "No. Come as you are, curious or sceptical. We explain everything as we go."],
   ["What should I wear or bring?", "Comfortable clothes. For readings, bring your questions. Water is always there for you."],
-  ["Can I do a session online?", `Yes. Reiki works as distance healing, and Akashic Records consultations are online too${tbc(", and so are Tarot readings")}. Crystal Healing and Kinesiology are in person in Mui Wo.`],
+  ["Can I do a session online?", `Yes. Reiki works as distance healing, and Akashic Records consultations are online too, and so are Tarot readings. Crystal Healing and Kinesiology are in person in Mui Wo.`],
   ["Can I give a session as a gift?", `Yes, with a <a class="link" href="gifts.html#vouchers">gift voucher</a> for any session, workshop or the shop.`],
-  ["Does this replace medical care?", tbc("Our sessions support relaxation and wellbeing. They don't replace medical or psychological care, and we're happy to work alongside it.")],
+  ["Does this replace medical care?", "Our sessions support relaxation and wellbeing. They don't replace medical or psychological care, and we're happy to work alongside it."],
 ];
 document.getElementById("faq-list").innerHTML = FAQ.map(([q, a]) =>
   `<details><summary>${q}</summary><div class="acc-body"><p>${a}</p></div></details>`).join("");

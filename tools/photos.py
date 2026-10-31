@@ -118,10 +118,10 @@ for _pre, _name, _n in EARRINGS:
 
 # Page photos keep their own shape; the pages crop them with CSS (object-position set where they're used).
 # W2.HEIC is Yina's real photo for the DIY Jewelry workshop (26 Oct 2026). Not used: au1, w2.jpg and w3 carry a visible
-# "豆包AI生成" (made with Doubao AI) label; the incense workshop (w3) is gone, and her new AU1 hasn't arrived yet.
+# "豆包AI生成" (made with Doubao AI) label; the incense workshop (w3) is gone, AU1 was replaced with her real landscape on 29 Oct 2026.
 PAGES = [
  ("H2.jpg", "visit-candle-table"), ("W1.JPG", "workshop-candle"), ("W2.HEIC", "workshop-diy"), ("au2.JPG", "about-family"),
- ("yina.JPG", "yina"), ("josh.JPG", "josh"),
+ ("au1-real-2026-10-29.jpg", "about-mui-wo"), ("yina.JPG", "yina"), ("josh.JPG", "josh"),
 ]
 
 

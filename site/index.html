@@ -76,9 +76,9 @@
 <section class="section-tight">
   <div class="wrap">
     <div class="review-grid">
-      <div class="review-card"><p>"<mark class="tbc">The candle workshop was the best afternoon of my year. Yina made everyone feel at home.</mark>"</p><footer><mark class="tbc">5-star Google review, first name & initial</mark></footer></div>
-      <div class="review-card"><p>"<mark class="tbc">My Akashic reading gave me the clarity I'd been looking for for months.</mark>"</p><footer><mark class="tbc">5-star Google review, first name & initial</mark></footer></div>
-      <div class="review-card"><p>"<mark class="tbc">Bought zodiac sets for the whole family for Christmas. Everyone loved theirs.</mark>"</p><footer><mark class="tbc">5-star Google review, first name & initial</mark></footer></div>
+      <div class="review-card"><p>"Josh was awesome in making sure everything was exactly what I wanted before they posted the items!"</p><footer>Juliette S. · 5-star Google review</footer></div>
+      <div class="review-card"><p>"I got a truly special bracelet made here, love it!"</p><footer>Alberto L. · 5-star Google review</footer></div>
+      <div class="review-card"><p>"BEST soy wax candle that I have ever purchased. Friendly owner."</p><footer>KNR I · 5-star Google review</footer></div>
     </div>
   </div>
 </section>
@@ -109,7 +109,7 @@
 <script>
 renderChrome("home");
 document.getElementById("hero-note").innerHTML = `${WA_ICON} Book or order in one WhatsApp message · pay by FPS, PayMe or Alipay`;
-document.getElementById("hero-chip").innerHTML = `<strong>🕯 Christmas Gift Candle Making</strong>Sat ${tbc("5 &amp; 12 Dec")} · make gifts for the people you love`;
+document.getElementById("hero-chip").innerHTML = `<strong>🕯 Seaside workshops</strong>${upcomingEvents().map(e => new Date(e.date + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" })).join(" · ")} · choose your workshop on WhatsApp`;
 document.getElementById("events-home").innerHTML = upcomingEvents().slice(0, 4).map(eventRow).join("");
 renderGrid("grid-gifts", [32, 37, 28, 3].map(id => PRODUCTS.find(p => p.id === id)));
 document.getElementById("service-tiles").innerHTML = SERVICES.map(s => `

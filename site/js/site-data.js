@@ -17,13 +17,12 @@ const SHOP = {
 };
 
 // "images/..." are self-hosted (Yina's photos, 16 Oct 2026, made by tools/photos.py); the rest still come from Shopify.
-// W2 (DIY Jewelry) is her real photo since 26 Oct 2026. AU1 isn't used: the file we have carries a visible "made with
-// Doubao AI" label and her replacement hasn't arrived. W3 was for the incense workshop, which is gone.
+// W2 is her real DIY photo (26 Oct); AU1 is her real Mui Wo landscape (29 Oct). W3 is no longer used.
 const IMG = {
   giftsCandle: "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/KashgarBazaar--InnerBlissDesigns-Orange_Clove.png?v=1725511824",
   workshopCandle: "images/workshop-candle",     // W1
   workshopDiy: "images/workshop-diy",           // W2
-  sunset: "https://innerblissdesigns.com/cdn/shop/files/ChatGPT_Image_Nov_5_2025_05_42_42_PM.png",
+  sunset: "images/about-mui-wo",
   family: "images/about-family",                // AU2
   yina: "images/yina",
   josh: "images/josh",
@@ -32,7 +31,7 @@ const IMG = {
 // Order follows Yina's menu map. "short" is the one-liner shown in the menus.
 // confirmed: Yina's own copy, price and length (feedback file, 15 Oct 2026), shown without yellow.
 // Without it, "meta" and "expect" are my drafts (yellow). Prices are HK$, shown with money(): Sound Bath and Tarot have
-// Yina's prices (26 Oct 2026) while their length, host and texts are still mine.
+// Yina's prices (26 Oct 2026); remaining displayed copy was approved on 29 Oct. Hosts stay omitted where not named.
 // expectTitle: the label of the "What happens" box. priceNote replaces a price (Women's Circles), badge sits beside the name.
 const SERVICES = [
   { slug: "crystal-healing", name: "Crystal Healing", glyph: "💎", with: "Yina & Josh", short: "Rebalance your energy with crystals",
@@ -52,14 +51,14 @@ const SERVICES = [
     price: 950, confirmed: true, expectTitle: "What happens during a session",
     expect: "Kinesiology utilizes gentle muscle monitoring (biofeedback) to communicate directly with your body's subconscious and nervous system. During an 80-minute session, Josh assesses subtle physical, emotional, and energetic imbalances that may be causing pain, stress, or fatigue. By identifying the root causes of these disruptions rather than just addressing surface symptoms, Josh uses tailored correction techniques to restore balance, release stored tension, and reactivate your body's natural self-healing capabilities." },
   { slug: "sound-bath", name: "Sound Bath", glyph: "🔔", with: null, short: "Singing bowls to calm body and mind",
-    line: "Lie back as singing bowls wash over you, privately or in a small group.", meta: "60 min · private or group", price: 680,
+    line: "Lie back as singing bowls wash over you, privately or in a small group.", meta: "60 min · private or group", price: 680, confirmed: true,
     expect: "You lie on a mat under a blanket while singing bowls play around you. No experience needed: you simply listen and rest." },
   { slug: "womens-circles", name: "Women's Circles", glyph: "🌕", with: null, short: "Share, reflect and set intentions together",
     line: "A warm gathering to share, reflect and set intentions with other women.", meta: "In-person gathering, Mui Wo",
     confirmed: true, priceNote: "Donation-based, pay what you can", badge: "Donation-based",
     expect: "A small group sits together in a calm, held space: a short meditation, sharing only if you wish, and setting intentions for the month ahead." },
   { slug: "tarot", name: "Tarot Card Reading", glyph: "🃏", with: null, short: "Insight for a question or a crossroads",
-    line: "Insight into a question or a crossroads, read with care.", meta: "45 min · in person or online", price: 450,
+    line: "Insight into a question or a crossroads, read with care.", meta: "45 min · in person or online", price: 450, confirmed: true,
     expect: "Bring a question or a situation. The cards are drawn and read with care, and we talk through what they show and what could help you move forward." },
 ];
 
@@ -73,14 +72,13 @@ const WORKSHOPS = [
     line: "Design and knot your own crystal bracelet, with stones chosen for your intention." },
 ];
 
-// Upcoming dates: ALL placeholders, to be replaced with Yina's real season calendar
+// Dates supplied by Yina on 15 Oct, restored at Michael's request on 31 Oct.
+// Workshop type is confirmed on WhatsApp; 2:30 pm is her standard slot (26 Oct).
 const EVENTS = [
-  { date: "2026-10-17", day: "Sat", workshop: "candle-making", title: "Candle Making: Autumn Scents", time: "2:30 pm" },
-  { date: "2026-11-07", day: "Sat", workshop: "diy-jewellery", title: "DIY Crystal Bracelets", time: "2:30 pm" },
-  { date: "2026-11-21", day: "Sat", workshop: "candle-making", title: "Candle Making: Holiday Edition", time: "2:30 pm" },
-  { date: "2026-12-05", day: "Sat", workshop: "candle-making", title: "Christmas Gift Candle Making", time: "2:30 pm" },
-  { date: "2026-12-12", day: "Sat", workshop: "candle-making", title: "Christmas Gift Candle Making", time: "2:30 pm" },
-  { date: "2026-12-21", day: "Mon", workshop: null, service: "sound-bath", title: "Winter Solstice Sound Bath", time: "7:30 pm" },
+  { date: "2026-10-31", day: "Sat", title: "Seaside workshop", time: "2:30 pm" },
+  { date: "2026-11-02", day: "Mon", title: "Seaside workshop", time: "2:30 pm" },
+  { date: "2026-11-22", day: "Sun", title: "Seaside workshop", time: "2:30 pm" },
+  { date: "2026-12-12", day: "Sat", title: "Seaside workshop", time: "2:30 pm" },
 ];
 
 // Menu copy. Visible text says "Jewelry" (Yina's SEO choice, 15 Oct 2026); the internal key and URLs stay "jewellery".

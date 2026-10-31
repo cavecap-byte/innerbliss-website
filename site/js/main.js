@@ -58,16 +58,16 @@ const menuItem = (href, label, desc, glyph = "") =>
   `<a class="mi" href="${href}">${glyph ? `<span class="mi-ico">${glyph}</span>` : ""}<span class="mi-txt"><span class="mi-label">${label}</span><span class="mi-desc">${desc}</span></span></a>`;
 const subLinks = (subs) => subs ? `<div class="mi-subs">${subs.map(([l, h]) => `<a href="${h}">${l}</a>`).join("")}</div>` : "";
 
-// dates still to come (the placeholder calendar has dates that have passed)
+// Upcoming dates follow the shop calendar in Hong Kong, regardless of visitor time zone.
 function upcomingEvents() {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Hong_Kong", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
   return EVENTS.filter((e) => e.date >= today);
 }
 function nextEvent() {
   return upcomingEvents()[0] || EVENTS[EVENTS.length - 1];
 }
-// workshops run at Yina's standard 2:30 pm slot (confirmed 26 Oct 2026); other times are still placeholders
-const eventTime = (e) => (e.workshop ? e.time : tbc(e.time));
+// Workshops use Yina's confirmed standard 2:30 pm slot.
+const eventTime = (e) => e.time;
 
 function menuContent() {
   const services = SERVICES.map((s) => menuItem(`services.html#${s.slug}`, s.name, s.short, s.glyph)).join("");
@@ -90,7 +90,7 @@ function menuContent() {
   const next = `
     <div class="next-card">
       <span class="next-kicker">Next date</span>
-      <span class="next-date">${tbc(`${e.day} ${d.getDate()} ${mon}`)}</span>
+      <span class="next-date">${e.day} ${d.getDate()} ${mon}</span>
       <span class="mi-label">${e.title}</span>
       <span class="mi-desc">${eventTime(e)} · Mui Wo shop</span>
       <a class="btn btn-primary btn-sm btn-wa" href="${wa(`Hi Yina! I'd like to book: ${e.title} on ${e.day} ${d.getDate()} ${mon}. Number of people: `)}" target="_blank" rel="noopener">${WA_ICON} Book a seat</a>
@@ -132,8 +132,6 @@ function renderChrome(active) {
   const header = document.getElementById("site-header");
   if (header) {
     header.innerHTML = `
-      <div class="note-proto">Festive-season draft, built from Yina's feedback: <a href="feedback.html">see what changed →</a>
-        <button class="tbc-toggle" id="tbc-toggle" onclick="toggleTbc()"></button></div>
       <div class="announce">🕯 Festive workshops now booking &nbsp;·&nbsp; <strong>Free shipping in Hong Kong</strong> &nbsp;·&nbsp; Order easily on WhatsApp</div>
       <div class="site-header">
         <div class="header-inner">
@@ -344,15 +342,15 @@ function renderGrid(elId, list) {
 function eventPrice(e) {
   const w = WORKSHOPS.find((w) => w.slug === e.workshop);
   if (w && w.price) return money(w.price);
-  return tbc("HK$ price");
+  return "Confirm workshop & price on WhatsApp";
 }
 function eventRow(e) {
   const d = new Date(e.date + "T12:00:00");
   const mon = d.toLocaleString("en-US", { month: "short" });
-  const link = e.workshop ? `workshops.html#${e.workshop}` : `services.html#${e.service}`;
+  const link = e.workshop ? `workshops.html#${e.workshop}` : (e.service ? `services.html#${e.service}` : "workshops.html#dates");
   const book = wa(`Hi Yina! I'd like to book: ${e.title} on ${e.day} ${d.getDate()} ${mon}. Number of people: `);
   return `<div class="event-row">
-    <div class="event-date">${tbc(`<span class="ed-day">${d.getDate()}</span><span class="ed-mon">${mon}</span>`)}</div>
+    <div class="event-date"><span class="ed-day">${d.getDate()}</span><span class="ed-mon">${mon}</span></div>
     <div class="event-info"><a href="${link}" class="event-title">${e.title}</a>
       <div class="event-meta">${e.day} · ${eventTime(e)} · Mui Wo shop · ${eventPrice(e)}</div></div>
     <a class="btn btn-ghost btn-sm" href="${book}" target="_blank" rel="noopener">Book</a>

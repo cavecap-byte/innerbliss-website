@@ -336,15 +336,15 @@ out[-1].update({"price": 280.0, "priceMax": 450.0})
 new("flower-of-life-necklace", "jewellery", "necklaces", None, "Flower of Life Necklace", "Sacred geometry pendant", ["grounding", "intuition"], "Connection, harmony and balance",
     "The Flower of Life, one of the oldest sacred symbols, as a delicate pendant.",
     "For anyone drawn to sacred geometry, and a meaningful gift for someone starting a spiritual path.",
-    "The Flower of Life is made of overlapping circles that form one perfect pattern. Found in temples around the world, it stands for the connection of all life.", ["flower-of-life-necklace-1"])
+    "The Flower of Life is made of overlapping circles that form one perfect pattern. Found in temples around the world, it stands for the connection of all life.", ["flower-of-life-necklace-1"], price=230, geometry="Overlapping circles form the Flower of Life. In sacred geometry, the pattern represents the connection of all life, harmony and balance.")
 new("sri-yantra-necklace", "jewellery", "necklaces", None, "Sri Yantra Necklace", "Sacred geometry pendant", ["abundance", "intuition"], "Manifesting, focus and abundance",
     "The Sri Yantra, a sacred symbol for manifesting, as a pendant to wear every day.",
     "For anyone setting big intentions who wants a daily reminder of them.",
-    "The Sri Yantra is formed by nine interlocking triangles around a central point. In Hindu tradition it is used in meditation and is said to attract abundance.", ["sri-yantra-necklace-1"])
+    "The Sri Yantra is formed by nine interlocking triangles around a central point. In Hindu tradition it is used in meditation and is said to attract abundance.", ["sri-yantra-necklace-1"], price=230, geometry="Nine interlocking triangles surround a central point in the Sri Yantra. In Hindu tradition, this sacred diagram is used for meditation and symbolizes the union of feminine and masculine energies.")
 new("malachite-necklace", "jewellery", "necklaces", None, "Malachite Pendant Necklace", "Malachite pendant", ["protection", "new-beginnings"], "Protection, transformation and growth",
     "A bold slice of banded malachite, each pendant with its own pattern.",
     "For anyone in a season of change, and for travellers.",
-    "Malachite is known as the traveller's protection stone and the stone of transformation. No two pendants have the same bands.", ["malachite-necklace-1"], care="dry")
+    "Malachite is known as the traveller's protection stone and the stone of transformation. No two pendants have the same bands.", ["malachite-necklace-1"], care="dry", price=580)
 # smudging, tea, candles
 new("white-sage", "cleansing", "sage", None, "White Sage Smudge Bundle", "Hand-tied white sage · small or large pack", ["protection", "new-beginnings"], "Clearing a space and fresh starts",
     "A hand-tied bundle of white sage to clear your home, your crystals and your mind.",
@@ -355,10 +355,8 @@ new("palo-santo", "cleansing", "palo-santo", None, "Palo Santo Sticks", "Palo Sa
     "Holy wood with a sweet, woody scent, to clear a room and settle the mind.",
     "For anyone who wants a gentle daily cleansing ritual, and for recharging crystals.",
     "Palo Santo, Spanish for holy wood, comes from a tree in South America. It is traditionally burned to cleanse a space and invite calm.", ["palo-santo-1"], care="sage", price=85)
-# Tea: eight blends at HK$55 a pack (Yina, 26 Oct 2026), in her order. Two of her names are softened like "Keep Calm"
-# (her "Weight Loss" and "Cold Fighting" are health claims ads get rejected for), and "Gut & Smoother" read as "Gut Soother":
-# all three asked on feedback.html.
-TEA = ["Light & Fresh", "Keep Calm", "Skin & Beauty", "Fast Asleep", "Energy & Focus", "Cycle Comfort", "Gut Soother", "Winter Warmer"]
+# Tea: eight blends at HK$55, with Yina's final names (29 Oct 2026).
+TEA = ["Lean Living", "Keep Calm", "Skin & Beauty", "Fast Asleep", "Energy & Focus", "Cycle Comfort", "Gut Soother", "Immune Ritual"]
 new("ritual-tea", "tea", None, None, "Ritual Tea", "Eight handmade blends", ["calm", "energy"], "A quiet tea ritual, morning or evening",
     "Handmade blends for every mood, from Keep Calm and Fast Asleep to Energy & Focus.",
     "For anyone who wants a small daily ritual, and a lovely stocking filler.",
@@ -453,12 +451,21 @@ earring("turquoise-square-earrings", "Turquoise Nugget Earrings", "Turquoise nug
   "For anyone who loves bold natural stones and a pop of colour.",
   "Turquoise has been treasured as a protective amulet for thousands of years. The dark veins, called matrix, make every nugget unique.", 2, 230, "soft")
 
+# Yina approved all other yellow product copy and prices on 29 Oct 2026.
+# Reorder options without changing photo indices, variants, or stable product ids.
+zodiac_order = ["Capricorn", "Aquarius", "Pisces", "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius"]
+for item in out:
+    item.pop("draft", None)
+    for option in item["options"]:
+        if option["name"].lower() in ("sign", "zodiac"):
+            option["values"].sort(key=lambda v: zodiac_order.index(v))
+
 hdr = """// Product data for the festive-season draft, taken from the live Inner Bliss catalog (products.json, 27 Sep 2026).
 // Prices, options, stock and photos are real. Names are shortened; "forWho" lines come from Yina's own product
 // descriptions where they exist. Grouping follows Yina's menu map (Sept 2026). Regenerate: tools/gen_products.py.
 // From id 38: listings built from Yina's photos (16 Oct 2026), self-hosted under images/p/. "draft": my texts, shown
 // in yellow; "price": null means no price yet ("Price to come", the button asks on WhatsApp). "quote": a price range, and
-// the button asks for a quote on WhatsApp. "men": the Men filter. "aiPhotos": photos made with AI, noted on the product page.
+// the button asks for a quote on WhatsApp. "men": the Men filter. "aiPhotos": AI photo provenance retained internally; Yina confirmed accuracy and requested no public note (29 Oct).
 // RETIRED: ids of merged or removed listings and the listing that replaced them (ids never move or get reused).
 """
 cats = """
