@@ -1,7 +1,7 @@
 // Product data for the festive-season draft, taken from the live Inner Bliss catalog (products.json, 27 Sep 2026).
-// Prices, options, stock and photos are real. Names are shortened; "forWho" lines come from Yina's own product
-// descriptions where they exist. Grouping follows Yina's menu map (Sept 2026). Regenerate: tools/gen_products.py.
-// From id 38: listings built from Yina's photos (16 Oct 2026), self-hosted under images/p/. "draft": my texts, shown
+// Prices, options and stock are real. All photos are self-hosted under images/p/. Names are shortened; "forWho"
+// lines come from Yina's own product descriptions where they exist. Grouping follows Yina's menu map (Sept 2026).
+// Regenerate products and sitemap: tools/gen_products.py. From id 38: listings built from Yina's photos (16 Oct 2026). "draft": my texts, shown
 // in yellow; "price": null means no price yet ("Price to come", the button asks on WhatsApp). "quote": a price range, and
 // the button asks for a quote on WhatsApp. "men": the Men filter. "aiPhotos": AI photo provenance retained internally; Yina confirmed accuracy and requested no public note (29 Oct).
 // RETIRED: ids of merged or removed listings and the listing that replaced them (ids never move or get reused).
@@ -17,12 +17,12 @@ const PRODUCTS = [
   "price": 285.0,
   "priceMax": 305.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/Screenshot2023-01-30at10.53.07PM.png?v=1725513535",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/Screenshot2023-01-30at10.53.21PM.png?v=1725513540",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/Screenshot2023-01-30at10.52.52PM.png?v=1725513545",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/LapisLazuli_TibetanCube_HeartBracelet_TheStoneofTruth_Wisdom.png?v=1725513549",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/LapisLazuli_CircularEvilEyeBracelet_TheStoneofTruth_Wisdom.png?v=1725513554",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/LapisLazuli_OvalEvilEyeBracelet_TheStoneofTruth_Wisdom.png?v=1725513558"
+   "images/p/legacy-1-1",
+   "images/p/legacy-1-2",
+   "images/p/legacy-1-3",
+   "images/p/legacy-1-4",
+   "images/p/legacy-1-5",
+   "images/p/legacy-1-6"
   ],
   "intentions": [
    "protection",
@@ -361,18 +361,18 @@ const PRODUCTS = [
   "price": 250.0,
   "priceMax": 250.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Aries_ZodiacAdjustableHealingCrystalBracelet_InnerBlissDesigns.jpg?v=1740992049",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Taurus_ZodiacAdjustableHealingCrystalBracelet_InnerBlissDesigns.jpg?v=1740992049",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Gemini_ZodiacAdjustableHealingCrystalBracelet_InnerBlissDesigns.jpg?v=1740992049",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Cancer_ZodiacAdjustableHealingCrystalBracelet_InnerBlissDesigns.jpg?v=1740992049",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Leo_ZodiacAdjustableHealingCrystalBracelet_InnerBlissDesigns.jpg?v=1740992049",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Virgo_ZodiacAdjustableHealingCrystalBracelet_InnerBlissDesigns.jpg?v=1740992049",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Libra_ZodiacAdjustableHealingCrystalBracelet_InnerBlissDesigns.jpg?v=1740992049",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Scorpio_ZodiacAdjustableHealingCrystalBracelet_InnerBlissDesigns.jpg?v=1740992049",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Sagitarrius_ZodiacAdjustableHealingCrystalBracelet_InnerBlissDesigns.jpg?v=1740992049",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Capricorn_ZodiacAdjustableHealingCrystalBracelet_InnerBlissDesigns.jpg?v=1753516181",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Aquarius_ZodiacAdjustableHealingCrystalBracelet_InnerBlissDesigns.jpg?v=1753516181",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Pisces_ZodiacAdjustableHealingCrystalBracelet_InnerBlissDesigns.jpg?v=1740992049"
+   "images/p/legacy-2-1",
+   "images/p/legacy-2-2",
+   "images/p/legacy-2-3",
+   "images/p/legacy-2-4",
+   "images/p/legacy-2-5",
+   "images/p/legacy-2-6",
+   "images/p/legacy-2-7",
+   "images/p/legacy-2-8",
+   "images/p/legacy-2-9",
+   "images/p/legacy-2-10",
+   "images/p/legacy-2-11",
+   "images/p/legacy-2-12"
   ],
   "intentions": [
    "intuition"
@@ -740,14 +740,14 @@ const PRODUCTS = [
   "price": 250.0,
   "priceMax": 300.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Seven_Chakras_Intentions_Adjustable_Healing_Crystal_Bracelet_Inner_Bliss_Designs.jpg?v=1740994644",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Creativity_Self-Expression_Intentions_Adjustable_Healing_Crystal_Bracelet_Inner_Bliss_Designs.jpg?v=1740994731",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Fears_Phobias_Intentions_Adjustable_Healing_Crystal_Bracelet_Inner_Bliss_Designs.jpg?v=1740994750",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Love_Relationships_Intentions_Adjustable_Healing_Crystal_Bracelet_Inner_Bliss_Designs.jpg?v=1740994768",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Psychic_Protection_Intentions_Adjustable_Healing_Crystal_Bracelet_Inner_Bliss_Designs.jpg?v=1740994794",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Self-Patience_Forgiveness_Intentions_Adjustable_Healing_Crystal_Bracelet_Inner_Bliss_Designs.jpg?v=1740994811",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Sleep_Enhancement_Intentions_Adjustable_Healing_Crystal_Bracelet_Inner_Bliss_Designs.jpg?v=1740994825",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Study_Concentration_Intentions_Adjustable_Healing_Crystal_Bracelet_Inner_Bliss_Designs.jpg?v=1740994841"
+   "images/p/legacy-3-1",
+   "images/p/legacy-3-2",
+   "images/p/legacy-3-3",
+   "images/p/legacy-3-4",
+   "images/p/legacy-3-5",
+   "images/p/legacy-3-6",
+   "images/p/legacy-3-7",
+   "images/p/legacy-3-8"
   ],
   "intentions": [
    "new-beginnings",
@@ -998,9 +998,9 @@ const PRODUCTS = [
   "price": 675.0,
   "priceMax": 675.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/BronzeRutilatedQuartz_GoldPlatedLion_Pixiu.jpg?v=1725514489",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/Rutilatedquartzpixiu.jpg?v=1725514492",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/RutilatedQuartzPixiu3.jpg?v=1725514495"
+   "images/p/legacy-4-1",
+   "images/p/legacy-4-2",
+   "images/p/legacy-4-3"
   ],
   "intentions": [
    "abundance",
@@ -1073,12 +1073,12 @@ const PRODUCTS = [
   "price": 675.0,
   "priceMax": 675.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/il_fullxfull.3605125338_ssgc.jpg?v=1725512234",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/il_fullxfull.3652739713_n47q.jpg?v=1725512237",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/il_fullxfull.3652739513_pwlg.jpg?v=1725512241",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/il_fullxfull.3605125352_lj3g.jpg?v=1725512245",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/il_fullxfull.3743424348_1ri8.jpg?v=1725512247",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/il_fullxfull.3743424252_3oo9.jpg?v=1725512249"
+   "images/p/legacy-5-1",
+   "images/p/legacy-5-2",
+   "images/p/legacy-5-3",
+   "images/p/legacy-5-4",
+   "images/p/legacy-5-5",
+   "images/p/legacy-5-6"
   ],
   "intentions": [
    "energy",
@@ -1149,10 +1149,10 @@ const PRODUCTS = [
   "price": 315.0,
   "priceMax": 355.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/il_fullxfull.3743468384_l0js.jpg?v=1725512204",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/il_fullxfull.3743468406_hkmn.jpg?v=1725512207",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/il_fullxfull.4670272363_1aua.jpg?v=1725512210",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/il_fullxfull.4621879942_o26f.jpg?v=1725512212"
+   "images/p/legacy-6-1",
+   "images/p/legacy-6-2",
+   "images/p/legacy-6-3",
+   "images/p/legacy-6-4"
   ],
   "intentions": [
    "love"
@@ -1325,11 +1325,11 @@ const PRODUCTS = [
   "price": 380.0,
   "priceMax": 380.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/il_fullxfull.3900227377_474b.jpg?v=1725512216",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/il_fullxfull.3900239123_eilz.jpg?v=1725512220",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/il_fullxfull.3852729096_b31m.jpg?v=1725512224",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/il_fullxfull.3900227355_mmg8.jpg?v=1725512228",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/il_fullxfull.4622396139_2em3.jpg?v=1725512231"
+   "images/p/legacy-7-1",
+   "images/p/legacy-7-2",
+   "images/p/legacy-7-3",
+   "images/p/legacy-7-4",
+   "images/p/legacy-7-5"
   ],
   "intentions": [
    "abundance",
@@ -1416,12 +1416,12 @@ const PRODUCTS = [
   "price": 155.0,
   "priceMax": 215.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/carnalian.jpg?v=1725514694",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/carnalianq.jpg?v=1725514698",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/carnaliandd.jpg?v=1725514701",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/carnalian2.jpg?v=1725514703",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/Carnelian_StretchyCordBracelet_TheStoneofCreativity.jpg?v=1725514707",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/Carnelian_StretchyCordBracelet_TheStoneofCreativity2.jpg?v=1725514708"
+   "images/p/legacy-8-1",
+   "images/p/legacy-8-2",
+   "images/p/legacy-8-3",
+   "images/p/legacy-8-4",
+   "images/p/legacy-8-5",
+   "images/p/legacy-8-6"
   ],
   "intentions": [
    "energy"
@@ -1789,8 +1789,8 @@ const PRODUCTS = [
   "price": 375.0,
   "priceMax": 375.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/WatermelonTourmaline_StretchyCordBraceletwithGoldToneEvilEye_ThePsychicShieldStone.jpg?v=1725512900",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/WatermelonTourmaline_StretchyCordBraceletwithGoldToneEvilEye_ThePsychicShieldStone2.jpg?v=1725512903"
+   "images/p/legacy-9-1",
+   "images/p/legacy-9-2"
   ],
   "intentions": [
    "protection"
@@ -1871,11 +1871,11 @@ const PRODUCTS = [
   "price": 280.0,
   "priceMax": 280.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/PearlBracelet_GoldPlatedSpacerBeads_EvilEye_TheStoneOfSensuality4.jpg?v=1725514733",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/IMG_3498copy.jpg?v=1725514735",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/pearl1.jpg?v=1725514737",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/IMG_3501copy.jpg?v=1725514740",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/PearlBracelet_GoldPlatedSpacerBeads_EvilEye_TheStoneOfSensuality5.jpg?v=1725514743"
+   "images/p/legacy-10-1",
+   "images/p/legacy-10-2",
+   "images/p/legacy-10-3",
+   "images/p/legacy-10-4",
+   "images/p/legacy-10-5"
   ],
   "intentions": [
    "protection",
@@ -1938,12 +1938,12 @@ const PRODUCTS = [
   "price": 320.0,
   "priceMax": 375.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/SevenChakraStoneBracelet-Tourmaline_LavaonSeleniteCleansingPlate_04d4bd95-7fb3-439c-bef4-7805e934daac.jpg?v=1725512260",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/SevenChakraStoneBracelet-ClearQuartz_fba9a403-fcf5-44c3-a05d-c306ef4edbb1.jpg?v=1725512264",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/SevenChakraStoneBracelet-LavaStone_39cda623-3533-4970-bc1b-e15dfd475398.jpg?v=1725512268",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/SevenChakraStoneBracelet-SmokyQuartzRondelle_1570b929-5522-4725-a013-e96702fd0223.jpg?v=1725512270",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/SevenChakraStoneBracelet-Tourmaline_LavaonSelenitePlate_8ffdc1d7-a60f-4621-8b17-cd2ad372f744.jpg?v=1725512274",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/SevenChakraStoneBracelet-Tourmaline_bd7a4c6c-165b-4344-8579-fd29627ceeb6.jpg?v=1725512277"
+   "images/p/legacy-11-1",
+   "images/p/legacy-11-2",
+   "images/p/legacy-11-3",
+   "images/p/legacy-11-4",
+   "images/p/legacy-11-5",
+   "images/p/legacy-11-6"
   ],
   "intentions": [
    "grounding"
@@ -2441,8 +2441,8 @@ const PRODUCTS = [
   "price": 250.0,
   "priceMax": 325.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/Rhodochrosite_HealingCrystalStretchyCordBraceletw_GoldToneHeart_THESTONEOFWELLBEING_TRAUMA.jpg?v=1725512351",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/Rhodochrosite_HealingCrystalStretchyCordBraceletw_GoldToneHeart_THESTONEOFWELLBEING_TRAUMA1.jpg?v=1725512354"
+   "images/p/legacy-12-1",
+   "images/p/legacy-12-2"
   ],
   "intentions": [
    "love"
@@ -2680,7 +2680,7 @@ const PRODUCTS = [
   "price": 360.0,
   "priceMax": 420.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/Flower_CherryBlossom_Agate_PendantNecklace_TheStoneofNewBirth.jpg?v=1725513108"
+   "images/p/legacy-13-1"
   ],
   "intentions": [
    "new-beginnings",
@@ -2735,12 +2735,12 @@ const PRODUCTS = [
   "price": 358.0,
   "priceMax": 438.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/AmberNecklace_MixedBalticAmber_Honey_Lemon_Cherry_Cognac_TitaniumPyriteSpacers.jpg?v=1725514757",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/amber5.jpg?v=1725514760",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/AmberNecklace_MixedBalticAmber_Honey_Lemon_Cherry_Cognac_TitaniumPyriteSpacers2.jpg?v=1725514762",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/amber3.jpg?v=1725514765",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/amber4.jpg?v=1725514768",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/amber1.jpg?v=1725514770"
+   "images/p/legacy-14-1",
+   "images/p/legacy-14-2",
+   "images/p/legacy-14-3",
+   "images/p/legacy-14-4",
+   "images/p/legacy-14-5",
+   "images/p/legacy-14-6"
   ],
   "intentions": [
    "energy",
@@ -2795,9 +2795,9 @@ const PRODUCTS = [
   "price": 220.0,
   "priceMax": 220.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/Labradorite_ChipandCross_DangleEarrings_TheShieldingStone.jpg?v=1725513606",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/Labradorite_ChipandCross_DangleEarrings_TheShieldingStone2.jpg?v=1725513609",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/Labradorite_ChipandCross_DangleEarrings_TheShieldingStone3.jpg?v=1725513612"
+   "images/p/legacy-15-1",
+   "images/p/legacy-15-2",
+   "images/p/legacy-15-3"
   ],
   "intentions": [
    "protection",
@@ -2821,8 +2821,8 @@ const PRODUCTS = [
   "price": 220.0,
   "priceMax": 220.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/Pearl_DangleEarrings_GoldPlatedDroplets_StoneofSensuality.jpg?v=1725513509",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/Pearl_DangleEarrings_GoldPlatedDroplets_StoneofSensuality2.jpg?v=1725513511"
+   "images/p/legacy-16-1",
+   "images/p/legacy-16-2"
   ],
   "intentions": [
    "love"
@@ -2845,8 +2845,8 @@ const PRODUCTS = [
   "price": 170.0,
   "priceMax": 170.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/LapisLazuli_StudEarrings_StoneofTruth_Wisdom.jpg?v=1725513440",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/LapisLazuli_StudEarrings_StoneofTruth_Wisdom2.jpg?v=1725513442"
+   "images/p/legacy-17-1",
+   "images/p/legacy-17-2"
   ],
   "intentions": [
    "intuition"
@@ -2869,7 +2869,7 @@ const PRODUCTS = [
   "price": 190.0,
   "priceMax": 190.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/LOVE_RELATIONSHIPS-INTENTIONSTUMBLEDSTONESET.png?v=1725512591",
+   "images/p/legacy-18-1",
    "images/p/love-set-2"
   ],
   "intentions": [
@@ -2893,7 +2893,7 @@ const PRODUCTS = [
   "price": 225.0,
   "priceMax": 225.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/ANTI-ANXIETY_DEPRESSION-INTENTIONSTUMBLEDSTONESET.png?v=1725512585",
+   "images/p/legacy-19-1",
    "images/p/calm-set-2"
   ],
   "intentions": [
@@ -2917,7 +2917,7 @@ const PRODUCTS = [
   "price": 190.0,
   "priceMax": 190.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/SLEEPENHANCEMENT-INTENTIONSTUMBLEDSTONESET.jpg?v=1725512587",
+   "images/p/legacy-20-1",
    "images/p/sleep-set-2"
   ],
   "intentions": [
@@ -2941,7 +2941,7 @@ const PRODUCTS = [
   "price": 250.0,
   "priceMax": 250.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/GOODLUCK-INTENTIONSTUMBLEDSTONESET.png?v=1725512445",
+   "images/p/legacy-21-1",
    "images/p/luck-set-2"
   ],
   "intentions": [
@@ -2965,7 +2965,7 @@ const PRODUCTS = [
   "price": 225.0,
   "priceMax": 225.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/PSYCHICPROTECTION-INTENTIONSTUMBLEDSTONESET.png?v=1725512419",
+   "images/p/legacy-22-1",
    "images/p/protection-set-2"
   ],
   "intentions": [
@@ -2989,7 +2989,7 @@ const PRODUCTS = [
   "price": 225.0,
   "priceMax": 225.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/NEWBEGINNINGS-INTENTIONSTUMBLEDSTONESET.png?v=1725512423",
+   "images/p/legacy-23-1",
    "images/p/new-beginnings-set-2"
   ],
   "intentions": [
@@ -3013,7 +3013,7 @@ const PRODUCTS = [
   "price": 190.0,
   "priceMax": 190.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/STRENGTH-INTENTIONSTUMBLEDSTONESET.png?v=1725512415"
+   "images/p/legacy-24-1"
   ],
   "intentions": [
    "energy"
@@ -3036,7 +3036,7 @@ const PRODUCTS = [
   "price": 190.0,
   "priceMax": 190.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/STUDY-INTENTIONSTUMBLEDSTONESET.png?v=1725512440",
+   "images/p/legacy-25-1",
    "images/p/study-set-2"
   ],
   "intentions": [
@@ -3061,7 +3061,7 @@ const PRODUCTS = [
   "price": 225.0,
   "priceMax": 225.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/FORMYCHILD-INTENTIONSTUMBLEDSTONESET.png?v=1725512358",
+   "images/p/legacy-26-1",
    "images/p/child-set-2"
   ],
   "intentions": [
@@ -3086,7 +3086,7 @@ const PRODUCTS = [
   "price": 220.0,
   "priceMax": 220.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/SEVENCHAKRAS_GROUNDING-INTENTIONSTUMBLEDSTONESET.png?v=1725512595",
+   "images/p/legacy-27-1",
    "images/p/chakras-set-2"
   ],
   "intentions": [
@@ -3110,8 +3110,8 @@ const PRODUCTS = [
   "price": 590.0,
   "priceMax": 590.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/SmudgingKit_Sage_PaloSanto_3copy.jpg?v=1725513986",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/SmudgingKit_Sage_PaloSanto_copy.jpg?v=1725513989"
+   "images/p/legacy-28-1",
+   "images/p/legacy-28-2"
   ],
   "intentions": [
    "protection",
@@ -3135,10 +3135,10 @@ const PRODUCTS = [
   "price": 190.0,
   "priceMax": 375.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/ThinTowerSmallcopy.jpg?v=1725514498",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/ThinTowerSmall.4copy.jpg?v=1725514501",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/ThinTowerTall5copy.jpg?v=1725514503",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/ThinTowerTall6copy.jpg?v=1725514506"
+   "images/p/legacy-29-1",
+   "images/p/legacy-29-2",
+   "images/p/legacy-29-3",
+   "images/p/legacy-29-4"
   ],
   "intentions": [
    "calm",
@@ -3193,11 +3193,11 @@ const PRODUCTS = [
   "price": 275.0,
   "priceMax": 275.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/IMG_3630_1.jpg?v=1725514582",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/IMG_3632_1.jpg?v=1725514585",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/IMG_3631_1.jpg?v=1725514589",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/IMG_3633_1.jpg?v=1725514593",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/IMG_3634_1.jpg?v=1725514597"
+   "images/p/legacy-30-1",
+   "images/p/legacy-30-2",
+   "images/p/legacy-30-3",
+   "images/p/legacy-30-4",
+   "images/p/legacy-30-5"
   ],
   "intentions": [
    "calm"
@@ -3243,9 +3243,9 @@ const PRODUCTS = [
   "price": 245.0,
   "priceMax": 375.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/Selenite_NaturalHealingSpiralWand_Medium_2copy.jpg?v=1725514509",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/Selenite_NaturalHealingSpiralWand_Medium_5.jpg?v=1725514512",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/Selenite_NaturalHealingSpiralWand_Medium_4copy.jpg?v=1725514515"
+   "images/p/legacy-31-1",
+   "images/p/legacy-31-2",
+   "images/p/legacy-31-3"
   ],
   "intentions": [
    "calm",
@@ -3300,12 +3300,12 @@ const PRODUCTS = [
   "price": 350.0,
   "priceMax": 350.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Zen_Tranquility_-_RV_3.jpg?v=1751607949",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/FallIntoAppalachia.png?v=1751607949",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/ByTheHandful.png?v=1751607949",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/HolidayHoopla.png?v=1751607949",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Spice_EverythingNice.png?v=1751607949",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/SpicePatchHarvest.png?v=1751607949"
+   "images/p/legacy-32-1",
+   "images/p/legacy-32-2",
+   "images/p/legacy-32-3",
+   "images/p/legacy-32-4",
+   "images/p/legacy-32-5",
+   "images/p/legacy-32-6"
   ],
   "intentions": [
    "calm",
@@ -3376,12 +3376,12 @@ const PRODUCTS = [
   "price": 350.0,
   "priceMax": 350.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/KashgarBazaar--InnerBlissDesigns-Cinnamon.png?v=1725511779",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/KashgarBazaar--InnerBlissDesigns-CANDLES.png?v=1725511793",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/KashgarBazaar-InnerBlissDesigns-InHands_335d7ad3-bf26-4723-add2-fbf9f8b67ddb.png?v=1725511807",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/KashgarBazaar--InnerBlissDesigns-Orange_Clove.png?v=1725511824",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Sparkling_Sunset_Delight_-_Inner_Bliss_-_Crystal_Candle.png?v=1751433537",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Sparkling_Sunset_Delight_-_Inner_Bliss_-_Crystal_Candle_-_Wood_Display.png?v=1751433539"
+   "images/p/legacy-33-1",
+   "images/p/legacy-33-2",
+   "images/p/legacy-33-3",
+   "images/p/legacy-33-4",
+   "images/p/legacy-33-5",
+   "images/p/legacy-33-6"
   ],
   "intentions": [
    "calm",
@@ -3452,12 +3452,12 @@ const PRODUCTS = [
   "price": 350.0,
   "priceMax": 350.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/SacredRituals-InnerBlissDesigns-SmudgeCandle.png?v=1725512194",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/NaturalSage_PaloSanto_InnerBliss.jpg?v=1725512196",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Serenity_in_Bloom_-_Inner_Bliss_-_Sandalwood_Rose_Candle.png?v=1751436083",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Serenity_in_Bloom_-_Inner_Bliss_-_Sandalwood_Rose_Candle_on_Wood.png?v=1751436085",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Serenity_in_Bloom_-_Inner_Bliss_-_Sandalwood_Rose_Candle_on_Wood_with_spice.png?v=1751436082",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Serenity_in_Bloom_-_Inner_Bliss_-_Sandalwood_Rose_Candle_in_Hands.png?v=1751436081"
+   "images/p/legacy-34-1",
+   "images/p/legacy-34-2",
+   "images/p/legacy-34-3",
+   "images/p/legacy-34-4",
+   "images/p/legacy-34-5",
+   "images/p/legacy-34-6"
   ],
   "intentions": [
    "new-beginnings",
@@ -3528,12 +3528,12 @@ const PRODUCTS = [
   "price": 350.0,
   "priceMax": 350.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Limoncello-InnerBlissDesigns-CandleinHands.png?v=1725511909",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Limoncello-InnerBlissDesigns-Candle.png?v=1725511922",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/HImalayan_High.png?v=1751442198",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Granada_s_Allure.png?v=1751441308",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Persephone_s_Awakening.png?v=1751441308",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/Midnight_Blossom_-_Inner_Bliss_-_Healing_Candle.png?v=1751441051"
+   "images/p/legacy-35-1",
+   "images/p/legacy-35-2",
+   "images/p/legacy-35-3",
+   "images/p/legacy-35-4",
+   "images/p/legacy-35-5",
+   "images/p/legacy-35-6"
   ],
   "intentions": [
    "energy",
@@ -3604,7 +3604,7 @@ const PRODUCTS = [
   "price": 55.0,
   "priceMax": 55.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/StickIncense-BundleBurning-INNERBLISScopy.jpg?v=1762852247"
+   "images/p/legacy-36-1"
   ],
   "intentions": [
    "grounding",
@@ -3739,18 +3739,18 @@ const PRODUCTS = [
   "price": 190.0,
   "priceMax": 190.0,
   "images": [
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/ARIES.png?v=1725512394",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/TAURUS.png?v=1725512390",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/GEMINI.png?v=1725512386",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/CANCER.png?v=1725512383",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/LEO.png?v=1725512379",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/VIRGO.png?v=1725512375",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/LIBRA.png?v=1725512371",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/SCORPIO.png?v=1725512366",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/SAGITTARIUS.png?v=1725512362",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/CAPRICORN.png?v=1725512407",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/AQUARIUS.png?v=1725512403",
-   "https://cdn.shopify.com/s/files/1/0592/2655/4500/products/PISCES.png?v=1725512399"
+   "images/p/legacy-37-1",
+   "images/p/legacy-37-2",
+   "images/p/legacy-37-3",
+   "images/p/legacy-37-4",
+   "images/p/legacy-37-5",
+   "images/p/legacy-37-6",
+   "images/p/legacy-37-7",
+   "images/p/legacy-37-8",
+   "images/p/legacy-37-9",
+   "images/p/legacy-37-10",
+   "images/p/legacy-37-11",
+   "images/p/legacy-37-12"
   ],
   "intentions": [
    "intuition"

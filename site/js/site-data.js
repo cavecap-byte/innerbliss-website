@@ -16,10 +16,10 @@ const SHOP = {
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Mui+Wo+Cooked+Food+Market+Ferry+Pier+Road+Lantau",
 };
 
-// "images/..." are self-hosted (Yina's photos, 16 Oct 2026, made by tools/photos.py); the rest still come from Shopify.
+// All photos are self-hosted and made by tools/photos.py.
 // W2 is her real DIY photo (26 Oct); AU1 is her real Mui Wo landscape (29 Oct). W3 is no longer used.
 const IMG = {
-  giftsCandle: "https://cdn.shopify.com/s/files/1/0592/2655/4500/files/KashgarBazaar--InnerBlissDesigns-Orange_Clove.png?v=1725511824",
+  giftsCandle: "images/p/legacy-33-4",
   workshopCandle: "images/workshop-candle",     // W1
   workshopDiy: "images/workshop-diy",           // W2
   sunset: "images/about-mui-wo",

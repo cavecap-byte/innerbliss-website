@@ -37,7 +37,7 @@ function setCurrency(c) {
   applyMoney();
   updateCartUI();
 }
-// Shopify CDN photos are resized by URL; self-hosted ones ("images/...", made by tools/photos.py) come in four widths
+// Self-hosted photos ("images/...", made by tools/photos.py) come in four widths; remote URLs retain CDN resizing support
 const LOCAL_W = [160, 360, 600, 900];
 const img = (u, w) => /^https?:/.test(u)
   ? u + (u.includes("?") ? "&" : "?") + "width=" + w + "&quality=70"

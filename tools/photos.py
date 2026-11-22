@@ -1,6 +1,8 @@
-"""Turn Yina's photos (input/photos, gitignored) into the WebP files the site serves (site/images/).
+"""Turn Yina's photos and the saved Shopify catalog photos into WebP files under site/images/.
 
 Usage (from the project root):  python3 tools/photos.py
+Use python3 tools/photos.py legacy mission-sunset for only the old Shopify photos. Their public source
+URLs and stable local names are kept in tools/data/legacy_photos.json; original downloads are not retained.
 Needs Pillow with WebP support. Every photo gets four widths: 160, 360, 600 and 900 px,
 named <name>-<width>.webp, which is what img() in site/js/main.js asks for.
 
@@ -12,7 +14,7 @@ unless Yina numbered the photos herself (rutilated quartz, DIY, gua sha and the 
 "whole" keeps the photo's own shape: tumbled-set cards (stone names near the edges), photos shown with
 photoFit "whole", and the page photos, which their pages crop with CSS.
 """
-import os, subprocess, sys, tempfile
+import io, json, os, subprocess, sys, tempfile, urllib.request
 from PIL import Image, ImageOps
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -123,6 +125,34 @@ PAGES = [
  ("H2.jpg", "visit-candle-table"), ("W1.JPG", "workshop-candle"), ("W2.HEIC", "workshop-diy"), ("au2.JPG", "about-family"),
  ("au1-real-2026-10-29.jpg", "about-mui-wo"), ("yina.JPG", "yina"), ("josh.JPG", "josh"),
 ]
+REMOTE_PAGES = [
+ ("https://innerblissdesigns.com/cdn/shop/files/ChatGPT_Image_Nov_5_2025_05_42_42_PM.png?width=1400&quality=60", "mission-sunset"),
+]
+LEGACY_MANIFEST = os.path.join(ROOT, "tools", "data", "legacy_photos.json")
+
+
+def legacy_manifest():
+    if os.path.exists(LEGACY_MANIFEST):
+        return json.load(open(LEGACY_MANIFEST))
+    text = open(os.path.join(ROOT, "site", "js", "products-data.js")).read()
+    products = json.loads(text.split("const PRODUCTS = ", 1)[1].split(";\nconst RETIRED", 1)[0])
+    rows = [{"url": u, "name": f"legacy-{p['id']}-{k}"} for p in products for k, u in enumerate(p["images"], 1) if u.startswith("http")]
+    assert rows, "legacy photo manifest is missing and products-data.js has no remote photos"
+    with open(LEGACY_MANIFEST, "w") as f:
+        json.dump(rows, f, indent=2)
+        f.write("\n")
+    return rows
+
+
+def remote(url, name, widths=WIDTHS):
+    if all(os.path.exists(os.path.join(OUT, f"{name}-{w}.webp")) for w in widths):
+        return
+    req = urllib.request.Request(url, headers={"User-Agent": "InnerBlissPhotoMigration/1.0"})
+    with urllib.request.urlopen(req, timeout=45) as response:
+        im = Image.open(io.BytesIO(response.read()))
+        im.draft("RGB", (2400, 2400))
+        im = ImageOps.exif_transpose(im)
+        save(im, name, widths)
 
 
 def load(name):
@@ -151,9 +181,9 @@ def square(im, focus, zoom, src=""):
     return im.crop((x0, y0, x0 + side, y0 + side))
 
 
-def save(im, name):
+def save(im, name, widths=WIDTHS):
     os.makedirs(os.path.dirname(os.path.join(OUT, name)), exist_ok=True)
-    for w in WIDTHS:
+    for w in widths:
         r = im if im.width <= w else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
         r.save(os.path.join(OUT, f"{name}-{w}.webp"), "WEBP", quality=72, method=6)
 
@@ -163,6 +193,14 @@ if __name__ == "__main__":
     only = sys.argv[1:]
     pick = lambda name: not only or any(name.startswith(o) or o in name for o in only)
     n = 0
+    for row in legacy_manifest():
+        if not pick(row["name"]): continue
+        remote(row["url"], "p/" + row["name"])
+        n += 1
+    for url, name in REMOTE_PAGES:
+        if not pick(name): continue
+        remote(url, name, (900, 1400))
+        n += 1
     for src, name, focus, zoom in PRODUCTS:
         if not pick(name): continue
         im = load(src)

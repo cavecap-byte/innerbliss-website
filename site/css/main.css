@@ -404,7 +404,7 @@ a.group-title:hover { color: var(--teal); }
 .mission-ribbon {
   background:
     linear-gradient(rgba(42, 34, 20, 0.52), rgba(42, 34, 20, 0.52)),
-    url("https://innerblissdesigns.com/cdn/shop/files/ChatGPT_Image_Nov_5_2025_05_42_42_PM.png?width=1400&quality=60") center 65%/cover;
+    url("../images/mission-sunset-1400.webp") center 65%/cover;
   color: #fdf8ec; text-align: center; padding: 48px 20px;
 }
 .mission-ribbon p.quote { font-family: var(--serif); font-style: italic; font-size: clamp(20px, 3.2vw, 27px); line-height: 1.5; max-width: 640px; margin: 0 auto; }

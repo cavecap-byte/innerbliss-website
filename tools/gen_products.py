@@ -5,8 +5,9 @@ Usage (from the project root):
   for p in 1 2; do curl -s "https://innerblissdesigns.com/products.json?limit=250&page=$p" -o tools/data/products_$p.json; done
   python3 tools/gen_products.py
 
-Edit the curated list C below to add/remove products; everything else (prices, options, stock, photos) comes from the store.
-Once Shopify is cancelled, products.json disappears, so keep the last download in tools/data/ (and self-host the photos).
+Edit the curated list C below to add/remove products; prices, options, stock and original photo URLs come from the store.
+tools/photos.py maps the old catalog URLs to self-hosted files listed in tools/data/legacy_photos.json.
+Once Shopify is cancelled, products.json disappears, so keep the last download and photo manifest in tools/data/.
 """
 import json, re, html, sys, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -21,6 +22,15 @@ def find(prefix):
     sys.exit("missing " + prefix)
 
 def clean(u): return u.split("&width")[0]
+LOCAL = os.path.join(ROOT, "site", "images", "p")
+LEGACY = {row["url"]: row["name"] for row in json.load(open(f"{SP}/legacy_photos.json"))}
+def legacy(images):
+    names = []
+    for u in images:
+        n = LEGACY[u]
+        assert os.path.exists(os.path.join(LOCAL, n + "-900.webp")), "run tools/photos.py legacy: missing " + n
+        names.append("images/p/" + n)
+    return names
 def for_who(p):
     body = html.unescape(re.sub(r"<[^>]+>", " ", p["body_html"] or "")); body = re.sub(r"\s+", " ", body)
     m = re.search(r"For Who\s*:\s*(.*?)(?:\s*Cleansing|\s*How to|$)", body)
@@ -94,7 +104,7 @@ for i, (pre, cat, sub, style, name, subtitle, intents, badge, gift, blurb, fw) i
     opts, vs = variants_of(p)
     prices = [float(v["price"]) for v in p["variants"]]
     item = {"id": i, "handle": p["handle"], "name": name, "subtitle": subtitle, "cat": cat, "sub": sub, "style": style,
-            "price": min(prices), "priceMax": max(prices), "images": [clean(im["src"]) for im in p["images"][:6]],
+            "price": min(prices), "priceMax": max(prices), "images": legacy([clean(im["src"]) for im in p["images"][:6]]),
             "intentions": intents, "badge": badge, "gift": gift, "blurb": blurb, "forWho": fw or for_who(p),
             "options": opts, "variants": vs}
     out.append(item)
@@ -102,8 +112,9 @@ for i, (pre, cat, sub, style, name, subtitle, intents, badge, gift, blurb, fw) i
 # Zodiac bracelet (Yina's feedback file, 15 Oct 2026): all 12 sign photos (the [:6] above dropped Libra to Pisces),
 # the chosen sign shows its photo, and the tall printed cards are cropped from the top so the sign name stays visible
 zb = next(x for x in out if x["handle"] == "healing-crystal-zodiac-bracelet")
-zb["images"] = [clean(im["src"]) for im in by[zb["handle"]]["images"]]
-zb["optionImages"] = {FIX.get(u.split("/")[-1].split("_")[0], u.split("/")[-1].split("_")[0]): k for k, u in enumerate(zb["images"])}
+zb_urls = [clean(im["src"]) for im in by[zb["handle"]]["images"]]
+zb["images"] = legacy(zb_urls)
+zb["optionImages"] = {FIX.get(u.split("/")[-1].split("_")[0], u.split("/")[-1].split("_")[0]): k for k, u in enumerate(zb_urls)}
 assert list(zb["optionImages"]) == zb["options"][0]["values"], zb["optionImages"]
 zb["goodFor"] = "Balancing your life and setting intentions"
 zb["photoFit"] = "top"
@@ -113,7 +124,7 @@ signs = ["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sag
 imgs, stones = [], {}
 for s in signs:
     p = find(s + "-tumbled-crystal-stone-zodiac-set")
-    imgs.append(clean(p["images"][0]["src"]))
+    imgs.append(legacy([clean(p["images"][0]["src"])])[0])
     stones[s.title()] = p["title"].split("|")[2].strip().replace(", ", " · ").replace("Lapis · Lazuli", "Lapis Lazuli")
 out.append({"id": len(out) + 1, "handle": "tumbled-crystal-stone-zodiac-set", "name": "Zodiac Crystal Set", "subtitle": "Five tumbled stones for your sign",
             "cat": "tumbled", "sub": "zodiac", "style": None, "price": 190.0, "priceMax": 190.0, "images": imgs,
@@ -128,7 +139,7 @@ zb["optionStones"] = stones
 # Intention bracelet: all 8 intention cards (the [:6] above dropped Sleep and Study, which Yina re-sent on 16 Oct 2026),
 # the chosen intention shows its card, and the tall cards are cropped from the top like the zodiac ones
 ib = next(x for x in out if x["handle"] == "crystal-intentions-bracelet")
-ib["images"] = [clean(im["src"]) for im in by[ib["handle"]]["images"]]
+ib["images"] = legacy([clean(im["src"]) for im in by[ib["handle"]]["images"]])
 ib["optionImages"] = {v: k for k, v in enumerate(ib["options"][0]["values"])}
 assert len(ib["images"]) == len(ib["optionImages"]) == 8
 ib["photoFit"] = "top"
@@ -136,7 +147,6 @@ ib["photoFit"] = "top"
 # ---------------------------------------------------------------------------------------------------------------
 # Round 5 (Yina's photos, 16 Oct 2026). New ids continue after 37, so links, carts and fixed ids on pages keep working.
 # Photos are self-hosted: "images/p/<name>" is resized by tools/photos.py into images/p/<name>-<width>.webp.
-LOCAL = os.path.join(ROOT, "site", "images", "p")
 def photos(*names):
     for n in names: assert os.path.exists(os.path.join(LOCAL, n + "-900.webp")), "run tools/photos.py: missing " + n
     return ["images/p/" + n for n in names]
@@ -461,9 +471,9 @@ for item in out:
             option["values"].sort(key=lambda v: zodiac_order.index(v))
 
 hdr = """// Product data for the festive-season draft, taken from the live Inner Bliss catalog (products.json, 27 Sep 2026).
-// Prices, options, stock and photos are real. Names are shortened; "forWho" lines come from Yina's own product
-// descriptions where they exist. Grouping follows Yina's menu map (Sept 2026). Regenerate: tools/gen_products.py.
-// From id 38: listings built from Yina's photos (16 Oct 2026), self-hosted under images/p/. "draft": my texts, shown
+// Prices, options and stock are real. All photos are self-hosted under images/p/. Names are shortened; "forWho"
+// lines come from Yina's own product descriptions where they exist. Grouping follows Yina's menu map (Sept 2026).
+// Regenerate products and sitemap: tools/gen_products.py. From id 38: listings built from Yina's photos (16 Oct 2026). "draft": my texts, shown
 // in yellow; "price": null means no price yet ("Price to come", the button asks on WhatsApp). "quote": a price range, and
 // the button asks for a quote on WhatsApp. "men": the Men filter. "aiPhotos": AI photo provenance retained internally; Yina confirmed accuracy and requested no public note (29 Oct).
 // RETIRED: ids of merged or removed listings and the listing that replaced them (ids never move or get reused).
@@ -509,6 +519,12 @@ if os.path.exists(OUT):
         assert i in RETIRED or live.get(i) in (h, RENAMED.get(i)), f"id {i} ({h}) moved"
 assert "\u2014" not in text, "em dash in output: house style forbids them"
 open(OUT, "w").write(text)
+urls = ["", "services.html", "shop.html", "workshops.html", "gifts.html", "about.html", "contact.html"]
+urls += [f"product.html?id={p['id']}" for p in out]
+sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+sitemap += [f"  <url><loc>https://innerblissdesigns.com/{u}</loc></url>" for u in urls]
+sitemap.append("</urlset>")
+open(os.path.join(ROOT, "site", "sitemap.xml"), "w").write("\n".join(sitemap) + "\n")
 print(len(out), "products written")
 for p in out: print(p["id"], p["cat"], p["sub"], p["style"], p["name"], p["price"], len(p["images"]), "img", len(p["variants"]), "var |", p["forWho"][:90])
 ids = sorted([p["id"] for p in out] + list(RETIRED))

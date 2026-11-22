@@ -365,7 +365,7 @@
         <li class="done"><strong>WhatsApp Business</strong> <span class="who who-you">You</span><br>Done: +852 5512 4533, on every button of the site since 17 October. Set an away message with the times you reply, and quick replies with your FPS / PayMe details. Josh can use it on a linked device if he helps answer.</li>
         <li><strong>Find your logins</strong> <span class="who who-you">You</span><br>Just check you can get in, no need to send passwords:
           <ul>
-            <li><strong>Domain:</strong> confirmed: Shopify admin, Settings → Domains. Josh is the registrant. The Cloudflare move started on 28 October.</li>
+            <li><strong>Domain:</strong> transferred to Hostinger on 19 November. Josh remains the registrant. All 19 DNS records were verified on both Hostinger nameservers on 22 November.</li>
             <li><strong>Email (Zoho Mail):</strong> the admin login for namaste@innerblissdesigns.com.</li>
             <li><strong>Meta:</strong> access to your Instagram and Facebook page (for the ads and for linking WhatsApp).</li>
           </ul></li>
@@ -380,9 +380,9 @@
       <h3 class="phase-title">C · Going live <small>the week after the meeting</small></h3>
       <ol class="task-list">
         <li class="done"><strong>Content approved on 29 October</strong> <span class="who who-ai">AI</span> <span class="who who-michael">Michael</span> <span class="who who-you">You</span></li>
-        <li><strong>Photos into the website's own files</strong> <span class="who who-ai">AI</span><br>Your new photos already live in the website itself, sized for phones. The older product photos still come from Shopify and move at launch, so nothing depends on Shopify any more.</li>
-        <li><strong>Connect innerblissdesigns.com</strong> <span class="who who-ai">AI</span> <span class="who who-you">You · login</span><br>The site stays where it already runs (see <a href="#platform">where your website lives</a>). After Cloudflare is active and its records are checked, point the apex and www to Vercel and remove the old Shopify IPv6 record. Your email settings (Zoho) stay untouched, so namaste@ keeps working. The secure https padlock is set up automatically. Right after, we test email in both directions. Josh is handling the Shopify nameserver change; Michael checks it before changing website records.</li>
-        <li><strong>Final touches for launch</strong> <span class="who who-ai">AI</span><br>Links from your old Shopify site forwarded to the new pages, the draft banner already removed, a sitemap for Google, and Google Search Console so the site shows up in search.</li>
+        <li class="done"><strong>Photos into the website's own files</strong> <span class="who who-ai">AI</span><br>Done on 22 November. Every catalog photo, the gift candle and the mission background now live in the website itself, sized for phones. Nothing on the public pages loads from Shopify.</li>
+        <li><strong>Connect innerblissdesigns.com</strong> <span class="who who-ai">AI</span> <span class="who who-you">You · login</span><br>The site stays where it already runs (see <a href="#platform">where your website lives</a>). The Hostinger transfer and all 19 DNS records are verified. Next, add the domain to Vercel, point the apex and www to Vercel at Hostinger, and remove the old Shopify IPv6 record. Your email settings (Zoho) stay untouched, so namaste@ keeps working. The secure https padlock is set up automatically. Right after, we test email in both directions.</li>
+        <li><strong>Final touches for launch</strong> <span class="who who-ai">AI</span><br>All 61 old Shopify redirects are ported to Vercel and the sitemap lists every public page and product. The draft banner was already removed. Google Search Console follows after the domain is live.</li>
       </ol>
 
       <h3 class="phase-title">D · Right after launch</h3>
@@ -395,13 +395,13 @@
       <h3 class="phase-title">E · The following weeks</h3>
       <ol class="task-list">
         <li><strong>Your editor page (if you want to edit yourself)</strong> <span class="who who-ai">AI</span> <span class="who who-you">You · OK</span><br>Change products, prices, photos, texts and workshop dates yourself, also from your phone, at innerblissdesigns.com/admin. You need a free GitHub login and a seat on the Vercel account (US$20 a month). Or keep sending changes on WhatsApp, at no cost.</li>
-        <li><strong>Before cancelling Shopify</strong> <span class="who who-you">You</span> <span class="who who-ai">AI</span><br>Customer list exported, contract end date and what the monthly bill includes checked. If the domain was bought through Shopify, move it out first. The older Shopify photos must be self-hosted and verified first.</li>
+        <li><strong>Before cancelling Shopify</strong> <span class="who who-you">You</span> <span class="who who-ai">AI</span><br>Customer list exported, contract end date and what the monthly bill includes checked. The domain is now at Hostinger and every website photo is self-hosted. Keep Shopify active until the new website and email have been verified.</li>
         <li><strong>Cancel Shopify</strong> <span class="who who-you">You</span><br>And the paused apps.</li>
       </ol>
 
       <h3 class="phase-title">F · Later, when convenient</h3>
       <ol class="task-list">
-        <li><strong>Domain transfer to Cloudflare, started 28 October</strong> <span class="who who-michael">Michael</span> <span class="who who-you">Josh</span><br>Cloudflare has all 19 DNS records copied and checked. Awaiting Josh's nameserver confirmation and full registration address. Once active, recheck every record and complete the registrar transfer with Josh's existing contact details unchanged. Zoho email stays as it is. Keep Shopify until the domain, photos and email have been verified.</li>
+        <li class="done"><strong>Domain transfer to Hostinger, completed 19 November</strong> <span class="who who-michael">Michael</span> <span class="who who-you">Josh</span><br>Verified on 22 November: Hostinger is the registrar, both Hostinger nameservers are live, and all 19 records match the previous zone. Zoho email settings are preserved. The website still points to Shopify until the separate Vercel connection is complete.</li>
         <li><strong>Email (Zoho Mail): keep it</strong> <span class="who who-you">You</span><br>It works and is set up properly, including the settings that keep your emails out of spam folders. Just check whether it's the free or a paid plan, and who has the admin login.</li>
         <li><strong>The website in the business's name (optional)</strong> <span class="who who-michael">Michael</span> <span class="who who-ai">AI</span><br>The code lives in Michael's GitHub account and the site on his Vercel account for now. Whenever you like, both move to accounts in the business's name, on Vercel or Netlify, within a day.</li>
       </ol>
@@ -414,8 +414,8 @@
     <h2 class="about-h2" style="margin-bottom:6px">Approved, with launch work remaining</h2>
     <p class="section-sub">Your 29 October email approved the remaining yellow copy and prices. No further content questionnaire is needed for launch.</p>
     <ul class="checklist">
-      <li>Michael and Josh: complete the Cloudflare nameserver checks and domain connection. Zoho email records stay untouched.</li>
-      <li>Michael: move the older Shopify photos into the website, port the old redirects to Vercel, and finish the sitemap and Search Console setup.</li>
+      <li>Michael: add the domain to Vercel and make the website DNS changes at Hostinger. Zoho email records stay untouched.</li>
+      <li>Done locally on 22 November: all Shopify photos are self-hosted, all 61 old redirects are ported to Vercel, and the sitemap is generated. Search Console follows once the domain is live.</li>
       <li>Customers confirm the workshop type and price on WhatsApp for your four dates. Overseas delivery is quoted there too.</li>
       <li>Card payments can be added after your provider is ready and the first test payment succeeds.</li>
     </ul>
