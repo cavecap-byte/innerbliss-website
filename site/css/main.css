@@ -216,6 +216,7 @@ a.group-title:hover { color: var(--teal); }
 .btn-festive { background: var(--festive); color: #fff; }
 .btn-festive:hover { filter: brightness(0.92); }
 .btn-block { width: 100%; }
+.cart-foot .btn[hidden] { display: none; }
 .btn-lg { padding: 15px 30px; font-size: 16px; }
 .btn-sm { padding: 8px 18px; font-size: 14px; }
 .wa-ico { width: 18px; height: 18px; flex: 0 0 18px; }

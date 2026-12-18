@@ -16,13 +16,13 @@
 <section class="hero">
   <div class="wrap hero-inner">
     <div>
-      <span class="kicker">Festive season 2026 · Mui Wo, Lantau Island</span>
+      <span class="kicker">Mui Wo, Lantau Island</span>
       <h1>Candle Making Workshop <em>by the sea</em></h1>
       <p class="hero-sub">Escape the city</p>
       <p class="lede">Candle-making workshops, healing sessions and handmade crystal gifts from two certified healers in Mui Wo, on Lantau Island.</p>
       <div class="btn-row">
         <a class="btn btn-primary btn-lg" href="workshops.html#dates">Book a workshop</a>
-        <a class="btn btn-ghost btn-lg" href="gifts.html">Shop festive gifts</a>
+        <a class="btn btn-ghost btn-lg" href="gifts.html">Shop gifts</a>
       </div>
       <p class="hero-note" id="hero-note"></p>
     </div>
@@ -49,7 +49,7 @@
 <section class="section section-alt">
   <div class="wrap">
     <div class="section-head">
-      <div><span class="kicker">Festive gifts</span><h2>Handmade, and made to mean something</h2>
+      <div><span class="kicker">Gifts</span><h2>Handmade, and made to mean something</h2>
         <p class="section-sub">Every piece is made or chosen by hand in Mui Wo, with a stone and an intention behind it.</p></div>
       <a class="more-link" href="gifts.html">See the gift guide →</a>
     </div>
@@ -108,9 +108,11 @@
 <script src="js/main.js"></script>
 <script>
 renderChrome("home");
-document.getElementById("hero-note").innerHTML = `${WA_ICON} Book or order in one WhatsApp message · pay by FPS, PayMe or Alipay`;
-document.getElementById("hero-chip").innerHTML = `<strong>🕯 Seaside workshops</strong>${upcomingEvents().map(e => new Date(e.date + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" })).join(" · ")} · choose your workshop on WhatsApp`;
-document.getElementById("events-home").innerHTML = upcomingEvents().slice(0, 4).map(eventRow).join("");
+document.getElementById("hero-note").innerHTML = `${WA_ICON} Book Candle Making online · contact us on WhatsApp`;
+const workshopDates = upcomingEvents();
+document.getElementById("hero-chip").hidden = !workshopDates.length;
+document.getElementById("hero-chip").innerHTML = `<strong>🕯 Seaside workshops</strong>${workshopDates.map(e => new Date(e.date + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" })).join(" · ")} · choose a date and pay online`;
+document.getElementById("events-home").innerHTML = workshopDates.slice(0, 4).map(eventRow).join("") || "<p>New workshop dates will be posted here.</p>";
 renderGrid("grid-gifts", [32, 37, 28, 3].map(id => PRODUCTS.find(p => p.id === id)));
 document.getElementById("service-tiles").innerHTML = SERVICES.map(s => `
   <a class="service-tile" href="services.html#${s.slug}"><span class="glyph">${s.glyph}</span><h3>${s.name}</h3><p>${s.line}</p></a>`).join("") +

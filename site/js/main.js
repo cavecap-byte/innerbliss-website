@@ -64,10 +64,9 @@ function upcomingEvents() {
   return EVENTS.filter((e) => e.date >= today);
 }
 function nextEvent() {
-  return upcomingEvents()[0] || EVENTS[EVENTS.length - 1];
+  return upcomingEvents()[0];
 }
-// Workshops use Yina's confirmed standard 2:30 pm slot.
-const eventTime = (e) => e.time;
+const eventTime = (e) => `${e.time} HKT`;
 
 function menuContent() {
   const services = SERVICES.map((s) => menuItem(`services.html#${s.slug}`, s.name, s.short, s.glyph)).join("");
@@ -85,16 +84,16 @@ function menuContent() {
     </div>`;
   const workshops = WORKSHOPS.map((w) => menuItem(`workshops.html#${w.slug}`, w.name, w.short + (w.price ? ` · ${money(w.price)}` : ""), w.glyph)).join("");
   const e = nextEvent();
-  const d = new Date(e.date + "T12:00:00");
-  const mon = d.toLocaleString("en-US", { month: "short" });
-  const next = `
+  const d = e && new Date(e.date + "T12:00:00");
+  const mon = d?.toLocaleString("en-US", { month: "short" });
+  const next = e ? `
     <div class="next-card">
       <span class="next-kicker">Next date</span>
       <span class="next-date">${e.day} ${d.getDate()} ${mon}</span>
       <span class="mi-label">${e.title}</span>
       <span class="mi-desc">${eventTime(e)} · Mui Wo shop</span>
-      <a class="btn btn-primary btn-sm btn-wa" href="${wa(`Hi Yina! I'd like to book: ${e.title} on ${e.day} ${d.getDate()} ${mon}. Number of people: `)}" target="_blank" rel="noopener">${WA_ICON} Book a seat</a>
-    </div>`;
+      <a class="btn btn-primary btn-sm" href="${candleCheckout(e)}">Book &amp; pay</a>
+    </div>` : "<p>New workshop dates will be posted here.</p>";
   return { services, shopGroups, intents, workshops, next };
 }
 
@@ -114,7 +113,7 @@ function renderChrome(active) {
   const dropShop = `
     <div class="nav-drop">
       <div class="mega-cols">${m.shopGroups}${m.intents}</div>
-      <div class="mega-foot"><a href="shop.html">Browse all products →</a><a class="nav-festive" href="gifts.html">🎁 Festive gift guide →</a></div>
+      <div class="mega-foot"><a href="shop.html">Browse all products →</a><a class="nav-festive" href="gifts.html">🎁 Gift guide →</a></div>
     </div>`;
   const dropWorkshops = `
     <div class="nav-drop">
@@ -132,7 +131,7 @@ function renderChrome(active) {
   const header = document.getElementById("site-header");
   if (header) {
     header.innerHTML = `
-      <div class="announce">🕯 Festive workshops now booking &nbsp;·&nbsp; <strong>Free shipping in Hong Kong</strong> &nbsp;·&nbsp; Order easily on WhatsApp</div>
+      <div class="announce">🕯 Seaside workshops now booking &nbsp;·&nbsp; <strong>Free shipping in Hong Kong</strong> &nbsp;·&nbsp; Order easily on WhatsApp</div>
       <div class="site-header">
         <div class="header-inner">
           <a class="logo" href="index.html" aria-label="Inner Bliss Designs home">
@@ -143,7 +142,7 @@ function renderChrome(active) {
             <div class="nav-item"><a href="services.html"${isActive("services")}>Services <span class="caret">▾</span></a>${dropServices}</div>
             <div class="nav-item"><a href="shop.html"${isActive("shop")}>Shop <span class="caret">▾</span></a>${dropShop}</div>
             <div class="nav-item"><a href="workshops.html"${isActive("workshops")}>Workshops <span class="caret">▾</span></a>${dropWorkshops}</div>
-            <div class="nav-item"><a href="gifts.html" class="nav-festive${active === "gifts" ? " active" : ""}">Festive Gifts ✦</a></div>
+            <div class="nav-item"><a href="gifts.html" class="nav-festive${active === "gifts" ? " active" : ""}">Gifts</a></div>
             <div class="nav-item"><a href="about.html"${isActive("about")}>About</a></div>
             <div class="nav-item"><a href="contact.html"${isActive("contact")}>Contact</a></div>
           </nav>
@@ -162,7 +161,7 @@ function renderChrome(active) {
             <div class="m-sub">${m.shopGroups}${m.intents}<a class="m-all" href="shop.html">Browse all products →</a></div></details>
           <details><summary class="m-top"><span class="mi-label">Workshops</span><span class="mi-desc">${MENU_DESC.workshops}</span></summary>
             <div class="m-sub">${m.workshops}${privateItem}<a class="m-all" href="workshops.html#dates">All upcoming dates →</a></div></details>
-          <a class="m-top nav-festive" href="gifts.html"><span class="mi-label">Festive Gifts ✦</span><span class="mi-desc">${MENU_DESC.gifts}</span></a>
+          <a class="m-top nav-festive" href="gifts.html"><span class="mi-label">Gifts</span><span class="mi-desc">${MENU_DESC.gifts}</span></a>
           <a class="m-top" href="about.html"><span class="mi-label">About Us</span><span class="mi-desc">${MENU_DESC.about}</span></a>
           <a class="m-top" href="contact.html"><span class="mi-label">Contact Us</span><span class="mi-desc">${MENU_DESC.contact}</span></a>
         </nav>
@@ -183,7 +182,7 @@ function renderChrome(active) {
           </div>
           <div><div class="f-head">Explore</div>
             <a href="services.html">Services</a><a href="shop.html">Shop</a><a href="workshops.html">Workshops</a>
-            <a href="gifts.html">Festive Gifts</a><a href="about.html">About Us</a>
+            <a href="gifts.html">Gifts</a><a href="about.html">About Us</a>
           </div>
           <div><div class="f-head">Say hello</div>
             <a href="${wa("Hi Inner Bliss! ")}" target="_blank" rel="noopener">WhatsApp ${SHOP.whatsappDisplay}</a>
@@ -192,7 +191,7 @@ function renderChrome(active) {
             <a href="contact.html#delivery">Delivery &amp; payment</a>
           </div>
         </div>
-        <div class="footer-bottom"><span>© 2026 Inner Bliss Designs · Mui Wo, Lantau Island, Hong Kong</span><span>Pay by FPS · PayMe · Alipay</span></div>
+        <div class="footer-bottom"><span>© ${new Date().getFullYear()} Inner Bliss Designs · Mui Wo, Lantau Island, Hong Kong</span><span>Pay by FPS · PayMe · Alipay</span></div>
       </div></div>`;
   }
 
@@ -209,8 +208,9 @@ function renderChrome(active) {
           <label><input type="radio" name="delivery" value="overseas"> Overseas <span>quoted on WhatsApp</span></label>
         </fieldset>
         <div class="cart-total"><span>Total</span><span id="cart-subtotal">HK$0</span></div>
-        <button class="btn btn-primary btn-block btn-wa" onclick="sendOrder()">${WA_ICON} Send order on WhatsApp</button>
-        <small>Nothing is charged now. We confirm stock and delivery, then you pay in HK$ by FPS, PayMe or Alipay.</small>
+        <button id="cart-pay" class="btn btn-primary btn-block" onclick="openCheckout()" hidden>Pay by card</button>
+        <button id="cart-whatsapp" class="btn btn-primary btn-block btn-wa" onclick="sendOrder()">${WA_ICON} Send order on WhatsApp</button>
+        <small id="cart-payment-note" role="status"></small>
       </div>
     </aside>
     <div class="toast" id="toast"></div>`);
@@ -250,6 +250,11 @@ function addToCart(id, opts = []) {
   const c = cartGet();
   const key = id + ":" + opts.join("|");
   const line = c.find((l) => l.key === key);
+  const available = availableStock(id, opts);
+  if (available !== null && (line?.qty || 0) >= available) {
+    toast(available === 0 ? "This option is sold out." : "Your cart already has all the available stock.");
+    return;
+  }
   if (line) line.qty += 1; else c.push({ key, id, opts, qty: 1 });
   cartSet(c);
   openCart();
@@ -272,6 +277,26 @@ function deliveryChoice() {
   return el ? el.value : "hk";
 }
 
+let shopStock = null;
+const shopStockReady = fetch('/api/shop-stock', { cache: 'no-store' })
+  .then(response => response.ok ? response.json() : null)
+  .then(data => { shopStock = data?.enabled ? data.quantities : null; updateCartUI(); })
+  .catch(() => {});
+
+function availableStock(id, opts) {
+  return shopStock === null ? null : shopStock[JSON.stringify([id, opts])] || 0;
+}
+
+function openCheckout() {
+  const lines = cartLines().map(({ id, opts, qty }) => ({ id, opts, qty }));
+  const delivery = deliveryChoice();
+  const payload = JSON.stringify({ lines, delivery });
+  const prior = JSON.parse(sessionStorage.getItem('ib-checkout') || 'null');
+  const id = prior?.payload === payload ? prior.id : crypto.randomUUID();
+  sessionStorage.setItem('ib-checkout', JSON.stringify({ id, payload }));
+  location.href = 'checkout.html';
+}
+
 function updateCartUI() {
   const lines = cartLines();
   const count = lines.reduce((s, l) => s + l.qty, 0);
@@ -280,6 +305,15 @@ function updateCartUI() {
   const items = document.getElementById("cart-items");
   if (!items) return;
   const subtotal = lines.reduce((s, l) => s + linePrice(l.p, l.opts) * l.qty, 0);
+  const online = shopStock !== null && deliveryChoice() !== 'overseas';
+  const unavailable = lines.find(line => availableStock(line.id, line.opts) < line.qty);
+  const pay = document.getElementById('cart-pay');
+  pay.hidden = !online;
+  pay.disabled = Boolean(online && unavailable);
+  document.getElementById('cart-whatsapp').hidden = online;
+  document.getElementById('cart-payment-note').textContent = online
+    ? unavailable ? unavailable.p.name + ' is unavailable in that quantity.' : 'Pay securely in HK$ with Stripe.'
+    : 'Send your order on WhatsApp to confirm delivery and payment.';
   document.getElementById("cart-foot").style.display = lines.length ? "" : "none";
   items.innerHTML = lines.length ? lines.map((l) => {
     const thumb = l.p.images.length ? `<img class="${photoFit(l.p)}" src="${img(l.p.images[0], 160)}" alt="" loading="lazy">` : `<div class="voucher-thumb">🎁</div>`;
@@ -289,7 +323,7 @@ function updateCartUI() {
         <div class="ci-price">${money(linePrice(l.p, l.opts))}</div>
         <div class="ci-qty"><button onclick="changeQty(${l.i},-1)" aria-label="One less">−</button>${l.qty}<button onclick="changeQty(${l.i},1)" aria-label="One more">+</button></div>
       </div></div>`;
-  }).join("") : `<div class="cart-empty">Your order is empty.<br><a href="gifts.html">Browse the festive gifts →</a></div>`;
+  }).join("") : `<div class="cart-empty">Your order is empty.<br><a href="gifts.html">Browse gifts →</a></div>`;
   document.getElementById("cart-subtotal").innerHTML = money(subtotal, "hkd");
 }
 
@@ -344,16 +378,19 @@ function eventPrice(e) {
   if (w && w.price) return money(w.price);
   return "Confirm workshop & price on WhatsApp";
 }
+function candleCheckout(e) { return "checkout.html?workshop=" + encodeURIComponent(e.date); }
+
 function eventRow(e) {
   const d = new Date(e.date + "T12:00:00");
   const mon = d.toLocaleString("en-US", { month: "short" });
   const link = e.workshop ? `workshops.html#${e.workshop}` : (e.service ? `services.html#${e.service}` : "workshops.html#dates");
-  const book = wa(`Hi Yina! I'd like to book: ${e.title} on ${e.day} ${d.getDate()} ${mon}. Number of people: `);
+  const direct = e.workshop === "candle-making";
+  const book = direct ? candleCheckout(e) : wa(`Hi Yina! I'd like to book: ${e.title} on ${e.day} ${d.getDate()} ${mon}, ${eventTime(e)}. Number of people: `);
   return `<div class="event-row">
     <div class="event-date"><span class="ed-day">${d.getDate()}</span><span class="ed-mon">${mon}</span></div>
     <div class="event-info"><a href="${link}" class="event-title">${e.title}</a>
       <div class="event-meta">${e.day} · ${eventTime(e)} · Mui Wo shop · ${eventPrice(e)}</div></div>
-    <a class="btn btn-ghost btn-sm" href="${book}" target="_blank" rel="noopener">Book</a>
+    <a class="btn btn-ghost btn-sm" href="${book}"${direct ? "" : ' target="_blank" rel="noopener"'}>${direct ? "Book &amp; pay" : "Book"}</a>
   </div>`;
 }
 

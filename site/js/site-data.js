@@ -62,7 +62,7 @@ const SERVICES = [
     expect: "Bring a question or a situation. The cards are drawn and read with care, and we talk through what they show and what could help you move forward." },
 ];
 
-// Incense Making was dropped on 26 Oct 2026. Workshops run at 2:30 pm, 2 hours (Yina's standard seaside slot).
+// Incense Making was dropped on 26 Oct 2026.
 const WORKSHOPS = [
   { slug: "candle-making", name: "Candle Making", glyph: "🕯", img: IMG.workshopCandle, imgPos: "50% 0%", price: 450, confirmed: true,
     duration: "2 hours", short: "Pour your own crystal candle",
@@ -72,13 +72,11 @@ const WORKSHOPS = [
     line: "Design and knot your own crystal bracelet, with stones chosen for your intention." },
 ];
 
-// Dates supplied by Yina on 15 Oct, restored at Michael's request on 31 Oct.
-// Workshop type is confirmed on WhatsApp; 2:30 pm is her standard slot (26 Oct).
 const EVENTS = [
-  { date: "2026-10-31", day: "Sat", title: "Seaside workshop", time: "2:30 pm" },
-  { date: "2026-11-02", day: "Mon", title: "Seaside workshop", time: "2:30 pm" },
-  { date: "2026-11-22", day: "Sun", title: "Seaside workshop", time: "2:30 pm" },
-  { date: "2026-12-12", day: "Sat", title: "Seaside workshop", time: "2:30 pm" },
+  { date: "2027-01-09", day: "Sat", title: "Candle Making", workshop: "candle-making", time: "3–5 pm" },
+  { date: "2027-01-23", day: "Sat", title: "Candle Making", workshop: "candle-making", time: "3–5 pm" },
+  { date: "2027-02-13", day: "Sat", title: "Candle Making", workshop: "candle-making", time: "3–5 pm" },
+  { date: "2027-02-27", day: "Sat", title: "Candle Making", workshop: "candle-making", time: "3–5 pm" },
 ];
 
 // Menu copy. Visible text says "Jewelry" (Yina's SEO choice, 15 Oct 2026); the internal key and URLs stay "jewellery".
@@ -110,5 +108,5 @@ const MENU_DESC = {
   gifts: "Gift guide, vouchers and team gifts",
   about: "Yina and Josh's story",
   contact: "WhatsApp, visits and delivery",
-  private: "Christmas parties, teams and birthdays",
+  private: "Celebrations, teams and birthdays",
 };
