@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <style>[hidden], .btn[hidden] { display: none; }</style>
+  <title>Secure checkout | Inner Bliss Designs</title>
+  <link rel="stylesheet" href="css/main.css">
+  <script src="https://js.stripe.com/dahlia/stripe.js" defer></script>
+  <script src="js/site-data.js" defer></script>
+  <script src="js/checkout.js" defer></script>
+</head>
+<body>
+  <main class="wrap section" style="max-width: 720px">
+    <a href="shop.html">Back to the shop</a>
+    <h1>Secure checkout</h1>
+    <p id="checkout-status" role="status">Loading checkout…</p>
+    <form id="workshop-booking" hidden>
+      <p id="workshop-details"></p>
+      <label for="seat-count">Seats</label>
+      <input id="seat-count" type="number" min="1" max="99" value="1" required>
+      <button class="btn btn-primary" type="submit">Continue to payment</button>
+    </form>
+    <div id="checkout-form"></div>
+    <details id="local-payment" hidden>
+      <summary id="local-payment-label">Pay by FPS or PayMe</summary>
+      <p>Send <strong id="fps-total"></strong> to FPS phone number <strong>6504 6384</strong>.</p>
+      <p><a id="payme-link" href="https://payme.hsbc/hyderabod" target="_blank" rel="noopener">Open PayMe to pay the same total</a></p>
+      <p>Send your receipt via WhatsApp with your name and email. Your seats are confirmed once Inner Bliss checks payment and availability.</p>
+      <a id="fps-receipt" class="btn btn-ghost" target="_blank" rel="noopener">Send payment receipt on WhatsApp</a>
+    </details>
+    <button id="checkout-retry" type="button" hidden>Start a new checkout</button>
+  </main>
+</body>
+</html>

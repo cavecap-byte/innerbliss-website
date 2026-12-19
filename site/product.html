@@ -152,7 +152,7 @@ function renderOptions() {
   if (missing) btn.textContent = `Choose your ${missing.name.toLowerCase()}`;
   else if (NO_PRICE) btn.innerHTML = `${WA_ICON} Ask about this piece`;
   else if (QUOTE) btn.innerHTML = `${WA_ICON} Get your quote on WhatsApp`;
-  else if (v && !v.a) btn.textContent = "Sold out in this option: ask us";
+  else if ((v && !v.a) || availableStock(P.id, chosen) === 0) btn.textContent = "Sold out: ask us";
   else btn.innerHTML = `Add to order · ${money(price)}`;
   glance();
 }
@@ -174,10 +174,11 @@ function addCurrent() {
   const v = currentVariant();
   if (NO_PRICE) { window.open(wa(`Hi Yina! I'd love the ${P.name}${chosen.length ? " (" + chosen.join(", ") + ")" : ""}. What does it cost?`), "_blank", "noopener"); return; }
   if (QUOTE) { window.open(wa(`Hi Yina! I'd like a quote for the ${P.name} (${chosen.join(", ")}). My idea for the design and charm: `), "_blank", "noopener"); return; }
-  if (v && !v.a) { window.open(wa(`Hi Yina! Is the ${P.name} (${chosen.join(", ")}) coming back?`), "_blank", "noopener"); return; }
+  if ((v && !v.a) || availableStock(P.id, chosen) === 0) { window.open(wa(`Hi Yina! Is the ${P.name} (${chosen.join(", ")}) coming back?`), "_blank", "noopener"); return; }
   addToCart(P.id, chosen.slice());
 }
 renderOptions();
+shopStockReady.then(renderOptions);
 if (NO_PRICE) document.querySelector("#sticky-atc button").innerHTML = `${WA_ICON} Ask about it`;
 if (QUOTE) document.querySelector("#sticky-atc button").innerHTML = `${WA_ICON} Get a quote`;
 
@@ -207,7 +208,7 @@ renderGrid("grid-related", related);
 document.head.insertAdjacentHTML("beforeend", `<script type="application/ld+json">${JSON.stringify({
   "@context": "https://schema.org", "@type": "Product", name: P.name, description: P.blurb,
   image: P.images.slice(0, 3).map(u => new URL(img(u, 900), location.href).href), brand: { "@type": "Brand", name: "Inner Bliss Designs" },
-  ...(NO_PRICE ? {} : { offers: { "@type": "AggregateOffer", priceCurrency: "HKD", lowPrice: P.price, highPrice: P.priceMax, availability: "https://schema.org/InStock" } }),
+  ...(NO_PRICE ? {} : { offers: { "@type": "AggregateOffer", priceCurrency: "HKD", lowPrice: P.price, highPrice: P.priceMax } }),
 })}<\/script>`);
 initStickyATC();
 </script>
