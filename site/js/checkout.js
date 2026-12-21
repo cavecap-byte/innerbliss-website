@@ -1,7 +1,13 @@
 const checkoutStatus = document.getElementById('checkout-status');
 const requestedDate = new URLSearchParams(location.search).get('workshop');
 const retryButton = document.getElementById('checkout-retry');
-let checkoutRecord = JSON.parse(sessionStorage.getItem('ib-checkout') || 'null');
+let checkoutRecord = null;
+try {
+  const saved = JSON.parse(sessionStorage.getItem('ib-checkout') || 'null');
+  if (saved && (!requestedDate || JSON.parse(saved.payload).date === requestedDate)) checkoutRecord = saved;
+} catch {
+  // A saved workshop link also works when the browser blocks session storage.
+}
 
 async function verifyOrder(session) {
   checkoutStatus.textContent = 'Confirming your payment…';
@@ -34,11 +40,33 @@ async function verifyOrder(session) {
 async function showCheckout() {
   const session = new URLSearchParams(location.search).get('session_id');
   if (session) return verifyOrder(session);
-  if (requestedDate && !checkoutRecord) return showWorkshopBooking();
-  if (!checkoutRecord) {
-    checkoutStatus.textContent = 'Open your cart in the shop to start checkout.';
+  if (!requestedDate && !checkoutRecord) {
+    checkoutStatus.textContent = 'Return to the shop and open your cart to place an order.';
     return;
   }
+  const stock = await loadShopStock();
+  if (requestedDate) {
+    const event = EVENTS.find(e => e.date === requestedDate && e.workshop === 'candle-making');
+    const back = document.getElementById('checkout-back');
+    back.href = 'workshops.html#dates';
+    back.textContent = '← All workshop dates';
+    if (!event || Date.now() >= Date.parse(event.date + 'T15:00:00+08:00')) {
+      checkoutStatus.textContent = 'This workshop date has passed or is unavailable.';
+      return;
+    }
+    if (!stock || !checkoutRecord) return showWorkshopBooking(event, stock);
+  } else if (!stock) {
+    checkoutStatus.textContent = 'Return to your cart in the shop and send your order on WhatsApp. We’ll confirm the total and payment details.';
+    return;
+  }
+  // Only request Stripe when the customer is actually starting online payment.
+  if (!window.Stripe) await new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://js.stripe.com/dahlia/stripe.js';
+    script.onload = resolve;
+    script.onerror = () => reject(new Error('Payment could not load. Please refresh the page to try again.'));
+    document.head.appendChild(script);
+  });
   const response = await fetch('/api/shop-checkout', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -74,25 +102,25 @@ async function showCheckout() {
   });
 }
 
-async function showWorkshopBooking() {
-  const event = EVENTS.find(e => e.date === requestedDate && e.workshop === 'candle-making');
-  if (!event || Date.now() >= Date.parse(event.date + 'T15:00:00+08:00')) {
-    checkoutStatus.textContent = 'This workshop date has passed or is unavailable.';
-    return;
-  }
+function showWorkshopBooking(event, stock) {
   const workshop = WORKSHOPS.find(w => w.slug === event.workshop);
   const day = new Date(event.date + 'T12:00:00').toLocaleDateString('en-HK', {
     weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
   });
-  document.getElementById('workshop-details').textContent =
-    `${event.title} · ${day} · ${event.time} HKT · HK$${workshop.price} per seat`;
-  const response = await fetch('/api/shop-stock', { cache: 'no-store' });
-  const stock = response.ok ? await response.json() : null;
-  if (!stock?.enabled) {
-    checkoutStatus.textContent = 'Online workshop booking is unavailable at the moment.';
+  const details = document.getElementById('workshop-details');
+  details.textContent = `${day} · ${event.time} HKT`;
+  details.append(document.createElement('br'), `Mui Wo · HK$${workshop.price} per seat`);
+  details.hidden = false;
+  document.getElementById('checkout-heading').textContent = event.title;
+  if (!stock) {
+    document.title = event.title + ' | Inner Bliss Designs';
+    checkoutStatus.textContent = 'Tell us how many seats you need on WhatsApp. We’ll confirm availability and send payment details before you pay.';
+    const link = document.getElementById('workshop-whatsapp');
+    link.href = workshopEnquiry(event);
+    link.hidden = false;
     return;
   }
-  const seats = stock.quantities['workshop:' + requestedDate] || 0;
+  const seats = stock['workshop:' + requestedDate] || 0;
   if (!seats) {
     checkoutStatus.textContent = 'No seats are currently available for this date.';
     return;
@@ -125,8 +153,6 @@ async function showWorkshopBooking() {
     startCheckout();
   };
 }
-
-if (requestedDate && checkoutRecord && JSON.parse(checkoutRecord.payload).date !== requestedDate) checkoutRecord = null;
 
 function startCheckout() {
   showCheckout().catch(error => {

@@ -7,17 +7,17 @@
   <style>[hidden], .btn[hidden] { display: none; }</style>
   <title>Secure checkout | Inner Bliss Designs</title>
   <link rel="stylesheet" href="css/main.css">
-  <script src="https://js.stripe.com/dahlia/stripe.js" defer></script>
   <script src="js/site-data.js" defer></script>
   <script src="js/checkout.js" defer></script>
 </head>
 <body>
-  <main class="wrap section" style="max-width: 720px">
-    <a href="shop.html">Back to the shop</a>
-    <h1>Secure checkout</h1>
+  <main class="wrap" style="max-width: 720px; padding-block: 52px">
+    <a class="more-link" id="checkout-back" href="shop.html">← Back to the shop</a>
+    <h1 class="mt-2" id="checkout-heading">Secure checkout</h1>
+    <p class="section-sub" id="workshop-details" hidden></p>
     <p id="checkout-status" role="status">Loading checkout…</p>
+    <a id="workshop-whatsapp" class="btn btn-primary mt-2" target="_blank" rel="noopener" hidden>Book on WhatsApp</a>
     <form id="workshop-booking" hidden>
-      <p id="workshop-details"></p>
       <label for="seat-count">Seats</label>
       <input id="seat-count" type="number" min="1" max="99" value="1" required>
       <button class="btn btn-primary" type="submit">Continue to payment</button>

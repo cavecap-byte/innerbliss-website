@@ -28,7 +28,7 @@
 <section class="section" id="dates">
   <div class="wrap">
     <h2>Upcoming Candle Making dates</h2>
-    <p class="section-sub">Choose a date and pay online to book your Candle Making workshop.</p>
+    <p class="section-sub" data-online-copy="Choose an available date to book and pay online.">Choose a date, then send us your group size on WhatsApp. We’ll confirm availability and send payment details before you pay.</p>
     <div id="event-months"></div>
   </div>
 </section>
@@ -67,7 +67,7 @@ document.getElementById("workshop-cards").innerHTML = WORKSHOPS.map(w => {
       <p>${w.line}</p>
       <div class="meta">${w.confirmed ? w.duration : tbc(w.duration)} · ${w.price ? money(w.price, "main") + " per person" : tbc("HK$ price")}</div>
       ${w.slug === "candle-making"
-        ? '<a class="btn btn-primary btn-sm" href="#dates">Choose a date &amp; pay</a>'
+        ? '<a class="btn btn-primary btn-sm" href="#dates">Choose a date</a>'
         : `<a class="btn btn-primary btn-sm btn-wa" target="_blank" rel="noopener"
             href="${wa(`Hi Yina! I'd like to book the ${w.name} workshop. Number of people: `)}">${WA_ICON} Enquire about DIY Jewelry</a>`}
     </div></article>`;

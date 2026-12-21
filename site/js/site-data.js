@@ -73,11 +73,36 @@ const WORKSHOPS = [
 ];
 
 const EVENTS = [
-  { date: "2027-01-09", day: "Sat", title: "Candle Making", workshop: "candle-making", time: "3–5 pm" },
-  { date: "2027-01-23", day: "Sat", title: "Candle Making", workshop: "candle-making", time: "3–5 pm" },
-  { date: "2027-02-13", day: "Sat", title: "Candle Making", workshop: "candle-making", time: "3–5 pm" },
-  { date: "2027-02-27", day: "Sat", title: "Candle Making", workshop: "candle-making", time: "3–5 pm" },
+  { date: "2027-01-09", day: "Sat", title: "Candle Making", workshop: "candle-making", time: "3 to 5 pm" },
+  { date: "2027-01-23", day: "Sat", title: "Candle Making", workshop: "candle-making", time: "3 to 5 pm" },
+  { date: "2027-02-13", day: "Sat", title: "Candle Making", workshop: "candle-making", time: "3 to 5 pm" },
+  { date: "2027-02-27", day: "Sat", title: "Candle Making", workshop: "candle-making", time: "3 to 5 pm" },
 ];
+
+// Shared by the storefront and bookmarked workshop checkout links.
+const wa = (text) => `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(text)}`;
+function workshopEnquiry(event) {
+  const date = new Date(event.date + "T12:00:00").toLocaleDateString("en-GB", {
+    weekday: "long", day: "numeric", month: "long", year: "numeric"
+  });
+  return wa(`Hi Yina! I'd like to book ${event.title} on ${date}, ${event.time} HKT in Mui Wo. Please confirm availability and payment details.\nNumber of people: `);
+}
+
+// Unknown inventory means manual confirmation. A known zero means sold out.
+async function loadShopStock() {
+  try {
+    const response = await fetch("/api/shop-stock", {
+      cache: "no-store", signal: AbortSignal.timeout?.(5000)
+    });
+    if (!response.ok) return null;
+    const data = await response.json();
+    const quantities = data?.quantities;
+    return data?.enabled === true && quantities && typeof quantities === "object" &&
+      !Array.isArray(quantities) ? quantities : null;
+  } catch {
+    return null;
+  }
+}
 
 // Menu copy. Visible text says "Jewelry" (Yina's SEO choice, 15 Oct 2026); the internal key and URLs stay "jewellery".
 // The Shop groups mirror Yina's menu map (Jewelry > Bracelets > Zodiac / Designer / DIY etc.)

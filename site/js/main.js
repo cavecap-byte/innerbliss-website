@@ -42,7 +42,6 @@ const LOCAL_W = [160, 360, 600, 900];
 const img = (u, w) => /^https?:/.test(u)
   ? u + (u.includes("?") ? "&" : "?") + "width=" + w + "&quality=70"
   : `${u}-${LOCAL_W.find((x) => x >= w) || 900}.webp`;
-const wa = (text) => `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(text)}`;
 const tbc = (s) => `<mark class="tbc">${s}</mark>`;
 const WA_ICON = `<svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>`;
 const BADGES = { festive: "Festive edition", "one-of-a-kind": "One of a kind" };
@@ -61,7 +60,9 @@ const subLinks = (subs) => subs ? `<div class="mi-subs">${subs.map(([l, h]) => `
 // Upcoming dates follow the shop calendar in Hong Kong, regardless of visitor time zone.
 function upcomingEvents() {
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Hong_Kong", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-  return EVENTS.filter((e) => e.date >= today);
+  return EVENTS.filter((e) => e.workshop === "candle-making"
+    ? Date.now() < Date.parse(e.date + "T15:00:00+08:00")
+    : e.date >= today);
 }
 function nextEvent() {
   return upcomingEvents()[0];
@@ -92,7 +93,7 @@ function menuContent() {
       <span class="next-date">${e.day} ${d.getDate()} ${mon}</span>
       <span class="mi-label">${e.title}</span>
       <span class="mi-desc">${eventTime(e)} · Mui Wo shop</span>
-      <a class="btn btn-primary btn-sm" href="${candleCheckout(e)}">Book &amp; pay</a>
+      ${bookingButton(e, "btn-primary")}
     </div>` : "<p>New workshop dates will be posted here.</p>";
   return { services, shopGroups, intents, workshops, next };
 }
@@ -278,10 +279,32 @@ function deliveryChoice() {
 }
 
 let shopStock = null;
-const shopStockReady = fetch('/api/shop-stock', { cache: 'no-store' })
-  .then(response => response.ok ? response.json() : null)
-  .then(data => { shopStock = data?.enabled ? data.quantities : null; updateCartUI(); })
-  .catch(() => {});
+const shopStockReady = loadShopStock().then(stock => {
+  shopStock = stock;
+  updateCartUI();
+  if (!stock) return;
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", enableOnlineBooking, { once: true });
+  } else {
+    enableOnlineBooking();
+  }
+});
+
+function enableOnlineBooking() {
+  document.querySelectorAll("[data-candle-date]").forEach(link => {
+    const date = link.dataset.candleDate;
+    if (!(shopStock["workshop:" + date] > 0)) {
+      link.replaceWith("No seats available");
+      return;
+    }
+    link.href = "checkout.html?workshop=" + encodeURIComponent(date);
+    link.removeAttribute("target");
+    link.textContent = "Book & pay";
+  });
+  document.querySelectorAll("[data-online-copy]").forEach(el => {
+    el.textContent = el.dataset.onlineCopy;
+  });
+}
 
 function availableStock(id, opts) {
   return shopStock === null ? null : shopStock[JSON.stringify([id, opts])] || 0;
@@ -313,7 +336,7 @@ function updateCartUI() {
   document.getElementById('cart-whatsapp').hidden = online;
   document.getElementById('cart-payment-note').textContent = online
     ? unavailable ? unavailable.p.name + ' is unavailable in that quantity.' : 'Pay securely in HK$ with Stripe.'
-    : 'Send your order on WhatsApp to confirm delivery and payment.';
+    : 'Send your order on WhatsApp. We’ll confirm stock, delivery and payment details before you pay.';
   document.getElementById("cart-foot").style.display = lines.length ? "" : "none";
   items.innerHTML = lines.length ? lines.map((l) => {
     const thumb = l.p.images.length ? `<img class="${photoFit(l.p)}" src="${img(l.p.images[0], 160)}" alt="" loading="lazy">` : `<div class="voucher-thumb">🎁</div>`;
@@ -378,19 +401,20 @@ function eventPrice(e) {
   if (w && w.price) return money(w.price);
   return "Confirm workshop & price on WhatsApp";
 }
-function candleCheckout(e) { return "checkout.html?workshop=" + encodeURIComponent(e.date); }
+function bookingButton(e, style) {
+  const date = e.workshop === "candle-making" ? ` data-candle-date="${e.date}"` : "";
+  return `<a class="btn ${style} btn-sm" href="${workshopEnquiry(e)}"${date} target="_blank" rel="noopener">Book on WhatsApp</a>`;
+}
 
 function eventRow(e) {
   const d = new Date(e.date + "T12:00:00");
   const mon = d.toLocaleString("en-US", { month: "short" });
   const link = e.workshop ? `workshops.html#${e.workshop}` : (e.service ? `services.html#${e.service}` : "workshops.html#dates");
-  const direct = e.workshop === "candle-making";
-  const book = direct ? candleCheckout(e) : wa(`Hi Yina! I'd like to book: ${e.title} on ${e.day} ${d.getDate()} ${mon}, ${eventTime(e)}. Number of people: `);
   return `<div class="event-row">
     <div class="event-date"><span class="ed-day">${d.getDate()}</span><span class="ed-mon">${mon}</span></div>
     <div class="event-info"><a href="${link}" class="event-title">${e.title}</a>
       <div class="event-meta">${e.day} · ${eventTime(e)} · Mui Wo shop · ${eventPrice(e)}</div></div>
-    <a class="btn btn-ghost btn-sm" href="${book}"${direct ? "" : ' target="_blank" rel="noopener"'}>${direct ? "Book &amp; pay" : "Book"}</a>
+    ${bookingButton(e, "btn-ghost")}
   </div>`;
 }
 

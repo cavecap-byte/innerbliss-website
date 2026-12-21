@@ -108,10 +108,10 @@
 <script src="js/main.js"></script>
 <script>
 renderChrome("home");
-document.getElementById("hero-note").innerHTML = `${WA_ICON} Book Candle Making online · contact us on WhatsApp`;
+document.getElementById("hero-note").innerHTML = `${WA_ICON} <span data-online-copy="Book Candle Making online or message us on WhatsApp">Book workshops and arrange payment on WhatsApp</span>`;
 const workshopDates = upcomingEvents();
 document.getElementById("hero-chip").hidden = !workshopDates.length;
-document.getElementById("hero-chip").innerHTML = `<strong>🕯 Seaside workshops</strong>${workshopDates.map(e => new Date(e.date + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" })).join(" · ")} · choose a date and pay online`;
+document.getElementById("hero-chip").innerHTML = `<strong>🕯 Seaside workshops</strong>${workshopDates.map(e => new Date(e.date + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" })).join(" · ")}`;
 document.getElementById("events-home").innerHTML = workshopDates.slice(0, 4).map(eventRow).join("") || "<p>New workshop dates will be posted here.</p>";
 renderGrid("grid-gifts", [32, 37, 28, 3].map(id => PRODUCTS.find(p => p.id === id)));
 document.getElementById("service-tiles").innerHTML = SERVICES.map(s => `
