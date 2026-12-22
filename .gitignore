@@ -5,3 +5,28 @@ node_modules/
 input/
 feedback/
 ~$*
+
+# Private input, original photography, owner messages and payment material
+/input/
+/feedback/
+/active/*
+!/active/payments/
+/active/payments/*
+!/active/payments/STRIPE_INTEGRATION_TODO.md
+/archive/private/
+/archive/backups/
+/output/*
+!/output/README.md
+
+# Keep new session notes and the owner's local guide off public GitHub.
+# Existing tracked history stays tracked.
+/logs/
+/site/owner-guide.html
+/.kit-out/
+/.claude/settings.local.json
+.vercel/
+.env
+.env.*
+!.env.example
+*.pem
+*.key

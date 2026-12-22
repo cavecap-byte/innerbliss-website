@@ -4,7 +4,7 @@ The site now has a Stripe embedded payment form for one-time HKD orders. Card ch
 
 ## Set up a preview
 
-1. Provision PostgreSQL for the Vercel project and run [the schema](site/server/schema.sql). Use a separate database for preview and production. Use the provider's pooled connection string.
+1. Provision PostgreSQL for the Vercel project and run [the schema](../../site/server/schema.sql). Use a separate database for preview and production. Use the provider's pooled connection string.
 2. Rotate the test Stripe secret key shared in the notes. In Vercel, set the following in Preview for a stable preview hostname. Enter secrets directly in Vercel.
 
    | Variable | Value |
@@ -25,7 +25,7 @@ The site now has a Stripe embedded payment form for one-time HKD orders. Card ch
 
 Set the production equivalents of those variables, using the live Stripe credentials, live webhook and production database. Enter the real available stock counts before opening card checkout. Deploy the same code after the preview test passes. The production origin should be the canonical storefront hostname.
 
-Checkout Studio settings used in [the session endpoint](site/api/shop-checkout.js) include form mode, required billing address, individual name collection, no phone collection, no automatic tax, and the supplied integration identifier. The [Stripe form](site/js/checkout.js) uses the supplied appearance. One-time card payment and Hong Kong-only shipping reflect the storefront's current delivery flow. Stripe Price IDs are optional because the endpoint creates line items from the catalog.
+Checkout Studio settings used in [the session endpoint](../../site/api/shop-checkout.js) include form mode, required billing address, individual name collection, no phone collection, no automatic tax, and the supplied integration identifier. The [Stripe form](../../site/js/checkout.js) uses the supplied appearance. One-time card payment and Hong Kong-only shipping reflect the storefront's current delivery flow. Stripe Price IDs are optional because the endpoint creates line items from the catalog.
 
 [Stripe test cards](https://docs.stripe.com/testing) · [Stripe webhook setup](https://docs.stripe.com/webhooks) · [Resend sender domains](https://resend.com/docs/dashboard/domains/introduction)
 

@@ -1,0 +1,13 @@
+# Keep local-only material out of any project-root deployment upload.
+.claude/
+.github/
+.env*
+.kit-out/
+active/
+archive/
+briefing/
+feedback/
+input/
+logs/
+output/
+site/owner-guide.html

@@ -3,6 +3,7 @@
 Usage (from the project root):  python3 tools/photos.py
 Use python3 tools/photos.py legacy mission-sunset for only the old Shopify photos. Their public source
 URLs and stable local names are kept in tools/data/legacy_photos.json; original downloads are not retained.
+The private source library is active/photos/. Keep new deliveries in input/ until reviewed.
 Needs Pillow with WebP support. Every photo gets four widths: 160, 360, 600 and 900 px,
 named <name>-<width>.webp, which is what img() in site/js/main.js asks for.
 
@@ -18,7 +19,7 @@ import io, json, os, subprocess, sys, tempfile, urllib.request
 from PIL import Image, ImageOps
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, "input", "photos")
+SRC = os.path.join(ROOT, "active", "photos")
 OUT = os.path.join(ROOT, "site", "images")
 WIDTHS = (160, 360, 600, 900)
 Image.MAX_IMAGE_PIXELS = None
@@ -156,14 +157,19 @@ def remote(url, name, widths=WIDTHS):
 
 
 def load(name):
+    def decode(path):
+        with Image.open(path) as im:
+            im.draft("RGB", (2400, 2400))
+            return ImageOps.exif_transpose(im).convert("RGB")
+
     path = os.path.join(SRC, name)
-    if name.lower().endswith(".heic"):   # Pillow can't read HEIC: convert with macOS sips first
-        tmp = os.path.join(tempfile.mkdtemp(), "photo.jpg")
+    if not name.lower().endswith(".heic"):
+        return decode(path)
+    # Keep the conversion private and remove it even if decoding fails.
+    with tempfile.TemporaryDirectory() as folder:
+        tmp = os.path.join(folder, "photo.jpg")
         subprocess.run(["sips", "-s", "format", "jpeg", path, "--out", tmp], check=True, capture_output=True)
-        path = tmp
-    im = Image.open(path)
-    im.draft("RGB", (2400, 2400))   # JPEG: decode at a reduced scale, the originals are up to 6720 px
-    return ImageOps.exif_transpose(im).convert("RGB")
+        return decode(tmp)
 
 
 def square(im, focus, zoom, src=""):

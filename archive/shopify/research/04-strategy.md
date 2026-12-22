@@ -1,6 +1,6 @@
 # 04 · Strategy: How Inner Bliss Grows Again
 
-*Synthesis of the audit (01), competitor patterns (02), and evidence base (03). This is the argument behind the prototype in `../site/` and the playbook in `../playbook/`.*
+*Synthesis of the audit (01), competitor patterns (02), and evidence base (03). This is the argument behind the prototype in `../../site-v1-2026-09-19/` and the playbook in `../playbook/`.*
 
 ## Diagnosis in one paragraph
 
@@ -64,4 +64,4 @@ Pinterest as the primary paid/organic social bet (demographic bullseye, 96% unbr
 
 **Days 45–90: content & rhythm:** migrate meaning pages into the guide hub with product blocks; publish first "best crystals for X" articles; first lunar-calendar drop + email campaign; Pinterest account seeded with all products/guides; measure against KPI table and iterate.
 
-*Every item maps to concrete Shopify steps in `../playbook/shopify-implementation.md`; the target experience is demonstrated in `../site/`.*
+*Every item maps to concrete Shopify steps in `../playbook/shopify-implementation.md`; the target experience is demonstrated in `../../site-v1-2026-09-19/`.*

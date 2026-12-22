@@ -1,0 +1,56 @@
+{
+  "name": "inner-bliss",
+  "kind": "static",
+  "publishDir": "site",
+  "pages": [
+    "/",
+    "/about.html",
+    "/contact.html",
+    "/feedback.html",
+    "/checkout.html",
+    "/gifts.html",
+    "/product.html?id=3",
+    "/services.html",
+    "/shop.html",
+    "/shop.html?cat=jewellery",
+    "/shop.html?q=candle",
+    "/workshops.html"
+  ],
+  "localPages": ["/owner-guide.html"],
+  "widths": [
+    1280,
+    390,
+    320
+  ],
+  "copyRules": [
+    {
+      "pattern": "—",
+      "message": "em dash found, use a comma, a colon or the word \"to\""
+    },
+    {
+      "pattern": "–",
+      "message": "en dash found, write ranges as \"2 to 3\""
+    }
+  ],
+  "allowSecrets": [],
+  "ignore": [
+    ".git",
+    "node_modules",
+    ".next",
+    "dist",
+    ".kit-out",
+    "input",
+    "feedback",
+    "active",
+    "output",
+    "logs",
+    "archive"
+  ],
+  "deploy": {
+    "provider": "vercel",
+    "project": "inner-bliss",
+    "team": "imike",
+    "branch": "main",
+    "productionUrl": "https://innerblissdesigns.com"
+  }
+}

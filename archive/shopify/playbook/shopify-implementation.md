@@ -1,6 +1,6 @@
 # Shopify Implementation Playbook
 
-Maps every change demonstrated in the `../site/` prototype back to the live store (Shopify, Impulse theme v8.1.0). Split into **Week-1 quick wins** (admin/settings work, no designer needed, largest impact-per-hour) and **structural changes** (theme/content work). Do the quick wins even if the redesign waits.
+Maps every change demonstrated in the `../../site-v1-2026-09-19/` prototype back to the live store (Shopify, Impulse theme v8.1.0). Split into **Week-1 quick wins** (admin/settings work, no designer needed, largest impact-per-hour) and **structural changes** (theme/content work). Do the quick wins even if the redesign waits.
 
 ---
 
